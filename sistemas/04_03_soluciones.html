@@ -1,0 +1,855 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.3 ¿Cuántas soluciones hay? &#8212; Algebra lineal con Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6c7211e7" />
+    <link rel="stylesheet" type="text/css" href="../_static/matrices.css?v=87e1fb04" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Haz clic para mostrar';</script>
+    <script>let toggleHintHide = 'Haz clic para ocultar';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"R": "\\mathbb{R}", "texttt": ["\\mathtt{#1}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sistemas/04_03_soluciones';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/matrices.js?v=46a43ce9"></script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" />
+    <link rel="next" title="4.4 Resolver con matrices" href="04_04_matrices.html" />
+    <link rel="prev" title="4.2 Métodos de Gauss y de Gauss-Jordan" href="04_02_gauss.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navegación del sitio">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="En esta página">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.jpg" class="logo__image only-light" alt="Algebra lineal con Python - Home"/>
+    <img src="../_static/logo.jpg" class="logo__image only-dark pst-js-only" alt="Algebra lineal con Python - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Álgebra lineal con Python
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../python/01_00_introduccion.html">Módulo 1: Python para álgebra lineal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_01_python.html">1.1 Python, lo indispensable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_02_colab.html">1.2 Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_03_estructuras.html">1.3 Listas, tuplas, conjuntos y diccionarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_04_ejercicios.html">1.4 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../matrices/02_00_introduccion.html">Módulo 2: Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_01_vectores.html">2.1 Vectores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_02_conceptos.html">2.2 Conceptos básicos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_03_suma.html">2.3 Suma y producto por escalar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_04_producto.html">2.4 Producto de matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_05_traspuesta.html">2.5 Traspuesta, traza y matrices simétricas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_06_elementales.html">2.6 Operaciones elementales y matrices elementales</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_07_inversa.html">2.7 Inversa de una matriz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_08_lu.html">2.8 Factorización LU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_09_aplicaciones.html">2.9 Aplicaciones de las matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_10_ejercicios.html">2.10 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../determinantes/03_00_introduccion.html">Módulo 3: Determinantes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_01_definicion.html">3.1 Definición y cálculo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_02_propiedades.html">3.2 Propiedades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_03_permutaciones.html">3.3 Permutaciones: por qué funciona</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_04_adjunta_cramer.html">3.4 Adjunta, inversa y regla de Cramer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_05_aplicaciones.html">3.5 Aplicaciones de los determinantes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_06_ejercicios.html">3.6 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="04_00_introduccion.html">Módulo 4: Sistemas de ecuaciones lineales y sus aplicaciones</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="04_01_conceptos.html">4.1 Ecuaciones lineales y sistemas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_02_gauss.html">4.2 Métodos de Gauss y de Gauss-Jordan</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.3 ¿Cuántas soluciones hay?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_04_matrices.html">4.4 Resolver con matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_05_aplicaciones.html">4.5 Aplicaciones</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_06_modelos.html">4.6 Tres modelos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_07_ejercicios.html">4.7 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../referencias.html">Referencias</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/cdeoroaguado/jb_alg_lineal" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Repositorio de origen"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/cdeoroaguado/jb_alg_lineal/issues/new?title=Issue%20on%20page%20%2Fsistemas/04_03_soluciones.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Abrir un problema"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/sistemas/04_03_soluciones.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Tema" data-bs-title="Tema"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Claro"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Oscuro"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="Sistema"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.3 ¿Cuántas soluciones hay?</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#el-criterio-del-rango">El criterio del rango</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#la-forma-de-las-soluciones">La forma de las soluciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sistemas-homogeneos">Sistemas homogéneos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#para-que-lados-derechos-hay-solucion">¿Para qué lados derechos hay solución?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compruebe-su-comprension">Compruebe su comprensión</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="cuantas-soluciones-hay">
+<h1>4.3 ¿Cuántas soluciones hay?<a class="headerlink" href="#cuantas-soluciones-hay" title="Link to this heading">#</a></h1>
+<p>A veces la pregunta importante no es cuál es la solución, sino si existe y si es la única. El rango responde ambas cosas.</p>
+<div class="cell tag_hide-input docutils container">
+<details class="admonition hide above-input">
+<summary aria-label="Toggle hidden content">
+<p class="collapsed admonition-title">Mostrar código</p>
+<p class="expanded admonition-title">Ocultar código</p>
+</summary>
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Herramientas de esta sección (ejecute esta celda primero)</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">fractions</span><span class="w"> </span><span class="kn">import</span> <span class="n">Fraction</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">IPython.display</span><span class="w"> </span><span class="kn">import</span> <span class="n">Math</span><span class="p">,</span> <span class="n">display</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">frac</span><span class="p">(</span><span class="n">M</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Matriz con fracciones exactas en lugar de decimales."""</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="n">Fraction</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">fila</span><span class="p">]</span> <span class="k">for</span> <span class="n">fila</span> <span class="ow">in</span> <span class="n">M</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">tex</span><span class="p">(</span><span class="n">M</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Código LaTeX de una matriz."""</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">Fraction</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">limit_denominator</span><span class="p">(</span><span class="mi">10000</span><span class="p">)</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="s2">"-"</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">s</span> <span class="o">+</span> <span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">x</span><span class="o">.</span><span class="n">numerator</span><span class="p">)</span> <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">denominator</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="sa">rf</span><span class="s2">"\tfrac</span><span class="se">{{</span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">numerator</span><span class="si">}</span><span class="se">}}{{</span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">denominator</span><span class="si">}</span><span class="se">}}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">r</span><span class="s2">"\begin</span><span class="si">{bmatrix}</span><span class="s2">"</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="s2">"&amp;"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">t</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">f</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">atleast_2d</span><span class="p">(</span><span class="n">M</span><span class="p">))</span> <span class="o">+</span> <span class="sa">r</span><span class="s2">"\end</span><span class="si">{bmatrix}</span><span class="s2">"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">mostrar</span><span class="p">(</span><span class="o">**</span><span class="n">matrices</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""mostrar(A=A, B=B) escribe las matrices en notación matemática."""</span>
+    <span class="n">display</span><span class="p">(</span><span class="n">Math</span><span class="p">(</span><span class="sa">r</span><span class="s2">",\quad "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">tex</span><span class="p">(</span><span class="n">M</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">M</span> <span class="ow">in</span> <span class="n">matrices</span><span class="o">.</span><span class="n">items</span><span class="p">())))</span>
+</pre></div>
+</div>
+</div>
+</details>
+</div>
+<section id="el-criterio-del-rango">
+<h2>El criterio del rango<a class="headerlink" href="#el-criterio-del-rango" title="Link to this heading">#</a></h2>
+<div class="teorema admonition" id="rouche">
+<p class="admonition-title">Teorema 4.3. Rouché-Frobenius</p>
+<p>Sea <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> un sistema con <span class="math notranslate nohighlight">\(n\)</span> incógnitas.</p>
+<ul class="simple">
+<li><p>Si <span class="math notranslate nohighlight">\(\operatorname{rango}(A)&lt;\operatorname{rango}[A\mid\mathbf{b}]\)</span>, <strong>no tiene solución</strong>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(\operatorname{rango}(A)=\operatorname{rango}[A\mid\mathbf{b}]=n\)</span>, tiene <strong>solución única</strong>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(\operatorname{rango}(A)=\operatorname{rango}[A\mid\mathbf{b}]&lt;n\)</span>, tiene <strong>infinitas soluciones</strong>, con <span class="math notranslate nohighlight">\(n-\operatorname{rango}(A)\)</span> parámetros libres.</p></li>
+</ul>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 demostracion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Demostración</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Reducimos <span class="math notranslate nohighlight">\([A\mid\mathbf{b}]\)</span> a una forma escalonada <span class="math notranslate nohighlight">\([R\mid\mathbf{c}]\)</span>. El nuevo sistema tiene las mismas soluciones (<a class="reference internal" href="04_02_gauss.html#op-equiv"><span class="std std-ref">Teorema 4.2</span></a>). Además, <span class="math notranslate nohighlight">\(R\)</span> es una forma escalonada de <span class="math notranslate nohighlight">\(A\)</span>. Entonces <span class="math notranslate nohighlight">\(\operatorname{rango}(A)\)</span> es el número de pivotes que hay en <span class="math notranslate nohighlight">\(R\)</span>, y <span class="math notranslate nohighlight">\(\operatorname{rango}[A\mid\mathbf{b}]\)</span> es ese número más uno si también hay un pivote en la última columna.</p>
+<p class="sd-card-text"><strong>Primer caso: <span class="math notranslate nohighlight">\(\operatorname{rango}(A)&lt;\operatorname{rango}[A\mid\mathbf{b}]\)</span>.</strong> Hay un pivote en la última columna. Su fila es <span class="math notranslate nohighlight">\([0\;0\cdots0\mid c]\)</span> con <span class="math notranslate nohighlight">\(c\neq0\)</span>, y representa la ecuación <span class="math notranslate nohighlight">\(0x_1+\cdots+0x_n=c\)</span>. Ningún vector la cumple: no hay solución.</p>
+<p class="sd-card-text"><strong>Los otros casos: <span class="math notranslate nohighlight">\(\operatorname{rango}(A)=\operatorname{rango}[A\mid\mathbf{b}]=r\)</span>.</strong> No hay pivote en la última columna. Las filas no nulas son <span class="math notranslate nohighlight">\(r\)</span> y cada una tiene su pivote en la columna de una incógnita. Las filas nulas dicen <span class="math notranslate nohighlight">\(0=0\)</span> y no imponen nada. Se resuelve de abajo hacia arriba: cada ecuación permite despejar la incógnita de su pivote, porque su coeficiente no es cero, en términos de las que están a su derecha. Siempre hay solución.</p>
+<ul class="simple">
+<li><p><em>Si <span class="math notranslate nohighlight">\(r=n\)</span>,</em> todas las incógnitas tienen pivote. La última queda determinada por un número, la penúltima por la última, y así hasta la primera. La solución es única.</p></li>
+<li><p><em>Si <span class="math notranslate nohighlight">\(r&lt;n\)</span>,</em> hay <span class="math notranslate nohighlight">\(n-r\)</span> incógnitas sin pivote. A cada una se le puede dar cualquier valor, y las <span class="math notranslate nohighlight">\(r\)</span> restantes se despejan. Valores distintos de las incógnitas libres dan soluciones distintas, así que hay infinitas, con <span class="math notranslate nohighlight">\(n-r\)</span> parámetros.</p></li>
+</ul>
+</div>
+</details><div class="ejemplo admonition" id="parametro">
+<p class="admonition-title">Ejemplo 4.12. Discutir según los parámetros</p>
+<p>Determine para qué valores de <span class="math notranslate nohighlight">\(k\)</span> y <span class="math notranslate nohighlight">\(c\)</span> el sistema tiene solución única, infinitas o ninguna:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}x+2y+z=1\\2x+5y+3z=3\\x+3y+kz=c\end{cases}
+\end{split}\]</div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\left[\begin{array}{rrr|r}1&amp;2&amp;1&amp;1\\2&amp;5&amp;3&amp;3\\1&amp;3&amp;k&amp;c\end{array}\right]
+\xrightarrow[F_3\to F_3-F_1]{F_2\to F_2-2F_1}
+\left[\begin{array}{rrr|r}1&amp;2&amp;1&amp;1\\0&amp;1&amp;1&amp;1\\0&amp;1&amp;k-1&amp;c-1\end{array}\right]
+\xrightarrow{F_3\to F_3-F_2}
+\left[\begin{array}{rrr|r}1&amp;2&amp;1&amp;1\\0&amp;1&amp;1&amp;1\\0&amp;0&amp;k-2&amp;c-2\end{array}\right].
+\end{split}\]</div>
+<ul class="simple">
+<li><p>Si <span class="math notranslate nohighlight">\(k\neq2\)</span>: tres pivotes, <strong>solución única</strong>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(k=2\)</span> y <span class="math notranslate nohighlight">\(c\neq2\)</span>: la última fila dice <span class="math notranslate nohighlight">\(0=c-2\neq0\)</span>, <strong>sin solución</strong>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(k=2\)</span> y <span class="math notranslate nohighlight">\(c=2\)</span>: dos pivotes, <strong>infinitas soluciones</strong>. Con <span class="math notranslate nohighlight">\(z=t\)</span>, <span class="math notranslate nohighlight">\(y=1-t\)</span> y <span class="math notranslate nohighlight">\(x=1-2(1-t)-t=-1+t\)</span>.</p></li>
+</ul>
+</div>
+</details><div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">clasifica</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="n">A</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="nb">float</span><span class="p">);</span> <span class="n">Ab</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">A</span><span class="p">,</span> <span class="n">b</span><span class="p">])</span>
+    <span class="n">r</span><span class="p">,</span> <span class="n">ra</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_rank</span><span class="p">(</span><span class="n">A</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">matrix_rank</span><span class="p">(</span><span class="n">Ab</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">r</span> <span class="o">&lt;</span> <span class="n">ra</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"sin solución"</span>
+    <span class="k">return</span> <span class="s2">"solución única"</span> <span class="k">if</span> <span class="n">r</span> <span class="o">==</span> <span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"infinitas soluciones (</span><span class="si">{</span><span class="n">A</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">r</span><span class="si">}</span><span class="s2"> parámetro)"</span>
+
+<span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"k=</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">, c=</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">:"</span><span class="p">,</span> <span class="n">clasifica</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">k</span><span class="p">]],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">c</span><span class="p">]))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>k=5, c=0: solución única
+k=2, c=7: sin solución
+k=2, c=2: infinitas soluciones (1 parámetro)
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="la-forma-de-las-soluciones">
+<h2>La forma de las soluciones<a class="headerlink" href="#la-forma-de-las-soluciones" title="Link to this heading">#</a></h2>
+<p>La solución del último caso se puede escribir como</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}x\\y\\z\end{bmatrix}=\underbrace{\begin{bmatrix}-1\\1\\0\end{bmatrix}}_{\mathbf{x}_p}+t\underbrace{\begin{bmatrix}1\\-1\\1\end{bmatrix}}_{\mathbf{h}},
+\end{split}\]</div>
+<p>donde <span class="math notranslate nohighlight">\(\mathbf{x}_p\)</span> resuelve el sistema y <span class="math notranslate nohighlight">\(\mathbf{h}\)</span> resuelve el homogéneo asociado. No es casualidad.</p>
+<div class="teorema admonition" id="estructura">
+<p class="admonition-title">Teorema 4.4. Estructura del conjunto de soluciones</p>
+<p>Si <span class="math notranslate nohighlight">\(\mathbf{x}_p\)</span> es una solución de <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span>, entonces todas las soluciones son los vectores <span class="math notranslate nohighlight">\(\mathbf{x}_p+\mathbf{h}\)</span> con <span class="math notranslate nohighlight">\(A\mathbf{h}=\mathbf{0}\)</span>.</p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 demostracion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Demostración</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Hay que probar dos cosas: que esos vectores son soluciones, y que no hay otras.</p>
+<p class="sd-card-text"><strong>Todo <span class="math notranslate nohighlight">\(\mathbf{x}_p+\mathbf{h}\)</span> es solución.</strong> Si <span class="math notranslate nohighlight">\(A\mathbf{h}=\mathbf{0}\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+A(\mathbf{x}_p+\mathbf{h})=A\mathbf{x}_p+A\mathbf{h}=\mathbf{b}+\mathbf{0}=\mathbf{b}.
+\]</div>
+<p class="sd-card-text"><strong>Toda solución es de esa forma.</strong> Sea <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> una solución cualquiera, y sea <span class="math notranslate nohighlight">\(\mathbf{h}=\mathbf{x}-\mathbf{x}_p\)</span>. Entonces</p>
+<div class="math notranslate nohighlight">
+\[
+A\mathbf{h}=A\mathbf{x}-A\mathbf{x}_p=\mathbf{b}-\mathbf{b}=\mathbf{0},
+\]</div>
+<p class="sd-card-text">y <span class="math notranslate nohighlight">\(\mathbf{x}=\mathbf{x}_p+\mathbf{h}\)</span>, con <span class="math notranslate nohighlight">\(\mathbf{h}\)</span> solución del sistema homogéneo.</p>
+</div>
+</details><div class="ejemplo admonition" id="dos-param">
+<p class="admonition-title">Ejemplo 4.13. Una solución con dos parámetros</p>
+<p>Resuelva <span class="math notranslate nohighlight">\(\begin{cases}x_1+2x_2-x_3+3x_4=2\\2x_1+4x_2+x_3=7\\3x_1+6x_2+3x_4=9\end{cases}\)</span></p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\left[\begin{array}{rrrr|r}1&amp;2&amp;-1&amp;3&amp;2\\2&amp;4&amp;1&amp;0&amp;7\\3&amp;6&amp;0&amp;3&amp;9\end{array}\right]
+\xrightarrow[F_3\to F_3-3F_1]{F_2\to F_2-2F_1}
+\left[\begin{array}{rrrr|r}1&amp;2&amp;-1&amp;3&amp;2\\0&amp;0&amp;3&amp;-6&amp;3\\0&amp;0&amp;3&amp;-6&amp;3\end{array}\right]
+\longrightarrow
+\left[\begin{array}{rrrr|r}1&amp;2&amp;0&amp;1&amp;3\\0&amp;0&amp;1&amp;-2&amp;1\\0&amp;0&amp;0&amp;0&amp;0\end{array}\right].
+\end{split}\]</div>
+<p class="sd-card-text">Los pivotes están en las columnas 1 y 3. Las incógnitas libres son <span class="math notranslate nohighlight">\(x_2=s\)</span> y <span class="math notranslate nohighlight">\(x_4=t\)</span>, y se despejan las otras: <span class="math notranslate nohighlight">\(x_1=3-2s-t\)</span>, <span class="math notranslate nohighlight">\(x_3=1+2t\)</span>. En forma vectorial,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbf{x}=\begin{bmatrix}3\\0\\1\\0\end{bmatrix}+s\begin{bmatrix}-2\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}-1\\0\\2\\1\end{bmatrix}.
+\end{split}\]</div>
+</div>
+</details></section>
+<section id="sistemas-homogeneos">
+<h2>Sistemas homogéneos<a class="headerlink" href="#sistemas-homogeneos" title="Link to this heading">#</a></h2>
+<div class="teorema admonition" id="homogeneo">
+<p class="admonition-title">Teorema 4.5. Más incógnitas que ecuaciones</p>
+<p>Un sistema homogéneo <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> siempre tiene solución. Si tiene más incógnitas que ecuaciones, tiene infinitas.</p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 demostracion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Demostración</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>Siempre tiene solución.</strong> <span class="math notranslate nohighlight">\(A\mathbf{0}=\mathbf{0}\)</span>: el vector nulo cumple todas las ecuaciones.</p>
+<p class="sd-card-text"><strong>Con más incógnitas que ecuaciones tiene infinitas.</strong> Sea <span class="math notranslate nohighlight">\(A\)</span> de tamaño <span class="math notranslate nohighlight">\(m\times n\)</span>, con <span class="math notranslate nohighlight">\(n&gt;m\)</span>.</p>
+<ul class="simple">
+<li><p>En una forma escalonada hay a lo sumo un pivote por fila. Como hay <span class="math notranslate nohighlight">\(m\)</span> filas, <span class="math notranslate nohighlight">\(\operatorname{rango}(A)\leq m\)</span>.</p></li>
+<li><p>La columna <span class="math notranslate nohighlight">\(\mathbf{b}=\mathbf{0}\)</span> sigue siendo nula después de cualquier operación de fila. No aparece un pivote en ella, y <span class="math notranslate nohighlight">\(\operatorname{rango}[A\mid\mathbf{0}]=\operatorname{rango}(A)\)</span>.</p></li>
+<li><p>Por tanto, <span class="math notranslate nohighlight">\(\operatorname{rango}(A)\leq m&lt;n\)</span>. Por el <a class="reference internal" href="#rouche"><span class="std std-ref">Teorema 4.3</span></a>, hay infinitas soluciones, con <span class="math notranslate nohighlight">\(n-\operatorname{rango}(A)\geq n-m\geq1\)</span> parámetros libres.</p></li>
+</ul>
+</div>
+</details><div class="ejemplo admonition" id="homog-ej">
+<p class="admonition-title">Ejemplo 4.14. Cinco ecuaciones y un parámetro</p>
+<p>Resuelva <span class="math notranslate nohighlight">\(\begin{cases}-x_1+2x_2=0\\2x_1+4x_3=0\\2x_1+2x_2+6x_3=0\\3x_1+x_2+7x_3=0\\x_1-x_2+x_3=0\end{cases}\)</span></p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">La columna de ceros no cambia con las operaciones, así que basta reducir <span class="math notranslate nohighlight">\(A\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}-1&amp;2&amp;0\\2&amp;0&amp;4\\2&amp;2&amp;6\\3&amp;1&amp;7\\1&amp;-1&amp;1\end{bmatrix}\longrightarrow\begin{bmatrix}-1&amp;2&amp;0\\0&amp;4&amp;4\\0&amp;6&amp;6\\0&amp;7&amp;7\\0&amp;1&amp;1\end{bmatrix}\longrightarrow\begin{bmatrix}1&amp;0&amp;2\\0&amp;1&amp;1\\0&amp;0&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{bmatrix}.
+\end{split}\]</div>
+<p class="sd-card-text">El rango es 2 y hay <span class="math notranslate nohighlight">\(3-2=1\)</span> parámetro: <span class="math notranslate nohighlight">\(\mathbf{x}=t(-2,-1,1)\)</span>. Tener más ecuaciones que incógnitas no garantiza solución única; lo que cuenta es cuántas son independientes.</p>
+</div>
+</details><div class="ejemplo admonition" id="tres-param">
+<p class="admonition-title">Ejemplo 4.15. Tres parámetros</p>
+<p>Resuelva <span class="math notranslate nohighlight">\(\begin{cases}x_1+x_2+x_3+x_4+x_5+x_6=1\\-x_1-x_2+x_3-3x_4-4x_6=1\\x_1+x_2+3x_3-x_4+3x_5-3x_6=5\end{cases}\)</span></p>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\left[\begin{array}{rrrrrr|r}1&amp;1&amp;1&amp;1&amp;1&amp;1&amp;1\\-1&amp;-1&amp;1&amp;-3&amp;0&amp;-4&amp;1\\1&amp;1&amp;3&amp;-1&amp;3&amp;-3&amp;5\end{array}\right]
+\longrightarrow
+\left[\begin{array}{rrrrrr|r}1&amp;1&amp;1&amp;1&amp;1&amp;1&amp;1\\0&amp;0&amp;2&amp;-2&amp;1&amp;-3&amp;2\\0&amp;0&amp;0&amp;0&amp;1&amp;-1&amp;2\end{array}\right]
+\longrightarrow
+\left[\begin{array}{rrrrrr|r}1&amp;1&amp;0&amp;2&amp;0&amp;3&amp;-1\\0&amp;0&amp;1&amp;-1&amp;0&amp;-1&amp;0\\0&amp;0&amp;0&amp;0&amp;1&amp;-1&amp;2\end{array}\right].
+\end{split}\]</div>
+<p class="sd-card-text">Los pivotes están en las columnas 1, 3 y 5. Con <span class="math notranslate nohighlight">\(x_2=r\)</span>, <span class="math notranslate nohighlight">\(x_4=s\)</span>, <span class="math notranslate nohighlight">\(x_6=t\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\mathbf{x}=\begin{bmatrix}-1\\0\\0\\0\\2\\0\end{bmatrix}+r\begin{bmatrix}-1\\1\\0\\0\\0\\0\end{bmatrix}+s\begin{bmatrix}-2\\0\\1\\1\\0\\0\end{bmatrix}+t\begin{bmatrix}-3\\0\\1\\0\\1\\1\end{bmatrix}.
+\end{split}\]</div>
+</div>
+</details></section>
+<section id="para-que-lados-derechos-hay-solucion">
+<h2>¿Para qué lados derechos hay solución?<a class="headerlink" href="#para-que-lados-derechos-hay-solucion" title="Link to this heading">#</a></h2>
+<div class="ejemplo admonition" id="condicion-abc">
+<p class="admonition-title">Ejemplo 4.16. Condición de consistencia</p>
+<p>¿Qué deben cumplir <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> y <span class="math notranslate nohighlight">\(c\)</span> para que el sistema sea consistente?</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{cases}2x_1-x_2+3x_3=a\\3x_1+x_2-5x_3=b\\-5x_1-5x_2+21x_3=c\end{cases}
+\end{split}\]</div>
+</div>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Solución</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text">Se reduce arrastrando las letras. Para evitar fracciones, primero <span class="math notranslate nohighlight">\(F_2\to2F_2-3F_1\)</span> y <span class="math notranslate nohighlight">\(F_3\to2F_3+5F_1\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\left[\begin{array}{rrr|c}2&amp;-1&amp;3&amp;a\\0&amp;5&amp;-19&amp;2b-3a\\0&amp;-15&amp;57&amp;2c+5a\end{array}\right]
+\xrightarrow{F_3\to F_3+3F_2}
+\left[\begin{array}{rrr|c}2&amp;-1&amp;3&amp;a\\0&amp;5&amp;-19&amp;2b-3a\\0&amp;0&amp;0&amp;2c+6b-4a\end{array}\right].
+\end{split}\]</div>
+<p class="sd-card-text">Hay solución si y solo si <span class="math notranslate nohighlight">\(2c+6b-4a=0\)</span>, es decir, <span class="math notranslate nohighlight">\(c=2a-3b\)</span>. En ese caso hay infinitas, porque queda una columna sin pivote. La condición dice algo sobre las filas de <span class="math notranslate nohighlight">\(A\)</span>: la tercera es dos veces la primera menos tres veces la segunda.</p>
+</div>
+</details></section>
+<section id="compruebe-su-comprension">
+<h2>Compruebe su comprensión<a class="headerlink" href="#compruebe-su-comprension" title="Link to this heading">#</a></h2>
+<ol class="arabic simple">
+<li><p>Un sistema homogéneo tiene 3 ecuaciones y 5 incógnitas. ¿Puede tener solución única?</p></li>
+<li><p>Un sistema tiene 5 ecuaciones, 3 incógnitas y <span class="math notranslate nohighlight">\(\operatorname{rango}(A)=\operatorname{rango}[A\mid\mathbf{b}]=3\)</span>. ¿Cuántas soluciones tiene?</p></li>
+<li><p><span class="math notranslate nohighlight">\((1,0,2)\)</span> y <span class="math notranslate nohighlight">\((3,1,2)\)</span> resuelven <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span>. Dé una solución no trivial de <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> y otra solución de <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span>.</p></li>
+<li><p>¿Puede un sistema con más incógnitas que ecuaciones no tener solución?</p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ol class="arabic simple">
+<li><p>No. El rango es a lo sumo 3, así que hay al menos 2 parámetros libres: siempre hay infinitas soluciones.</p></li>
+<li><p>Una sola: el rango coincide con el número de incógnitas.</p></li>
+<li><p>La diferencia, <span class="math notranslate nohighlight">\((2,1,0)\)</span>, resuelve el homogéneo. Al sumarla de nuevo, <span class="math notranslate nohighlight">\((5,2,2)\)</span> resuelve <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span>.</p></li>
+<li><p>Sí: <span class="math notranslate nohighlight">\(x+y+z=1\)</span>, <span class="math notranslate nohighlight">\(x+y+z=2\)</span>. Lo que no puede es tener solución única.</p></li>
+</ol>
+</div>
+</details></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./sistemas"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04_02_gauss.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">4.2 Métodos de Gauss y de Gauss-Jordan</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="04_04_matrices.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">4.4 Resolver con matrices</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#el-criterio-del-rango">El criterio del rango</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#la-forma-de-las-soluciones">La forma de las soluciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sistemas-homogeneos">Sistemas homogéneos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#para-que-lados-derechos-hay-solucion">¿Para qué lados derechos hay solución?</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#compruebe-su-comprension">Compruebe su comprensión</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Carlos de Oro Aguado
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Msc Carlos de Oro Aguado.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

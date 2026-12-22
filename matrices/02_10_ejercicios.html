@@ -1,0 +1,1119 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>2.10 Ejercicios &#8212; Algebra lineal con Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6c7211e7" />
+    <link rel="stylesheet" type="text/css" href="../_static/matrices.css?v=87e1fb04" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Haz clic para mostrar';</script>
+    <script>let toggleHintHide = 'Haz clic para ocultar';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"R": "\\mathbb{R}", "texttt": ["\\mathtt{#1}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'matrices/02_10_ejercicios';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/matrices.js?v=46a43ce9"></script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" />
+    <link rel="next" title="Módulo 3: Determinantes" href="../determinantes/03_00_introduccion.html" />
+    <link rel="prev" title="2.9 Aplicaciones de las matrices" href="02_09_aplicaciones.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navegación del sitio">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="En esta página">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.jpg" class="logo__image only-light" alt="Algebra lineal con Python - Home"/>
+    <img src="../_static/logo.jpg" class="logo__image only-dark pst-js-only" alt="Algebra lineal con Python - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Álgebra lineal con Python
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../python/01_00_introduccion.html">Módulo 1: Python para álgebra lineal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_01_python.html">1.1 Python, lo indispensable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_02_colab.html">1.2 Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_03_estructuras.html">1.3 Listas, tuplas, conjuntos y diccionarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_04_ejercicios.html">1.4 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="02_00_introduccion.html">Módulo 2: Matrices</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="02_01_vectores.html">2.1 Vectores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_02_conceptos.html">2.2 Conceptos básicos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_03_suma.html">2.3 Suma y producto por escalar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_04_producto.html">2.4 Producto de matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_05_traspuesta.html">2.5 Traspuesta, traza y matrices simétricas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_06_elementales.html">2.6 Operaciones elementales y matrices elementales</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_07_inversa.html">2.7 Inversa de una matriz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_08_lu.html">2.8 Factorización LU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02_09_aplicaciones.html">2.9 Aplicaciones de las matrices</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">2.10 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../determinantes/03_00_introduccion.html">Módulo 3: Determinantes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_01_definicion.html">3.1 Definición y cálculo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_02_propiedades.html">3.2 Propiedades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_03_permutaciones.html">3.3 Permutaciones: por qué funciona</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_04_adjunta_cramer.html">3.4 Adjunta, inversa y regla de Cramer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_05_aplicaciones.html">3.5 Aplicaciones de los determinantes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_06_ejercicios.html">3.6 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sistemas/04_00_introduccion.html">Módulo 4: Sistemas de ecuaciones lineales y sus aplicaciones</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_01_conceptos.html">4.1 Ecuaciones lineales y sistemas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_02_gauss.html">4.2 Métodos de Gauss y de Gauss-Jordan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_03_soluciones.html">4.3 ¿Cuántas soluciones hay?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_04_matrices.html">4.4 Resolver con matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_05_aplicaciones.html">4.5 Aplicaciones</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_06_modelos.html">4.6 Tres modelos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_07_ejercicios.html">4.7 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../referencias.html">Referencias</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/cdeoroaguado/jb_alg_lineal" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Repositorio de origen"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/cdeoroaguado/jb_alg_lineal/issues/new?title=Issue%20on%20page%20%2Fmatrices/02_10_ejercicios.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Abrir un problema"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/matrices/02_10_ejercicios.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Tema" data-bs-title="Tema"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Claro"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Oscuro"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="Sistema"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>2.10 Ejercicios</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectores">Vectores</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptos-suma-y-producto-por-escalar">Conceptos, suma y producto por escalar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matrices-en-numpy">Matrices en NumPy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#producto-de-matrices">Producto de matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#traspuesta-traza-y-matrices-especiales">Traspuesta, traza y matrices especiales</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operaciones-elementales-e-inversa">Operaciones elementales e inversa</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#factorizacion-lu">Factorización LU</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aplicaciones">Aplicaciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demostraciones">Demostraciones</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vectores-suma-y-producto">Vectores, suma y producto</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traspuesta-traza-y-rango">Traspuesta, traza y rango</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inversa">Inversa</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autoevaluacion">Autoevaluación</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="ejercicios">
+<h1>2.10 Ejercicios<a class="headerlink" href="#ejercicios" title="Link to this heading">#</a></h1>
+<p>Los ejercicios están agrupados por tema y, dentro de cada grupo, van de los de cálculo a los de razonamiento. El símbolo 🐍 pide usar Python y el símbolo ★ señala los más exigentes. Al final de cada grupo hay respuestas para que se compruebe: <strong>resuelva primero, mire después</strong>. El último grupo, antes de la autoevaluación, está dedicado a las demostraciones, con soluciones completas.</p>
+<section id="vectores">
+<h2>Vectores<a class="headerlink" href="#vectores" title="Link to this heading">#</a></h2>
+<p>Haga primero la cuenta a mano y use Python para comprobarla.</p>
+<p><strong>1.</strong> Cree <span class="math notranslate nohighlight">\(\mathbf{a}=(3,-1)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}=(2,4)\)</span>. Calcule <span class="math notranslate nohighlight">\(\mathbf{a}+\mathbf{b}\)</span> y escriba la verificación manual en un comentario.</p>
+<p><strong>2.</strong> Con <span class="math notranslate nohighlight">\(\mathbf{u}=(-2,5,1)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{v}=(4,-3,7)\)</span>, calcule <span class="math notranslate nohighlight">\(\mathbf{u}+\mathbf{v}\)</span>.</p>
+<p><strong>3.</strong> Con <span class="math notranslate nohighlight">\(\mathbf{p}=(6,2)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{q}=(-1,5)\)</span>, calcule <span class="math notranslate nohighlight">\(\mathbf{p}-\mathbf{q}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{q}-\mathbf{p}\)</span>. ¿Qué relación hay entre los resultados?</p>
+<p><strong>4.</strong> Con <span class="math notranslate nohighlight">\(\mathbf{m}=(10,-4,3)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{n}=(2,1,-8)\)</span>, calcule <span class="math notranslate nohighlight">\(\mathbf{m}-\mathbf{n}\)</span>.</p>
+<p><strong>5.</strong> Con <span class="math notranslate nohighlight">\(\mathbf{x}=(5,-2)\)</span>, calcule <span class="math notranslate nohighlight">\(3\mathbf{x}\)</span> y <span class="math notranslate nohighlight">\(-2\mathbf{x}\)</span>. ¿Qué cambia cuando el escalar es negativo?</p>
+<p><strong>6.</strong> Con <span class="math notranslate nohighlight">\(\mathbf{y}=(-1,0,4)\)</span>, calcule <span class="math notranslate nohighlight">\(0.5\,\mathbf{y}\)</span> y <span class="math notranslate nohighlight">\(4\mathbf{y}\)</span>.</p>
+<p><strong>7.</strong> Con <span class="math notranslate nohighlight">\(\mathbf{a}=(1,3)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}=(4,-2)\)</span>, calcule <span class="math notranslate nohighlight">\(\mathbf{a}\cdot\mathbf{b}\)</span> de dos maneras: con <code class="docutils literal notranslate"><span class="pre">np.dot</span></code> y con <code class="docutils literal notranslate"><span class="pre">&#64;</span></code>.</p>
+<p><strong>8.</strong> Con <span class="math notranslate nohighlight">\(\mathbf{u}=(2,-1,3)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{v}=(-4,5,2)\)</span>, calcule <span class="math notranslate nohighlight">\(\mathbf{u}\cdot\mathbf{v}\)</span> y diga si es positivo, negativo o cero.</p>
+<p><strong>9.</strong> Con <span class="math notranslate nohighlight">\(\mathbf{r}=(2,-3)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{s}=(-1,4)\)</span>, calcule <span class="math notranslate nohighlight">\(2\mathbf{r}-3\mathbf{s}\)</span>.</p>
+<p><strong>10.</strong> Con <span class="math notranslate nohighlight">\(\mathbf{a}=(3,0)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{b}=(0,5)\)</span>, calcule <span class="math notranslate nohighlight">\(\mathbf{a}\cdot\mathbf{b}\)</span> e interprete el resultado.</p>
+<p><strong>11.</strong> Escriba una función <code class="docutils literal notranslate"><span class="pre">punto(u,</span> <span class="pre">v)</span></code> que calcule el producto punto con un ciclo <code class="docutils literal notranslate"><span class="pre">for</span></code>, sin NumPy, y compárela con <code class="docutils literal notranslate"><span class="pre">np.dot</span></code>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>1.</strong> <span class="math notranslate nohighlight">\((5,3)\)</span></p>
+<p class="sd-card-text"><strong>2.</strong> <span class="math notranslate nohighlight">\((2,2,8)\)</span></p>
+<p class="sd-card-text"><strong>3.</strong> <span class="math notranslate nohighlight">\((7,-3)\)</span> y <span class="math notranslate nohighlight">\((-7,3)\)</span>: son opuestos.</p>
+<p class="sd-card-text"><strong>4.</strong> <span class="math notranslate nohighlight">\((8,-5,11)\)</span></p>
+<p class="sd-card-text"><strong>5.</strong> <span class="math notranslate nohighlight">\((15,-6)\)</span> y <span class="math notranslate nohighlight">\((-10,4)\)</span>. El vector cambia de sentido, además de tamaño.</p>
+<p class="sd-card-text"><strong>6.</strong> <span class="math notranslate nohighlight">\((-0.5,0,2)\)</span> y <span class="math notranslate nohighlight">\((-4,0,16)\)</span></p>
+<p class="sd-card-text"><strong>7.</strong> <span class="math notranslate nohighlight">\(1\cdot4+3\cdot(-2)=-2\)</span></p>
+<p class="sd-card-text"><strong>8.</strong> <span class="math notranslate nohighlight">\(-8-5+6=-7\)</span>, negativo.</p>
+<p class="sd-card-text"><strong>9.</strong> <span class="math notranslate nohighlight">\((4,-6)-(-3,12)=(7,-18)\)</span></p>
+<p class="sd-card-text"><strong>10.</strong> 0: los vectores son perpendiculares.</p>
+<p class="sd-card-text"><strong>11.</strong> Una posibilidad:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">punto</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">):</span>
+        <span class="n">total</span> <span class="o">=</span> <span class="n">total</span> <span class="o">+</span> <span class="n">a</span> <span class="o">*</span> <span class="n">b</span>
+    <span class="k">return</span> <span class="n">total</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="conceptos-suma-y-producto-por-escalar">
+<h2>Conceptos, suma y producto por escalar<a class="headerlink" href="#conceptos-suma-y-producto-por-escalar" title="Link to this heading">#</a></h2>
+<p><strong>12.</strong> Escriba la matriz <span class="math notranslate nohighlight">\(3\times4\)</span> con <span class="math notranslate nohighlight">\(a_{ij}=(-1)^{i+j}(i+j)\)</span>.</p>
+<p><strong>13.</strong> En cada caso halle <span class="math notranslate nohighlight">\(A+B\)</span>, <span class="math notranslate nohighlight">\(A-B\)</span>, <span class="math notranslate nohighlight">\(2A\)</span> y <span class="math notranslate nohighlight">\(2A-B\)</span>.</p>
+<p>a) <span class="math notranslate nohighlight">\(A=\begin{bmatrix}1&amp;-1\\2&amp;-1\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(B=\begin{bmatrix}2&amp;-1\\-1&amp;8\end{bmatrix}\)</span></p>
+<p>b) <span class="math notranslate nohighlight">\(A=\begin{bmatrix}6&amp;-1\\2&amp;4\\-3&amp;5\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(B=\begin{bmatrix}1&amp;4\\-1&amp;5\\1&amp;10\end{bmatrix}\)</span></p>
+<p>c) <span class="math notranslate nohighlight">\(A=\begin{bmatrix}2&amp;1&amp;1\\-1&amp;-1&amp;4\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(B=\begin{bmatrix}2&amp;-3&amp;4\\-3&amp;1&amp;-2\end{bmatrix}\)</span></p>
+<p><strong>14.</strong> Halle <span class="math notranslate nohighlight">\(c_{21}\)</span> y <span class="math notranslate nohighlight">\(c_{13}\)</span> si <span class="math notranslate nohighlight">\(C=2A-3B\)</span>, con <span class="math notranslate nohighlight">\(A=\begin{bmatrix}5&amp;4&amp;4\\-3&amp;1&amp;2\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(B=\begin{bmatrix}1&amp;2&amp;-7\\0&amp;-5&amp;1\end{bmatrix}\)</span>. No calcule las demás componentes.</p>
+<p><strong>15.</strong> Halle <span class="math notranslate nohighlight">\(c_{23}\)</span> y <span class="math notranslate nohighlight">\(c_{32}\)</span> si <span class="math notranslate nohighlight">\(C=5A+2B\)</span>, con <span class="math notranslate nohighlight">\(A=\begin{bmatrix}4&amp;11&amp;-9\\0&amp;3&amp;2\\-3&amp;1&amp;1\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(B=\begin{bmatrix}1&amp;0&amp;5\\-4&amp;6&amp;11\\-6&amp;4&amp;9\end{bmatrix}\)</span>.</p>
+<p><strong>16.</strong> Halle <span class="math notranslate nohighlight">\(x\)</span>, <span class="math notranslate nohighlight">\(y\)</span> y <span class="math notranslate nohighlight">\(z\)</span> si <span class="math notranslate nohighlight">\(4\begin{bmatrix}x&amp;y\\z&amp;-1\end{bmatrix}=2\begin{bmatrix}y&amp;z\\-x&amp;1\end{bmatrix}+2\begin{bmatrix}4&amp;x\\5&amp;-x\end{bmatrix}\)</span>.</p>
+<p><strong>17.</strong> Pruebe que si <span class="math notranslate nohighlight">\(\alpha A=\beta A\)</span> y <span class="math notranslate nohighlight">\(A\neq O\)</span>, entonces <span class="math notranslate nohighlight">\(\alpha=\beta\)</span>.</p>
+<p><strong>18.</strong> 🐍 Escriba una función <code class="docutils literal notranslate"><span class="pre">suma(A,</span> <span class="pre">B)</span></code> que sume dos listas de listas sin usar NumPy y avise si los tamaños no coinciden.</p>
+<p><strong>19.</strong> Escriba <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;4\\4&amp;3\end{bmatrix}\)</span> como combinación lineal de <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;1\\1&amp;0\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(\begin{bmatrix}0&amp;1\\1&amp;1\end{bmatrix}\)</span>, o explique por qué no se puede.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>12.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}2&amp;-3&amp;4&amp;-5\\-3&amp;4&amp;-5&amp;6\\4&amp;-5&amp;6&amp;-7\end{bmatrix}\)</span></p>
+<p class="sd-card-text"><strong>13.</strong> Se dan <span class="math notranslate nohighlight">\(A+B\)</span> y <span class="math notranslate nohighlight">\(2A-B\)</span>. a) <span class="math notranslate nohighlight">\(\begin{bmatrix}3&amp;-2\\1&amp;7\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(\begin{bmatrix}0&amp;-1\\5&amp;-10\end{bmatrix}\)</span>. b) <span class="math notranslate nohighlight">\(\begin{bmatrix}7&amp;3\\1&amp;9\\-2&amp;15\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(\begin{bmatrix}11&amp;-6\\5&amp;3\\-7&amp;0\end{bmatrix}\)</span>. c) <span class="math notranslate nohighlight">\(\begin{bmatrix}4&amp;-2&amp;5\\-4&amp;0&amp;2\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(\begin{bmatrix}2&amp;5&amp;-2\\1&amp;-3&amp;10\end{bmatrix}\)</span>.</p>
+<p class="sd-card-text"><strong>14.</strong> <span class="math notranslate nohighlight">\(c_{21}=-6\)</span> y <span class="math notranslate nohighlight">\(c_{13}=29\)</span>.</p>
+<p class="sd-card-text"><strong>15.</strong> <span class="math notranslate nohighlight">\(c_{23}=32\)</span> y <span class="math notranslate nohighlight">\(c_{32}=13\)</span>.</p>
+<p class="sd-card-text"><strong>16.</strong> <span class="math notranslate nohighlight">\(x=3\)</span>, <span class="math notranslate nohighlight">\(y=2\)</span>, <span class="math notranslate nohighlight">\(z=1\)</span>. La componente 11 da <span class="math notranslate nohighlight">\(2x=y+4\)</span>; la 12, <span class="math notranslate nohighlight">\(2y=z+x\)</span>; la 21, <span class="math notranslate nohighlight">\(2z=5-x\)</span>, y la 22, <span class="math notranslate nohighlight">\(-4=2-2x\)</span>.</p>
+<p class="sd-card-text"><strong>17.</strong> Pasamos todo a un lado: <span class="math notranslate nohighlight">\(\alpha A-\beta A=O\)</span>, es decir, <span class="math notranslate nohighlight">\((\alpha-\beta)A=O\)</span>. Como <span class="math notranslate nohighlight">\(A\neq O\)</span>, hay una componente <span class="math notranslate nohighlight">\(a_{ij}\neq0\)</span>. En ese lugar la igualdad dice <span class="math notranslate nohighlight">\((\alpha-\beta)a_{ij}=0\)</span>. Es un producto de números y el segundo factor no es cero; luego <span class="math notranslate nohighlight">\(\alpha-\beta=0\)</span> y <span class="math notranslate nohighlight">\(\alpha=\beta\)</span>.</p>
+<p class="sd-card-text"><strong>18.</strong> Una posibilidad:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">suma</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">B</span><span class="p">)</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">f</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">g</span><span class="p">)</span> <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Los tamaños no coinciden"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[[</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="n">g</span><span class="p">)]</span> <span class="k">for</span> <span class="n">f</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">)]</span>
+</pre></div>
+</div>
+<p class="sd-card-text"><strong>19.</strong> Las componentes 11 y 22 obligan a que los coeficientes sean 1 y 3. La componente 12 es <span class="math notranslate nohighlight">\(1+3=4\)</span>, como debe ser: sí se puede.</p>
+</div>
+</details></section>
+<section id="matrices-en-numpy">
+<h2>Matrices en NumPy<a class="headerlink" href="#matrices-en-numpy" title="Link to this heading">#</a></h2>
+<p><strong>20.</strong> Cree <span class="math notranslate nohighlight">\(A=\begin{bmatrix}4&amp;-1&amp;0\\2&amp;5&amp;7\end{bmatrix}\)</span> y muestre su tamaño, la componente <span class="math notranslate nohighlight">\(a_{23}\)</span>, la primera fila y la segunda columna.</p>
+<p><strong>21.</strong> Cree sin escribir todos los números: a) una matriz de ceros <span class="math notranslate nohighlight">\(3\times4\)</span>; b) la identidad de orden 5; c) una matriz <span class="math notranslate nohighlight">\(2\times3\)</span> con todas sus componentes iguales a 7.</p>
+<p><strong>22.</strong> Las filas de <span class="math notranslate nohighlight">\(V=\begin{bmatrix}12&amp;30&amp;5\\8&amp;25&amp;9\end{bmatrix}\)</span> son las unidades vendidas el lunes y el martes de tres productos que cuestan 6500, 1200 y 3000 pesos. Halle con una sola operación la venta de cada día.</p>
+<p><strong>23.</strong> Haga <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">=</span> <span class="pre">A</span></code>, cambie una componente de <code class="docutils literal notranslate"><span class="pre">B</span></code> y mire <code class="docutils literal notranslate"><span class="pre">A</span></code>. Explique lo que ve y corríjalo.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>20.</strong> <code class="docutils literal notranslate"><span class="pre">A.shape</span></code> da <code class="docutils literal notranslate"><span class="pre">(2,</span> <span class="pre">3)</span></code>; <code class="docutils literal notranslate"><span class="pre">A[1,</span> <span class="pre">2]</span></code> da 7; <code class="docutils literal notranslate"><span class="pre">A[0]</span></code> y <code class="docutils literal notranslate"><span class="pre">A[:,</span> <span class="pre">1]</span></code>.</p>
+<p class="sd-card-text"><strong>21.</strong> <code class="docutils literal notranslate"><span class="pre">np.zeros((3,</span> <span class="pre">4))</span></code>, <code class="docutils literal notranslate"><span class="pre">np.eye(5)</span></code> y <code class="docutils literal notranslate"><span class="pre">7</span> <span class="pre">*</span> <span class="pre">np.ones((2,</span> <span class="pre">3))</span></code>. Note los paréntesis dobles: el tamaño es una tupla.</p>
+<p class="sd-card-text"><strong>22.</strong> <code class="docutils literal notranslate"><span class="pre">V</span> <span class="pre">&#64;</span> <span class="pre">np.array([6500,</span> <span class="pre">1200,</span> <span class="pre">3000])</span></code> da <span class="math notranslate nohighlight">\((129\,000,\;109\,000)\)</span>.</p>
+<p class="sd-card-text"><strong>23.</strong> <code class="docutils literal notranslate"><span class="pre">A</span></code> también cambia, porque son dos nombres del mismo arreglo. Se corrige con <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">=</span> <span class="pre">A.copy()</span></code>.</p>
+</div>
+</details></section>
+<section id="producto-de-matrices">
+<h2>Producto de matrices<a class="headerlink" href="#producto-de-matrices" title="Link to this heading">#</a></h2>
+<p><strong>24.</strong> Calcule <span class="math notranslate nohighlight">\(AB\)</span> y <span class="math notranslate nohighlight">\(BA\)</span> cuando existan.</p>
+<p>a) <span class="math notranslate nohighlight">\(A=\begin{bmatrix}2&amp;1\\-3&amp;4\\1&amp;6\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(B=\begin{bmatrix}0&amp;-1&amp;0\\4&amp;0&amp;2\\8&amp;-1&amp;7\end{bmatrix}\)</span></p>
+<p>b) <span class="math notranslate nohighlight">\(A=\begin{bmatrix}0&amp;-1&amp;0\\4&amp;0&amp;2\\8&amp;-1&amp;7\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(B=\begin{bmatrix}2\\-3\\1\end{bmatrix}\)</span></p>
+<p>c) <span class="math notranslate nohighlight">\(A=\begin{bmatrix}-1&amp;3\\0&amp;-5\\0&amp;2\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(B=\begin{bmatrix}1&amp;2\\0&amp;7\end{bmatrix}\)</span></p>
+<p>d) <span class="math notranslate nohighlight">\(A=\operatorname{diag}(1,4,-2)\)</span>, <span class="math notranslate nohighlight">\(B=\operatorname{diag}(3,-1,5)\)</span></p>
+<p><strong>25.</strong> Calcule <span class="math notranslate nohighlight">\(\begin{bmatrix}2&amp;3&amp;-3\\8&amp;1&amp;-5\end{bmatrix}\begin{bmatrix}-1&amp;5&amp;0&amp;2\\3&amp;-7&amp;6&amp;-1\\6&amp;0&amp;2&amp;-4\end{bmatrix}\)</span> de dos maneras: fila por columna y combinando columnas.</p>
+<p><strong>26.</strong> Sean <span class="math notranslate nohighlight">\(A=\begin{bmatrix}2&amp;2\\8&amp;-2\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(B=\begin{bmatrix}2&amp;-2\\4&amp;-2\end{bmatrix}\)</span>. Pruebe que <span class="math notranslate nohighlight">\((A+B)^2=A^2+B^2\)</span>. ¿Qué debe cumplir <span class="math notranslate nohighlight">\(AB+BA\)</span> para que esto ocurra?</p>
+<p><strong>27.</strong> Demuestre que <span class="math notranslate nohighlight">\((A+B)(A-B)=A^2-B^2\)</span> si y solo si <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> conmutan.</p>
+<p><strong>28.</strong> Halle todas las matrices que conmutan con <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;2\\0&amp;1\end{bmatrix}\)</span>.</p>
+<p><strong>29.</strong> Sea <span class="math notranslate nohighlight">\(J_{mn}\)</span> la matriz <span class="math notranslate nohighlight">\(m\times n\)</span> con todas sus componentes iguales a 1. Pruebe que <span class="math notranslate nohighlight">\(J_{mn}J_{np}=n\,J_{mp}\)</span>.</p>
+<p><strong>30.</strong> Sea <span class="math notranslate nohighlight">\(N=\begin{bmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1\\0&amp;0&amp;0&amp;0\end{bmatrix}\)</span>. Halle <span class="math notranslate nohighlight">\(N^2\)</span>, <span class="math notranslate nohighlight">\(N^3\)</span> y <span class="math notranslate nohighlight">\(N^4\)</span>. Una matriz con alguna potencia nula se llama <em>nilpotente</em>.</p>
+<p><strong>31.</strong> Conjeture una fórmula para <span class="math notranslate nohighlight">\(\begin{bmatrix}a&amp;1\\0&amp;a\end{bmatrix}^n\)</span> y pruébela por inducción.</p>
+<p><strong>32.</strong> Pruebe que el producto de dos matrices triangulares superiores es triangular superior. ¿Qué hay en su diagonal?</p>
+<p><strong>33.</strong> ★ Una matriz es <em>estocástica por columnas</em> si sus componentes son no negativas y cada columna suma 1. Pruebe que el producto de dos matrices estocásticas es estocástica. <em>Sugerencia:</em> si <span class="math notranslate nohighlight">\(\mathbf{u}^T=[1\;1\cdots1]\)</span>, la segunda condición es <span class="math notranslate nohighlight">\(\mathbf{u}^TP=\mathbf{u}^T\)</span>.</p>
+<p><strong>34.</strong> 🐍 Compare con <code class="docutils literal notranslate"><span class="pre">%timeit</span></code> el tiempo de <code class="docutils literal notranslate"><span class="pre">(A</span> <span class="pre">&#64;</span> <span class="pre">B)</span> <span class="pre">&#64;</span> <span class="pre">x</span></code> y <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">&#64;</span> <span class="pre">(B</span> <span class="pre">&#64;</span> <span class="pre">x)</span></code> para matrices aleatorias <span class="math notranslate nohighlight">\(1000\times1000\)</span>. Explique la diferencia contando multiplicaciones.</p>
+<p><strong>35.</strong> Halle la matriz de la función lineal <span class="math notranslate nohighlight">\(f(x,y)=(2x-y,\;x,\;3y)\)</span> y úsela para calcular <span class="math notranslate nohighlight">\(f(4,-1)\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>24.</strong> a) <span class="math notranslate nohighlight">\(AB\)</span> no existe; <span class="math notranslate nohighlight">\(BA=\begin{bmatrix}3&amp;-4\\10&amp;16\\26&amp;46\end{bmatrix}\)</span>. b) <span class="math notranslate nohighlight">\(AB=\begin{bmatrix}3\\10\\26\end{bmatrix}\)</span>; <span class="math notranslate nohighlight">\(BA\)</span> no existe. c) <span class="math notranslate nohighlight">\(AB=\begin{bmatrix}-1&amp;19\\0&amp;-35\\0&amp;14\end{bmatrix}\)</span>; <span class="math notranslate nohighlight">\(BA\)</span> no existe. d) <span class="math notranslate nohighlight">\(AB=BA=\operatorname{diag}(3,-4,-10)\)</span>.</p>
+<p class="sd-card-text"><strong>25.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}-11&amp;-11&amp;12&amp;13\\-35&amp;33&amp;-4&amp;35\end{bmatrix}\)</span></p>
+<p class="sd-card-text"><strong>26.</strong> <span class="math notranslate nohighlight">\((A+B)^2=\begin{bmatrix}16&amp;0\\0&amp;16\end{bmatrix}=A^2+B^2\)</span>. Debe cumplirse <span class="math notranslate nohighlight">\(AB+BA=O\)</span>.</p>
+<p class="sd-card-text"><strong>27.</strong> Al distribuir, sin conmutar nada, <span class="math notranslate nohighlight">\((A+B)(A-B)=A^2-AB+BA-B^2\)</span>. Este resultado es igual a <span class="math notranslate nohighlight">\(A^2-B^2\)</span> si y solo si <span class="math notranslate nohighlight">\(-AB+BA=O\)</span>, es decir, si y solo si <span class="math notranslate nohighlight">\(AB=BA\)</span>. Como todos los pasos son equivalencias, quedan probadas las dos implicaciones.</p>
+<p class="sd-card-text"><strong>28.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}a&amp;b\\0&amp;a\end{bmatrix}\)</span> con <span class="math notranslate nohighlight">\(a,b\in\mathbb{R}\)</span>.</p>
+<p class="sd-card-text"><strong>29.</strong> Los tamaños coinciden: ambos lados son <span class="math notranslate nohighlight">\(m\times p\)</span>. La componente <span class="math notranslate nohighlight">\(ij\)</span> del producto es la fila <span class="math notranslate nohighlight">\(i\)</span> de <span class="math notranslate nohighlight">\(J_{mn}\)</span> por la columna <span class="math notranslate nohighlight">\(j\)</span> de <span class="math notranslate nohighlight">\(J_{np}\)</span>, las dos formadas por <span class="math notranslate nohighlight">\(n\)</span> unos: <span class="math notranslate nohighlight">\(\sum_{s=1}^n1\cdot1=n\)</span>. Esa es también la componente <span class="math notranslate nohighlight">\(ij\)</span> de <span class="math notranslate nohighlight">\(n\,J_{mp}\)</span>.</p>
+<p class="sd-card-text"><strong>30.</strong> En cada potencia la diagonal de unos sube un lugar; <span class="math notranslate nohighlight">\(N^4=O\)</span>.</p>
+<p class="sd-card-text"><strong>31.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}a^n&amp;na^{n-1}\\0&amp;a^n\end{bmatrix}\)</span>. Se prueba por inducción. Para <span class="math notranslate nohighlight">\(n=1\)</span> es la matriz dada. Si vale para <span class="math notranslate nohighlight">\(n\)</span>, al multiplicar por la matriz una vez más,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}a^n&amp;na^{n-1}\\0&amp;a^n\end{bmatrix}\begin{bmatrix}a&amp;1\\0&amp;a\end{bmatrix}=\begin{bmatrix}a^{n+1}&amp;a^n+na^{n}\\0&amp;a^{n+1}\end{bmatrix}=\begin{bmatrix}a^{n+1}&amp;(n+1)a^{n}\\0&amp;a^{n+1}\end{bmatrix}.
+\end{split}\]</div>
+<p class="sd-card-text"><strong>32.</strong> Sean <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> triangulares superiores: <span class="math notranslate nohighlight">\(a_{is}=0\)</span> si <span class="math notranslate nohighlight">\(i&gt;s\)</span>, y <span class="math notranslate nohighlight">\(b_{sj}=0\)</span> si <span class="math notranslate nohighlight">\(s&gt;j\)</span>. Tomemos <span class="math notranslate nohighlight">\(i&gt;j\)</span> y veamos que <span class="math notranslate nohighlight">\((AB)_{ij}=\sum_sa_{is}b_{sj}=0\)</span>. Cada sumando está en uno de dos casos:</p>
+<ul class="simple">
+<li><p>Si <span class="math notranslate nohighlight">\(s&lt;i\)</span>, entonces <span class="math notranslate nohighlight">\(a_{is}=0\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(s\geq i\)</span>, como <span class="math notranslate nohighlight">\(i&gt;j\)</span>, se tiene <span class="math notranslate nohighlight">\(s&gt;j\)</span> y <span class="math notranslate nohighlight">\(b_{sj}=0\)</span>.</p></li>
+</ul>
+<p class="sd-card-text">Todos los sumandos son 0, así que debajo de la diagonal solo hay ceros. En la diagonal, <span class="math notranslate nohighlight">\(i=j\)</span>: los sumandos con <span class="math notranslate nohighlight">\(s&lt;i\)</span> se anulan por <span class="math notranslate nohighlight">\(a_{is}\)</span> y los que tienen <span class="math notranslate nohighlight">\(s&gt;i\)</span>, por <span class="math notranslate nohighlight">\(b_{si}\)</span>. Solo queda <span class="math notranslate nohighlight">\(s=i\)</span>, y <span class="math notranslate nohighlight">\((AB)_{ii}=a_{ii}b_{ii}\)</span>: el producto de las diagonales.</p>
+<p class="sd-card-text"><strong>33.</strong> Sean <span class="math notranslate nohighlight">\(P\)</span> y <span class="math notranslate nohighlight">\(Q\)</span> estocásticas. Hay que comprobar las dos condiciones para <span class="math notranslate nohighlight">\(PQ\)</span>.</p>
+<ul class="simple">
+<li><p><em>Componentes no negativas.</em> <span class="math notranslate nohighlight">\((PQ)_{ij}=\sum_sp_{is}q_{sj}\)</span> es una suma de productos de números no negativos.</p></li>
+<li><p><em>Cada columna suma 1.</em> La componente <span class="math notranslate nohighlight">\(j\)</span> de <span class="math notranslate nohighlight">\(\mathbf{u}^TP\)</span> es la suma de la columna <span class="math notranslate nohighlight">\(j\)</span> de <span class="math notranslate nohighlight">\(P\)</span>. Por eso «cada columna suma 1» equivale a <span class="math notranslate nohighlight">\(\mathbf{u}^TP=\mathbf{u}^T\)</span>. Entonces <span class="math notranslate nohighlight">\(\mathbf{u}^T(PQ)=(\mathbf{u}^TP)Q=\mathbf{u}^TQ=\mathbf{u}^T\)</span>.</p></li>
+</ul>
+<p class="sd-card-text"><strong>34.</strong> La primera forma requiere unos <span class="math notranslate nohighlight">\(10^9+10^6\)</span> productos; la segunda, <span class="math notranslate nohighlight">\(2\times10^6\)</span>.</p>
+<p class="sd-card-text"><strong>35.</strong> Las columnas son <span class="math notranslate nohighlight">\(f(1,0)\)</span> y <span class="math notranslate nohighlight">\(f(0,1)\)</span>: <span class="math notranslate nohighlight">\(\begin{bmatrix}2&amp;-1\\1&amp;0\\0&amp;3\end{bmatrix}\)</span>. <span class="math notranslate nohighlight">\(f(4,-1)=(9,4,-3)\)</span>.</p>
+</div>
+</details></section>
+<section id="traspuesta-traza-y-matrices-especiales">
+<h2>Traspuesta, traza y matrices especiales<a class="headerlink" href="#traspuesta-traza-y-matrices-especiales" title="Link to this heading">#</a></h2>
+<p><strong>36.</strong> Escriba <span class="math notranslate nohighlight">\(\begin{bmatrix}2&amp;3&amp;4\\2&amp;1&amp;0\\3&amp;2&amp;1\end{bmatrix}\)</span> como suma de una matriz simétrica y una antisimétrica.</p>
+<p><strong>37.</strong> Halle la traza de <span class="math notranslate nohighlight">\(A=\begin{bmatrix}1&amp;2&amp;-1\\2&amp;-3&amp;2\\1&amp;0&amp;5\end{bmatrix}\)</span> y la de <span class="math notranslate nohighlight">\(A^TA\)</span>, esta última sin calcular el producto.</p>
+<p><strong>38.</strong> Una matriz es <em>normal</em> si <span class="math notranslate nohighlight">\(AA^T=A^TA\)</span>. Pruebe que <span class="math notranslate nohighlight">\(\begin{bmatrix}3&amp;-1\\1&amp;3\end{bmatrix}\)</span> es normal y que toda matriz simétrica, antisimétrica u ortogonal lo es.</p>
+<p><strong>39.</strong> Compruebe que son ortogonales <span class="math notranslate nohighlight">\(\dfrac13\begin{bmatrix}1&amp;2&amp;-2\\2&amp;1&amp;2\\2&amp;-2&amp;-1\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(\begin{bmatrix}0&amp;0&amp;1\\0&amp;-1&amp;0\\1&amp;0&amp;0\end{bmatrix}\)</span>.</p>
+<p><strong>40.</strong> Pruebe que el producto de dos matrices ortogonales es ortogonal.</p>
+<p><strong>41.</strong> Pruebe que <span class="math notranslate nohighlight">\(\operatorname{tr}(P^{-1}AP)=\operatorname{tr}(A)\)</span> para toda <span class="math notranslate nohighlight">\(P\)</span> invertible.</p>
+<p><strong>42.</strong> Pruebe que <span class="math notranslate nohighlight">\(A^TA=O\)</span> si y solo si <span class="math notranslate nohighlight">\(A=O\)</span>. <em>Sugerencia:</em> use la traza.</p>
+<p><strong>43.</strong> ★ Pruebe que si <span class="math notranslate nohighlight">\(A\)</span> es cuadrada y <span class="math notranslate nohighlight">\(A^TA=A^2\)</span>, entonces <span class="math notranslate nohighlight">\(A\)</span> es simétrica. <em>Sugerencia:</em> calcule <span class="math notranslate nohighlight">\(\operatorname{tr}\big[(A-A^T)^T(A-A^T)\big]\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>36.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}2&amp;\frac52&amp;\frac72\\ \frac52&amp;1&amp;1\\ \frac72&amp;1&amp;1\end{bmatrix}+\begin{bmatrix}0&amp;\frac12&amp;\frac12\\-\frac12&amp;0&amp;-1\\-\frac12&amp;1&amp;0\end{bmatrix}\)</span></p>
+<p class="sd-card-text"><strong>37.</strong> <span class="math notranslate nohighlight">\(\operatorname{tr}(A)=3\)</span>. <span class="math notranslate nohighlight">\(\operatorname{tr}(A^TA)\)</span> es la suma de los cuadrados de las componentes: <span class="math notranslate nohighlight">\(1+4+1+4+9+4+1+0+25=49\)</span>.</p>
+<p class="sd-card-text"><strong>38.</strong> En el ejemplo, los dos productos dan <span class="math notranslate nohighlight">\(AA^T=A^TA=10I\)</span>. En general:</p>
+<ul class="simple">
+<li><p>Si <span class="math notranslate nohighlight">\(A\)</span> es simétrica, <span class="math notranslate nohighlight">\(A^T=A\)</span>. Entonces <span class="math notranslate nohighlight">\(AA^T=A^2\)</span> y <span class="math notranslate nohighlight">\(A^TA=A^2\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(A\)</span> es antisimétrica, <span class="math notranslate nohighlight">\(A^T=-A\)</span>. Entonces <span class="math notranslate nohighlight">\(AA^T=A(-A)=-A^2\)</span> y <span class="math notranslate nohighlight">\(A^TA=(-A)A=-A^2\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(A\)</span> es ortogonal, <span class="math notranslate nohighlight">\(AA^T=I\)</span> y <span class="math notranslate nohighlight">\(A^TA=I\)</span> por definición.</p></li>
+</ul>
+<p class="sd-card-text"><strong>39.</strong> En los dos casos <span class="math notranslate nohighlight">\(Q^TQ=I\)</span>: cada columna mide 1 y el producto escalar de dos columnas distintas es 0. En la primera, por ejemplo, <span class="math notranslate nohighlight">\(\frac19(1\cdot2+2\cdot1+2\cdot(-2))=0\)</span>.</p>
+<p class="sd-card-text"><strong>40.</strong> Sean <span class="math notranslate nohighlight">\(Q_1\)</span> y <span class="math notranslate nohighlight">\(Q_2\)</span> ortogonales del mismo orden y <span class="math notranslate nohighlight">\(Q=Q_1Q_2\)</span>. Hay que comprobar los dos lados:</p>
+<div class="math notranslate nohighlight">
+\[
+Q^TQ=Q_2^T(Q_1^TQ_1)Q_2=Q_2^TIQ_2=Q_2^TQ_2=I,\qquad QQ^T=Q_1(Q_2Q_2^T)Q_1^T=Q_1IQ_1^T=I.
+\]</div>
+<p class="sd-card-text"><strong>41.</strong> La propiedad 3 del <a class="reference internal" href="02_05_traspuesta.html#prop-traza"><span class="std std-ref">Teorema 2.10</span></a> dice <span class="math notranslate nohighlight">\(\operatorname{tr}(CD)=\operatorname{tr}(DC)\)</span>. La usamos con <span class="math notranslate nohighlight">\(C=P^{-1}\)</span> y <span class="math notranslate nohighlight">\(D=AP\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\operatorname{tr}\big(P^{-1}(AP)\big)=\operatorname{tr}\big((AP)P^{-1}\big)=\operatorname{tr}\big(A(PP^{-1})\big)=\operatorname{tr}(A).
+\]</div>
+<p class="sd-card-text"><strong>42.</strong> (⇐) Si <span class="math notranslate nohighlight">\(A=O\)</span>, entonces <span class="math notranslate nohighlight">\(A^TA=O\)</span>. (⇒) Si <span class="math notranslate nohighlight">\(A^TA=O\)</span>, su traza es 0. Por la propiedad 4 del <a class="reference internal" href="02_05_traspuesta.html#prop-traza"><span class="std std-ref">Teorema 2.10</span></a>, esa traza es la suma de los cuadrados de todas las componentes de <span class="math notranslate nohighlight">\(A\)</span>. Una suma de cuadrados solo es 0 si cada uno lo es. Luego <span class="math notranslate nohighlight">\(a_{ij}=0\)</span> para todo <span class="math notranslate nohighlight">\(i\)</span> y <span class="math notranslate nohighlight">\(j\)</span>, y <span class="math notranslate nohighlight">\(A=O\)</span>.</p>
+<p class="sd-card-text"><strong>43.</strong> Sea <span class="math notranslate nohighlight">\(M=A-A^T\)</span>. Queremos probar que <span class="math notranslate nohighlight">\(M=O\)</span>. Por el ejercicio 42, basta ver que <span class="math notranslate nohighlight">\(M^TM=O\)</span>, y como su traza es una suma de cuadrados, basta ver que <span class="math notranslate nohighlight">\(\operatorname{tr}(M^TM)=0\)</span>. Como <span class="math notranslate nohighlight">\(M^T=A^T-A\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+M^TM=(A^T-A)(A-A^T)=A^TA-(A^T)^2-A^2+AA^T.
+\]</div>
+<p class="sd-card-text">Comparamos las cuatro trazas con <span class="math notranslate nohighlight">\(t=\operatorname{tr}(A^TA)\)</span>:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\operatorname{tr}(AA^T)=\operatorname{tr}(A^TA)=t\)</span>, por la propiedad 3 de la traza.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\operatorname{tr}(A^2)=t\)</span>, por la hipótesis <span class="math notranslate nohighlight">\(A^2=A^TA\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\operatorname{tr}\big((A^T)^2\big)=\operatorname{tr}\big((A^2)^T\big)=\operatorname{tr}(A^2)=t\)</span>.</p></li>
+</ul>
+<p class="sd-card-text">La traza total es <span class="math notranslate nohighlight">\(t-t-t+t=0\)</span>. Entonces <span class="math notranslate nohighlight">\(M=O\)</span>, es decir, <span class="math notranslate nohighlight">\(A=A^T\)</span>.</p>
+</div>
+</details></section>
+<section id="operaciones-elementales-e-inversa">
+<h2>Operaciones elementales e inversa<a class="headerlink" href="#operaciones-elementales-e-inversa" title="Link to this heading">#</a></h2>
+<p><strong>44.</strong> Halle la forma escalonada reducida y el rango de <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;2&amp;-1&amp;3\\2&amp;4&amp;1&amp;0\\3&amp;6&amp;0&amp;3\end{bmatrix}\)</span>.</p>
+<p><strong>45.</strong> Escriba la matriz elemental <span class="math notranslate nohighlight">\(3\times3\)</span> de cada operación y la de su inversa: a) <span class="math notranslate nohighlight">\(F_2\leftrightarrow F_3\)</span>; b) <span class="math notranslate nohighlight">\(F_1\to-4F_1\)</span>; c) <span class="math notranslate nohighlight">\(F_3\to F_3-5F_1\)</span>.</p>
+<p><strong>46.</strong> Determine si cada matriz es invertible y, si lo es, halle su inversa.</p>
+<p>a) <span class="math notranslate nohighlight">\(\begin{bmatrix}3&amp;-2\\5&amp;-4\end{bmatrix}\)</span> b) <span class="math notranslate nohighlight">\(\begin{bmatrix}4&amp;-7\\-8&amp;14\end{bmatrix}\)</span> c) <span class="math notranslate nohighlight">\(\begin{bmatrix}a&amp;b\\-a&amp;-b\end{bmatrix}\)</span> d) <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;1&amp;1\\0&amp;2&amp;3\\5&amp;5&amp;1\end{bmatrix}\)</span></p>
+<p>e) <span class="math notranslate nohighlight">\(\begin{bmatrix}0&amp;1&amp;3\\3&amp;4&amp;-2\\-1&amp;5&amp;8\end{bmatrix}\)</span> f) <span class="math notranslate nohighlight">\(\begin{bmatrix}3&amp;2&amp;1\\0&amp;2&amp;2\\0&amp;0&amp;-1\end{bmatrix}\)</span> g) <span class="math notranslate nohighlight">\(\begin{bmatrix}0&amp;0&amp;1\\0&amp;1&amp;1\\1&amp;1&amp;1\end{bmatrix}\)</span> h) <span class="math notranslate nohighlight">\(\begin{bmatrix}2&amp;24&amp;48\\0&amp;-3&amp;12\\0&amp;0&amp;2\end{bmatrix}\)</span></p>
+<p><strong>47.</strong> Verifique que la inversa de <span class="math notranslate nohighlight">\(\begin{bmatrix}3&amp;6&amp;7\\0&amp;2&amp;0\\1&amp;1&amp;2\end{bmatrix}\)</span> es <span class="math notranslate nohighlight">\(\begin{bmatrix}-2&amp;\frac52&amp;7\\0&amp;\frac12&amp;0\\1&amp;-\frac32&amp;-3\end{bmatrix}\)</span>.</p>
+<p><strong>48.</strong> Halle la inversa de <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;2&amp;3&amp;4\\1&amp;1&amp;0&amp;0\\2&amp;3&amp;-1&amp;2\\0&amp;2&amp;0&amp;3\end{bmatrix}\)</span>.</p>
+<p><strong>49.</strong> Escriba <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}\)</span> como producto de matrices elementales.</p>
+<p><strong>50.</strong> Halle <span class="math notranslate nohighlight">\(X\)</span> si <span class="math notranslate nohighlight">\(2X-A^2=B\)</span>, con <span class="math notranslate nohighlight">\(A=\begin{bmatrix}1&amp;-1\\2&amp;0\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(B=\begin{bmatrix}3&amp;2\\-1&amp;4\end{bmatrix}\)</span>.</p>
+<p><strong>51.</strong> Dé dos matrices invertibles <span class="math notranslate nohighlight">\(3\times3\)</span> cuya suma no sea invertible.</p>
+<p><strong>52.</strong> Pruebe que la inversa de una matriz antisimétrica invertible es antisimétrica.</p>
+<p><strong>53.</strong> Pruebe que si una matriz cuadrada tiene una columna nula, no es invertible.</p>
+<p><strong>54.</strong> ★ Suponga que <span class="math notranslate nohighlight">\(N^k=O\)</span>. Pruebe que <span class="math notranslate nohighlight">\(I-N\)</span> es invertible y que <span class="math notranslate nohighlight">\((I-N)^{-1}=I+N+N^2+\cdots+N^{k-1}\)</span>.</p>
+<p><strong>55.</strong> Halle <span class="math notranslate nohighlight">\(C\)</span> y <span class="math notranslate nohighlight">\(R\)</span> tales que <span class="math notranslate nohighlight">\(A=CR\)</span> para la matriz del ejercicio 44.</p>
+<p><strong>56.</strong> Halle todas las inversas izquierdas de <span class="math notranslate nohighlight">\(\begin{bmatrix}1\\2\end{bmatrix}\)</span>. ¿Tiene inversa derecha?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>44.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;2&amp;0&amp;1\\0&amp;0&amp;1&amp;-2\\0&amp;0&amp;0&amp;0\end{bmatrix}\)</span>; rango 2.</p>
+<p class="sd-card-text"><strong>45.</strong> La operación inversa es: a) la misma; b) <span class="math notranslate nohighlight">\(F_1\to-\frac14F_1\)</span>; c) <span class="math notranslate nohighlight">\(F_3\to F_3+5F_1\)</span>.</p>
+<p class="sd-card-text"><strong>46.</strong> a) <span class="math notranslate nohighlight">\(\begin{bmatrix}2&amp;-1\\ \frac52&amp;-\frac32\end{bmatrix}\)</span>. b) y c) no son invertibles. d) <span class="math notranslate nohighlight">\(\frac18\begin{bmatrix}13&amp;-4&amp;-1\\-15&amp;4&amp;3\\10&amp;0&amp;-2\end{bmatrix}\)</span>. e) <span class="math notranslate nohighlight">\(\frac1{35}\begin{bmatrix}42&amp;7&amp;-14\\-22&amp;3&amp;9\\19&amp;-1&amp;-3\end{bmatrix}\)</span>. f) <span class="math notranslate nohighlight">\(\begin{bmatrix}\frac13&amp;-\frac13&amp;-\frac13\\0&amp;\frac12&amp;1\\0&amp;0&amp;-1\end{bmatrix}\)</span>. g) <span class="math notranslate nohighlight">\(\begin{bmatrix}0&amp;-1&amp;1\\-1&amp;1&amp;0\\1&amp;0&amp;0\end{bmatrix}\)</span>. h) <span class="math notranslate nohighlight">\(\begin{bmatrix}\frac12&amp;4&amp;-36\\0&amp;-\frac13&amp;2\\0&amp;0&amp;\frac12\end{bmatrix}\)</span>.</p>
+<p class="sd-card-text"><strong>47.</strong> Al multiplicar las dos matrices se obtiene <span class="math notranslate nohighlight">\(I_3\)</span>. La primera componente, por ejemplo, es <span class="math notranslate nohighlight">\(3(-2)+6(0)+7(1)=1\)</span>.</p>
+<p class="sd-card-text"><strong>48.</strong> <span class="math notranslate nohighlight">\(\frac18\begin{bmatrix}3&amp;-13&amp;9&amp;-10\\-3&amp;21&amp;-9&amp;10\\1&amp;9&amp;-5&amp;2\\2&amp;-14&amp;6&amp;-4\end{bmatrix}\)</span></p>
+<p class="sd-card-text"><strong>49.</strong> Una posibilidad: <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;0\\3&amp;1\end{bmatrix}\begin{bmatrix}1&amp;0\\0&amp;-2\end{bmatrix}\begin{bmatrix}1&amp;2\\0&amp;1\end{bmatrix}\)</span>.</p>
+<p class="sd-card-text"><strong>50.</strong> <span class="math notranslate nohighlight">\(A^2=\begin{bmatrix}-1&amp;-1\\2&amp;-2\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(X=\frac12(A^2+B)=\begin{bmatrix}1&amp;\frac12\\ \frac12&amp;1\end{bmatrix}\)</span>.</p>
+<p class="sd-card-text"><strong>51.</strong> <span class="math notranslate nohighlight">\(I_3\)</span> y <span class="math notranslate nohighlight">\(-I_3\)</span>.</p>
+<p class="sd-card-text"><strong>52.</strong> La hipótesis es <span class="math notranslate nohighlight">\(A^T=-A\)</span>. Usamos las propiedades 4 y 3 del <a class="reference internal" href="02_07_inversa.html#prop-inv"><span class="std std-ref">Teorema 2.18</span></a>:</p>
+<div class="math notranslate nohighlight">
+\[
+(A^{-1})^T=(A^T)^{-1}=(-A)^{-1}=-A^{-1}.
+\]</div>
+<p class="sd-card-text">La traspuesta de <span class="math notranslate nohighlight">\(A^{-1}\)</span> es su opuesta: <span class="math notranslate nohighlight">\(A^{-1}\)</span> es antisimétrica.</p>
+<p class="sd-card-text"><strong>53.</strong> Suponga que la columna <span class="math notranslate nohighlight">\(j\)</span> de <span class="math notranslate nohighlight">\(A\)</span> es nula. Por el <a class="reference internal" href="02_04_producto.html#ax-columnas"><span class="std std-ref">Teorema 2.2</span></a>, <span class="math notranslate nohighlight">\(A\mathbf{e}_j=A^{(j)}=\mathbf{0}\)</span>, y <span class="math notranslate nohighlight">\(\mathbf{e}_j\neq\mathbf{0}\)</span>. El sistema <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> tiene una solución no nula y, por el <a class="reference internal" href="02_07_inversa.html#tmi"><span class="std std-ref">Teorema 2.19</span></a>, <span class="math notranslate nohighlight">\(A\)</span> no es invertible. <em>Otra manera:</em> para toda matriz <span class="math notranslate nohighlight">\(B\)</span>, la columna <span class="math notranslate nohighlight">\(j\)</span> de <span class="math notranslate nohighlight">\(BA\)</span> es <span class="math notranslate nohighlight">\(BA^{(j)}=\mathbf{0}\)</span>, así que <span class="math notranslate nohighlight">\(BA\)</span> nunca puede ser <span class="math notranslate nohighlight">\(I\)</span>.</p>
+<p class="sd-card-text"><strong>54.</strong> Multiplicamos <span class="math notranslate nohighlight">\(I-N\)</span> por la candidata y distribuimos:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+(I-N)(I+N+\cdots+N^{k-1})&amp;=(I+N+\cdots+N^{k-1})-(N+N^2+\cdots+N^k)\\
+&amp;=I-N^k=I.
+\end{aligned}
+\end{split}\]</div>
+<p class="sd-card-text">Los términos <span class="math notranslate nohighlight">\(N,N^2,\dots,N^{k-1}\)</span> aparecen en los dos paréntesis y se cancelan; al final se usa <span class="math notranslate nohighlight">\(N^k=O\)</span>. Como las matrices son cuadradas, basta comprobar un lado (<a class="reference internal" href="02_07_inversa.html#un-lado"><span class="std std-ref">Teorema 2.20</span></a>).</p>
+<p class="sd-card-text"><strong>55.</strong> <span class="math notranslate nohighlight">\(C=\begin{bmatrix}1&amp;-1\\2&amp;1\\3&amp;0\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(R=\begin{bmatrix}1&amp;2&amp;0&amp;1\\0&amp;0&amp;1&amp;-2\end{bmatrix}\)</span>.</p>
+<p class="sd-card-text"><strong>56.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}1-2t&amp;t\end{bmatrix}\)</span> con <span class="math notranslate nohighlight">\(t\in\mathbb{R}\)</span>. No tiene inversa derecha, porque su rango es 1 y tiene 2 filas.</p>
+</div>
+</details></section>
+<section id="factorizacion-lu">
+<h2>Factorización LU<a class="headerlink" href="#factorizacion-lu" title="Link to this heading">#</a></h2>
+<p><strong>57.</strong> Halle la factorización <span class="math notranslate nohighlight">\(LU\)</span> de a) <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;2\\3&amp;4\end{bmatrix}\)</span>; b) <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;2&amp;3\\4&amp;5&amp;6\\7&amp;8&amp;10\end{bmatrix}\)</span>.</p>
+<p><strong>58.</strong> Con la factorización del ejercicio anterior, parte b), resuelva <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> para <span class="math notranslate nohighlight">\(\mathbf{b}=(6,15,25)^T\)</span> y para <span class="math notranslate nohighlight">\(\mathbf{b}=(1,1,1)^T\)</span>.</p>
+<p><strong>59.</strong> Pruebe directamente que <span class="math notranslate nohighlight">\(\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}\)</span> no tiene factorización <span class="math notranslate nohighlight">\(LU\)</span>.</p>
+<p><strong>60.</strong> Halle la factorización <span class="math notranslate nohighlight">\(LDL^T\)</span> de <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;2&amp;-1\\2&amp;6&amp;2\\-1&amp;2&amp;12\end{bmatrix}\)</span>.</p>
+<p><strong>61.</strong> 🐍 Genere una matriz aleatoria <span class="math notranslate nohighlight">\(2000\times2000\)</span> y 50 vectores <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>. Compare el tiempo de llamar 50 veces a <code class="docutils literal notranslate"><span class="pre">np.linalg.solve</span></code> con el de usar <code class="docutils literal notranslate"><span class="pre">lu_factor</span></code> una vez y <code class="docutils literal notranslate"><span class="pre">lu_solve</span></code> 50 veces.</p>
+<p><strong>62.</strong> Halle la factorización <span class="math notranslate nohighlight">\(LU\)</span> de la matriz tridiagonal <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;1&amp;0\\1&amp;3&amp;1\\0&amp;2&amp;5\end{bmatrix}\)</span>. ¿Dónde quedaron los ceros?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>57.</strong> a) <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;0\\3&amp;1\end{bmatrix}\begin{bmatrix}1&amp;2\\0&amp;-2\end{bmatrix}\)</span>. b) <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;0&amp;0\\4&amp;1&amp;0\\7&amp;2&amp;1\end{bmatrix}\begin{bmatrix}1&amp;2&amp;3\\0&amp;-3&amp;-6\\0&amp;0&amp;1\end{bmatrix}\)</span>.</p>
+<p class="sd-card-text"><strong>58.</strong> <span class="math notranslate nohighlight">\(\mathbf{y}=(6,-9,1)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{x}=(1,1,1)\)</span>. Para el segundo, <span class="math notranslate nohighlight">\(\mathbf{y}=(1,-3,0)\)</span> y <span class="math notranslate nohighlight">\(\mathbf{x}=(-1,1,0)\)</span>.</p>
+<p class="sd-card-text"><strong>59.</strong> Por contradicción: suponga que existe la factorización. Entonces</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}0&amp;1\\1&amp;0\end{bmatrix}=\begin{bmatrix}1&amp;0\\ \ell&amp;1\end{bmatrix}\begin{bmatrix}u&amp;v\\0&amp;w\end{bmatrix}=\begin{bmatrix}u&amp;v\\ \ell u&amp;\ell v+w\end{bmatrix}.
+\end{split}\]</div>
+<p class="sd-card-text">El lugar <span class="math notranslate nohighlight">\((1,1)\)</span> obliga a <span class="math notranslate nohighlight">\(u=0\)</span>. El lugar <span class="math notranslate nohighlight">\((2,1)\)</span> exige <span class="math notranslate nohighlight">\(\ell u=1\)</span>, pero <span class="math notranslate nohighlight">\(\ell\cdot0=0\)</span>. Es imposible.</p>
+<p class="sd-card-text"><strong>60.</strong> <span class="math notranslate nohighlight">\(L=\begin{bmatrix}1&amp;0&amp;0\\2&amp;1&amp;0\\-1&amp;2&amp;1\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(D=\operatorname{diag}(1,2,3)\)</span>.</p>
+<p class="sd-card-text"><strong>61.</strong> Con <code class="docutils literal notranslate"><span class="pre">solve</span></code> se paga la factorización 50 veces; con <code class="docutils literal notranslate"><span class="pre">lu_factor</span></code>, una. El segundo método es decenas de veces más rápido; el valor exacto depende del computador. Si reúne los 50 vectores en una matriz <span class="math notranslate nohighlight">\(B\)</span>, <code class="docutils literal notranslate"><span class="pre">np.linalg.solve(A,</span> <span class="pre">B)</span></code> también factoriza una sola vez.</p>
+<p class="sd-card-text"><strong>62.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;0&amp;0\\1&amp;1&amp;0\\0&amp;1&amp;1\end{bmatrix}\begin{bmatrix}1&amp;1&amp;0\\0&amp;2&amp;1\\0&amp;0&amp;4\end{bmatrix}\)</span>. Los ceros de las esquinas se conservaron.</p>
+</div>
+</details></section>
+<section id="aplicaciones">
+<h2>Aplicaciones<a class="headerlink" href="#aplicaciones" title="Link to this heading">#</a></h2>
+<p><strong>63.</strong> Un taller recibe pedidos de 2 anillos, 3 pares de aretes, 5 prendedores y 1 collar. Un anillo requiere 1 hora de trabajo; un par de aretes, 1.5; un prendedor, 0.5, y un collar, 2. Exprese el total de horas como producto de matrices y calcúlelo.</p>
+<p><strong>64.</strong> En una red de 4 nodos hay conexiones dobles <span class="math notranslate nohighlight">\(1\)</span>–<span class="math notranslate nohighlight">\(2\)</span>, <span class="math notranslate nohighlight">\(2\)</span>–<span class="math notranslate nohighlight">\(3\)</span>, <span class="math notranslate nohighlight">\(3\)</span>–<span class="math notranslate nohighlight">\(4\)</span> y <span class="math notranslate nohighlight">\(4\)</span>–<span class="math notranslate nohighlight">\(1\)</span> (un ciclo). Escriba la matriz de adyacencia y halle cuántos caminos de longitud 2 y de longitud 3 van del nodo 1 al nodo 3.</p>
+<p><strong>65.</strong> Con la clave <span class="math notranslate nohighlight">\(K=\begin{bmatrix}2&amp;3\\1&amp;2\end{bmatrix}\)</span> y el alfabeto de 27 letras, cifre a mano la palabra SI y descífrela para comprobar.</p>
+<p><strong>66.</strong> 🐍 Una traslación no es lineal, pero se logra con matrices <span class="math notranslate nohighlight">\(3\times3\)</span> si se escribe el punto <span class="math notranslate nohighlight">\((x,y)\)</span> como <span class="math notranslate nohighlight">\((x,y,1)^T\)</span>. Compruebe que <span class="math notranslate nohighlight">\(T=\begin{bmatrix}1&amp;0&amp;h\\0&amp;1&amp;k\\0&amp;0&amp;1\end{bmatrix}\)</span> traslada <span class="math notranslate nohighlight">\(h\)</span> y <span class="math notranslate nohighlight">\(k\)</span>, y construya una sola matriz que gire 90° alrededor del punto <span class="math notranslate nohighlight">\((2,1)\)</span>.</p>
+<p><strong>67.</strong> Escriba la matriz de incidencia de la red con conexiones <span class="math notranslate nohighlight">\(1\to2\)</span>, <span class="math notranslate nohighlight">\(2\to3\)</span>, <span class="math notranslate nohighlight">\(3\to4\)</span> y <span class="math notranslate nohighlight">\(4\to1\)</span>. Halle su rango y todos los flujos <span class="math notranslate nohighlight">\(\mathbf{y}\)</span> con <span class="math notranslate nohighlight">\(M^T\mathbf{y}=\mathbf{0}\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>63.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}2&amp;3&amp;5&amp;1\end{bmatrix}\begin{bmatrix}1\\1.5\\0.5\\2\end{bmatrix}=2+4.5+2.5+2=11\)</span> horas.</p>
+<p class="sd-card-text"><strong>64.</strong> <span class="math notranslate nohighlight">\(A=\begin{bmatrix}0&amp;1&amp;0&amp;1\\1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\\1&amp;0&amp;1&amp;0\end{bmatrix}\)</span>. <span class="math notranslate nohighlight">\((A^2)_{13}=2\)</span> (por el nodo 2 o por el 4) y <span class="math notranslate nohighlight">\((A^3)_{13}=0\)</span>.</p>
+<p class="sd-card-text"><strong>65.</strong> SI es <span class="math notranslate nohighlight">\((19,8)\)</span>. <span class="math notranslate nohighlight">\(K\)</span> da <span class="math notranslate nohighlight">\((62,35)\equiv(8,8)\)</span>, es decir, II. Al descifrar, <span class="math notranslate nohighlight">\((2\cdot8-3\cdot8,\,-8+16)=(-8,8)\equiv(19,8)\)</span>: SI.</p>
+<p class="sd-card-text"><strong>66.</strong> Se traslada el centro al origen, se gira y se devuelve: <span class="math notranslate nohighlight">\(T_{(2,1)}\,R\,T_{(-2,-1)}=\begin{bmatrix}0&amp;-1&amp;3\\1&amp;0&amp;-1\\0&amp;0&amp;1\end{bmatrix}\)</span>. El punto <span class="math notranslate nohighlight">\((2,1)\)</span> queda fijo.</p>
+<p class="sd-card-text"><strong>67.</strong> <span class="math notranslate nohighlight">\(M=\begin{bmatrix}-1&amp;1&amp;0&amp;0\\0&amp;-1&amp;1&amp;0\\0&amp;0&amp;-1&amp;1\\1&amp;0&amp;0&amp;-1\end{bmatrix}\)</span>, de rango 3. Los flujos son <span class="math notranslate nohighlight">\(t(1,1,1,1)\)</span>: lo mismo circula por todo el ciclo.</p>
+</div>
+</details></section>
+<section id="demostraciones">
+<h2>Demostraciones<a class="headerlink" href="#demostraciones" title="Link to this heading">#</a></h2>
+<p>Demostrar es explicar por qué algo ocurre <strong>siempre</strong>, no solo en los ejemplos que uno probó. Antes de empezar, escriba tres cosas: qué se supone (la hipótesis), qué se quiere probar (la conclusión) y qué dicen las definiciones de las palabras que aparecen. Muchas veces con eso ya se ve el camino. Estas son las estrategias que más se han usado en el módulo:</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Estrategia</p></th>
+<th class="head"><p>Cuándo sirve</p></th>
+<th class="head"><p>Dónde se usó</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Componente a componente</p></td>
+<td><p>Para probar que dos matrices son iguales</p></td>
+<td><p><a class="reference internal" href="02_03_suma.html#prop-suma"><span class="std std-ref">Teorema 2.1</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Con álgebra de matrices</p></td>
+<td><p>Cuando bastan las propiedades ya probadas</p></td>
+<td><p><a class="reference internal" href="02_05_traspuesta.html#ata"><span class="std std-ref">Teorema 2.7</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Candidata y comprobación</p></td>
+<td><p>Para probar que una matriz es la inversa de otra</p></td>
+<td><p><a class="reference internal" href="02_07_inversa.html#prop-inv"><span class="std std-ref">Teorema 2.18</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Contradicción</p></td>
+<td><p>Cuando negar la conclusión da información útil</p></td>
+<td><p><a class="reference internal" href="02_07_inversa.html#inv-2x2"><span class="std std-ref">Teorema 2.17</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Inducción</p></td>
+<td><p>Cuando el enunciado depende de un número natural</p></td>
+<td><p><a class="reference internal" href="02_09_aplicaciones.html#caminos"><span class="std std-ref">Teorema 2.28</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dos implicaciones</p></td>
+<td><p>Cuando el enunciado dice «si y solo si»</p></td>
+<td><p><a class="reference internal" href="02_04_producto.html#lineal-matriz"><span class="std std-ref">Teorema 2.5</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>Contraejemplo</p></td>
+<td><p>Para probar que una afirmación es <strong>falsa</strong></p></td>
+<td><p>Basta uno</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Un ejemplo numérico no demuestra una afirmación general, pero ayuda a entenderla. Un contraejemplo sí basta para refutarla.</p>
+<div class="alerta admonition">
+<p class="admonition-title">Cuidado. Tres errores frecuentes</p>
+<ul class="simple">
+<li><p><strong>Suponer lo que se quiere probar.</strong> Si empieza escribiendo la conclusión y llega a <span class="math notranslate nohighlight">\(0=0\)</span>, no ha demostrado nada.</p></li>
+<li><p><strong>Conmutar matrices sin permiso.</strong> <span class="math notranslate nohighlight">\(AB\)</span> y <span class="math notranslate nohighlight">\(BA\)</span> pueden ser distintas.</p></li>
+<li><p><strong>Cancelar o dividir.</strong> De <span class="math notranslate nohighlight">\(AB=AC\)</span> no se sigue <span class="math notranslate nohighlight">\(B=C\)</span>, salvo que <span class="math notranslate nohighlight">\(A\)</span> sea invertible.</p></li>
+</ul>
+</div>
+<section id="vectores-suma-y-producto">
+<h3>Vectores, suma y producto<a class="headerlink" href="#vectores-suma-y-producto" title="Link to this heading">#</a></h3>
+<p><strong>68.</strong> Sean <span class="math notranslate nohighlight">\(\mathbf{u},\mathbf{v},\mathbf{w}\in\mathbb{R}^n\)</span> y <span class="math notranslate nohighlight">\(k\in\mathbb{R}\)</span>. Pruebe que <span class="math notranslate nohighlight">\(\mathbf{u}\cdot\mathbf{v}=\mathbf{v}\cdot\mathbf{u}\)</span>, que <span class="math notranslate nohighlight">\(\mathbf{u}\cdot(\mathbf{v}+\mathbf{w})=\mathbf{u}\cdot\mathbf{v}+\mathbf{u}\cdot\mathbf{w}\)</span> y que <span class="math notranslate nohighlight">\((k\mathbf{u})\cdot\mathbf{v}=k(\mathbf{u}\cdot\mathbf{v})\)</span>.</p>
+<p><strong>69.</strong> Pruebe que <span class="math notranslate nohighlight">\(\mathbf{u}\cdot\mathbf{u}\geq0\)</span>, y que <span class="math notranslate nohighlight">\(\mathbf{u}\cdot\mathbf{u}=0\)</span> si y solo si <span class="math notranslate nohighlight">\(\mathbf{u}=\mathbf{0}\)</span>.</p>
+<p><strong>70.</strong> Pruebe que si <span class="math notranslate nohighlight">\(\mathbf{u}\cdot\mathbf{w}=0\)</span> para <strong>todo</strong> <span class="math notranslate nohighlight">\(\mathbf{w}\in\mathbb{R}^n\)</span>, entonces <span class="math notranslate nohighlight">\(\mathbf{u}=\mathbf{0}\)</span>. <em>Sugerencia:</em> escoja bien un <span class="math notranslate nohighlight">\(\mathbf{w}\)</span>.</p>
+<p><strong>71.</strong> Pruebe que las diagonales de un paralelogramo miden lo mismo si y solo si el paralelogramo es un rectángulo. <em>Sugerencia:</em> las diagonales son <span class="math notranslate nohighlight">\(\mathbf{u}+\mathbf{v}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{u}-\mathbf{v}\)</span>; calcule <span class="math notranslate nohighlight">\(\|\mathbf{u}+\mathbf{v}\|^2-\|\mathbf{u}-\mathbf{v}\|^2\)</span>.</p>
+<p><strong>72.</strong> Sean <span class="math notranslate nohighlight">\(A,B\in\mathbb{R}^{m\times n}\)</span>. Pruebe que si <span class="math notranslate nohighlight">\(A\mathbf{x}=B\mathbf{x}\)</span> para todo <span class="math notranslate nohighlight">\(\mathbf{x}\in\mathbb{R}^n\)</span>, entonces <span class="math notranslate nohighlight">\(A=B\)</span>.</p>
+<p><strong>73.</strong> Pruebe que si <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> conmutan con <span class="math notranslate nohighlight">\(C\)</span>, entonces <span class="math notranslate nohighlight">\(A+B\)</span> y <span class="math notranslate nohighlight">\(AB\)</span> también conmutan con <span class="math notranslate nohighlight">\(C\)</span>.</p>
+<p><strong>74.</strong> Pruebe por inducción que <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;a\\0&amp;1\end{bmatrix}^n=\begin{bmatrix}1&amp;na\\0&amp;1\end{bmatrix}\)</span> para todo <span class="math notranslate nohighlight">\(n\geq1\)</span>.</p>
+<p><strong>75.</strong> Suponga que <span class="math notranslate nohighlight">\(AB=BA\)</span>. Pruebe por inducción que <span class="math notranslate nohighlight">\(AB^k=B^kA\)</span> y, con eso, que <span class="math notranslate nohighlight">\((AB)^k=A^kB^k\)</span> para todo <span class="math notranslate nohighlight">\(k\geq1\)</span>.</p>
+<p><strong>76.</strong> Sea <span class="math notranslate nohighlight">\(D\)</span> una matriz diagonal con todos los números de la diagonal <strong>distintos entre sí</strong>. Pruebe que <span class="math notranslate nohighlight">\(AD=DA\)</span> si y solo si <span class="math notranslate nohighlight">\(A\)</span> es diagonal.</p>
+<p><strong>77.</strong> ★ Pruebe que una matriz <span class="math notranslate nohighlight">\(A\)</span> de orden <span class="math notranslate nohighlight">\(n\)</span> conmuta con <strong>todas</strong> las matrices de orden <span class="math notranslate nohighlight">\(n\)</span> si y solo si <span class="math notranslate nohighlight">\(A=\alpha I_n\)</span> para algún número <span class="math notranslate nohighlight">\(\alpha\)</span>. <em>Sugerencia:</em> use la matriz <span class="math notranslate nohighlight">\(E_{pq}\)</span>, que tiene un 1 en el lugar <span class="math notranslate nohighlight">\(pq\)</span> y ceros en los demás.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Demostraciones</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>68.</strong> Se escriben las definiciones y se usan las propiedades de los números reales.</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\mathbf{u}\cdot\mathbf{v}=\sum_iu_iv_i=\sum_iv_iu_i=\mathbf{v}\cdot\mathbf{u}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\mathbf{u}\cdot(\mathbf{v}+\mathbf{w})=\sum_iu_i(v_i+w_i)=\sum_iu_iv_i+\sum_iu_iw_i=\mathbf{u}\cdot\mathbf{v}+\mathbf{u}\cdot\mathbf{w}\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\((k\mathbf{u})\cdot\mathbf{v}=\sum_i(ku_i)v_i=k\sum_iu_iv_i=k(\mathbf{u}\cdot\mathbf{v})\)</span>.</p></li>
+</ul>
+<p class="sd-card-text"><strong>69.</strong> <span class="math notranslate nohighlight">\(\mathbf{u}\cdot\mathbf{u}=u_1^2+\cdots+u_n^2\)</span>. Es una suma de cuadrados, y ningún cuadrado es negativo: la suma es mayor o igual que 0.</p>
+<p class="sd-card-text">(⇐) Si <span class="math notranslate nohighlight">\(\mathbf{u}=\mathbf{0}\)</span>, todos los sumandos son 0. (⇒) Si la suma es 0, todos los sumandos deben ser 0, porque si uno fuera positivo la suma también lo sería. De <span class="math notranslate nohighlight">\(u_i^2=0\)</span> se sigue <span class="math notranslate nohighlight">\(u_i=0\)</span> para todo <span class="math notranslate nohighlight">\(i\)</span>.</p>
+<p class="sd-card-text"><strong>70.</strong> La hipótesis vale para todo <span class="math notranslate nohighlight">\(\mathbf{w}\)</span>; en particular, para <span class="math notranslate nohighlight">\(\mathbf{w}=\mathbf{u}\)</span>. Entonces <span class="math notranslate nohighlight">\(\mathbf{u}\cdot\mathbf{u}=0\)</span> y, por el ejercicio 69, <span class="math notranslate nohighlight">\(\mathbf{u}=\mathbf{0}\)</span>.</p>
+<p class="sd-card-text"><strong>71.</strong> Con el ejercicio 68,</p>
+<div class="math notranslate nohighlight">
+\[
+\|\mathbf{u}+\mathbf{v}\|^2=(\mathbf{u}+\mathbf{v})\cdot(\mathbf{u}+\mathbf{v})=\|\mathbf{u}\|^2+2\,\mathbf{u}\cdot\mathbf{v}+\|\mathbf{v}\|^2,\qquad
+\|\mathbf{u}-\mathbf{v}\|^2=\|\mathbf{u}\|^2-2\,\mathbf{u}\cdot\mathbf{v}+\|\mathbf{v}\|^2.
+\]</div>
+<p class="sd-card-text">Al restar, <span class="math notranslate nohighlight">\(\|\mathbf{u}+\mathbf{v}\|^2-\|\mathbf{u}-\mathbf{v}\|^2=4\,\mathbf{u}\cdot\mathbf{v}\)</span>. Las diagonales miden lo mismo si y solo si el lado izquierdo es 0, es decir, si y solo si <span class="math notranslate nohighlight">\(\mathbf{u}\cdot\mathbf{v}=0\)</span>. Eso significa que los lados son perpendiculares, y un paralelogramo con lados perpendiculares es un rectángulo.</p>
+<p class="sd-card-text"><strong>72.</strong> La igualdad vale para todo <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>; en particular, para <span class="math notranslate nohighlight">\(\mathbf{x}=\mathbf{e}_j\)</span>. Por el <a class="reference internal" href="02_04_producto.html#ax-columnas"><span class="std std-ref">Teorema 2.2</span></a>, <span class="math notranslate nohighlight">\(A^{(j)}=A\mathbf{e}_j=B\mathbf{e}_j=B^{(j)}\)</span>. Esto ocurre para <span class="math notranslate nohighlight">\(j=1,\dots,n\)</span>: las matrices tienen las mismas columnas y son iguales.</p>
+<p class="sd-card-text"><strong>73.</strong> Hipótesis: <span class="math notranslate nohighlight">\(AC=CA\)</span> y <span class="math notranslate nohighlight">\(BC=CB\)</span>.</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\((A+B)C=AC+BC=CA+CB=C(A+B)\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\((AB)C=A(BC)=A(CB)=(AC)B=(CA)B=C(AB)\)</span>. Se usa la asociativa para agrupar y, dos veces, la hipótesis.</p></li>
+</ul>
+<p class="sd-card-text"><strong>74.</strong> <em>Caso inicial, <span class="math notranslate nohighlight">\(n=1\)</span>.</em> Los dos lados son la misma matriz.</p>
+<p class="sd-card-text"><em>Paso de <span class="math notranslate nohighlight">\(n\)</span> a <span class="math notranslate nohighlight">\(n+1\)</span>.</em> Suponga que la fórmula vale para <span class="math notranslate nohighlight">\(n\)</span>. Entonces</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}1&amp;a\\0&amp;1\end{bmatrix}^{n+1}=\begin{bmatrix}1&amp;a\\0&amp;1\end{bmatrix}^{n}\begin{bmatrix}1&amp;a\\0&amp;1\end{bmatrix}=\begin{bmatrix}1&amp;na\\0&amp;1\end{bmatrix}\begin{bmatrix}1&amp;a\\0&amp;1\end{bmatrix}=\begin{bmatrix}1&amp;a+na\\0&amp;1\end{bmatrix}=\begin{bmatrix}1&amp;(n+1)a\\0&amp;1\end{bmatrix}.
+\end{split}\]</div>
+<p class="sd-card-text">Es la fórmula para <span class="math notranslate nohighlight">\(n+1\)</span>.</p>
+<p class="sd-card-text"><strong>75.</strong> <strong>Primera parte.</strong> Para <span class="math notranslate nohighlight">\(k=1\)</span> es la hipótesis. Si <span class="math notranslate nohighlight">\(AB^k=B^kA\)</span>, entonces</p>
+<div class="math notranslate nohighlight">
+\[
+AB^{k+1}=(AB^k)B=(B^kA)B=B^k(AB)=B^k(BA)=B^{k+1}A.
+\]</div>
+<p class="sd-card-text"><strong>Segunda parte.</strong> Para <span class="math notranslate nohighlight">\(k=1\)</span> no hay nada que probar. Si <span class="math notranslate nohighlight">\((AB)^k=A^kB^k\)</span>, entonces</p>
+<div class="math notranslate nohighlight">
+\[
+(AB)^{k+1}=(AB)^k(AB)=A^kB^kAB=A^k(B^kA)B=A^k(AB^k)B=A^{k+1}B^{k+1}.
+\]</div>
+<p class="sd-card-text">En la cuarta igualdad se usó la primera parte.</p>
+<p class="sd-card-text"><strong>76.</strong> Sean <span class="math notranslate nohighlight">\(d_1,\dots,d_n\)</span> los números de la diagonal de <span class="math notranslate nohighlight">\(D\)</span>. Multiplicar por <span class="math notranslate nohighlight">\(D\)</span> a la derecha multiplica la columna <span class="math notranslate nohighlight">\(j\)</span> por <span class="math notranslate nohighlight">\(d_j\)</span>; a la izquierda, multiplica la fila <span class="math notranslate nohighlight">\(i\)</span> por <span class="math notranslate nohighlight">\(d_i\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+(AD)_{ij}=a_{ij}d_j,\qquad (DA)_{ij}=d_ia_{ij}.
+\]</div>
+<p class="sd-card-text">Entonces <span class="math notranslate nohighlight">\(AD=DA\)</span> si y solo si <span class="math notranslate nohighlight">\((d_j-d_i)a_{ij}=0\)</span> para todo <span class="math notranslate nohighlight">\(i\)</span> y todo <span class="math notranslate nohighlight">\(j\)</span>.</p>
+<p class="sd-card-text">(⇒) Si <span class="math notranslate nohighlight">\(i\neq j\)</span>, <span class="math notranslate nohighlight">\(d_j-d_i\neq0\)</span> y por eso <span class="math notranslate nohighlight">\(a_{ij}=0\)</span>. <span class="math notranslate nohighlight">\(A\)</span> es diagonal. (⇐) Si <span class="math notranslate nohighlight">\(A\)</span> es diagonal, para <span class="math notranslate nohighlight">\(i\neq j\)</span> el factor <span class="math notranslate nohighlight">\(a_{ij}\)</span> es 0, y para <span class="math notranslate nohighlight">\(i=j\)</span> lo es <span class="math notranslate nohighlight">\(d_j-d_i\)</span>. La condición se cumple siempre.</p>
+<p class="sd-card-text"><strong>77.</strong> (⇐) Si <span class="math notranslate nohighlight">\(A=\alpha I_n\)</span>, entonces <span class="math notranslate nohighlight">\(AX=\alpha X=XA\)</span> para toda <span class="math notranslate nohighlight">\(X\)</span>.</p>
+<p class="sd-card-text">(⇒) Suponga que <span class="math notranslate nohighlight">\(A\)</span> conmuta con todas; en particular, con <span class="math notranslate nohighlight">\(E_{pq}\)</span>. Calculamos los dos productos. <span class="math notranslate nohighlight">\(AE_{pq}\)</span> tiene la columna <span class="math notranslate nohighlight">\(p\)</span> de <span class="math notranslate nohighlight">\(A\)</span> en la columna <span class="math notranslate nohighlight">\(q\)</span>, y ceros en las demás. <span class="math notranslate nohighlight">\(E_{pq}A\)</span> tiene la fila <span class="math notranslate nohighlight">\(q\)</span> de <span class="math notranslate nohighlight">\(A\)</span> en la fila <span class="math notranslate nohighlight">\(p\)</span>, y ceros en las demás. Son iguales, así que podemos comparar componentes:</p>
+<ul class="simple">
+<li><p><em>En el lugar <span class="math notranslate nohighlight">\(pq\)</span>:</em> <span class="math notranslate nohighlight">\(a_{pp}=a_{qq}\)</span>. Como <span class="math notranslate nohighlight">\(p\)</span> y <span class="math notranslate nohighlight">\(q\)</span> son cualesquiera, todos los números de la diagonal son iguales a un mismo <span class="math notranslate nohighlight">\(\alpha\)</span>.</p></li>
+<li><p><em>En el lugar <span class="math notranslate nohighlight">\(iq\)</span>, con <span class="math notranslate nohighlight">\(i\neq p\)</span>:</em> a la izquierda está <span class="math notranslate nohighlight">\(a_{ip}\)</span> y a la derecha hay 0, porque esa fila de <span class="math notranslate nohighlight">\(E_{pq}A\)</span> es nula. Entonces <span class="math notranslate nohighlight">\(a_{ip}=0\)</span> siempre que <span class="math notranslate nohighlight">\(i\neq p\)</span>.</p></li>
+</ul>
+<p class="sd-card-text"><span class="math notranslate nohighlight">\(A\)</span> tiene <span class="math notranslate nohighlight">\(\alpha\)</span> en la diagonal y ceros fuera de ella: <span class="math notranslate nohighlight">\(A=\alpha I_n\)</span>.</p>
+</div>
+</details></section>
+<section id="traspuesta-traza-y-rango">
+<h3>Traspuesta, traza y rango<a class="headerlink" href="#traspuesta-traza-y-rango" title="Link to this heading">#</a></h3>
+<p><strong>78.</strong> Sean <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> simétricas del mismo orden. Pruebe que <span class="math notranslate nohighlight">\(AB\)</span> es simétrica si y solo si <span class="math notranslate nohighlight">\(AB=BA\)</span>.</p>
+<p><strong>79.</strong> Pruebe que si <span class="math notranslate nohighlight">\(A\)</span> es simétrica de orden <span class="math notranslate nohighlight">\(n\)</span>, entonces <span class="math notranslate nohighlight">\(B^TAB\)</span> es simétrica para toda <span class="math notranslate nohighlight">\(B\in\mathbb{R}^{n\times p}\)</span>.</p>
+<p><strong>80.</strong> Sea <span class="math notranslate nohighlight">\(K\)</span> antisimétrica. Pruebe que su diagonal es nula y que <span class="math notranslate nohighlight">\(\mathbf{x}^TK\mathbf{x}=0\)</span> para todo <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>. <em>Sugerencia:</em> un número es igual a su traspuesta.</p>
+<p><strong>81.</strong> Pruebe que no existen matrices cuadradas <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> tales que <span class="math notranslate nohighlight">\(AB-BA=I_n\)</span>.</p>
+<p><strong>82.</strong> Pruebe que si <span class="math notranslate nohighlight">\(\operatorname{tr}(AX)=0\)</span> para toda matriz <span class="math notranslate nohighlight">\(X\)</span> de orden <span class="math notranslate nohighlight">\(n\)</span>, entonces <span class="math notranslate nohighlight">\(A=O\)</span>. <em>Sugerencia:</em> tome <span class="math notranslate nohighlight">\(X=A^T\)</span>.</p>
+<p><strong>83.</strong> ★ Pruebe que <span class="math notranslate nohighlight">\(\operatorname{rango}(A+B)\leq\operatorname{rango}(A)+\operatorname{rango}(B)\)</span>. <em>Sugerencia:</em> escriba <span class="math notranslate nohighlight">\(A=C_1R_1\)</span> y <span class="math notranslate nohighlight">\(B=C_2R_2\)</span> y junte las piezas por bloques.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Demostraciones</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>78.</strong> Como <span class="math notranslate nohighlight">\(A^T=A\)</span> y <span class="math notranslate nohighlight">\(B^T=B\)</span>, siempre se tiene <span class="math notranslate nohighlight">\((AB)^T=B^TA^T=BA\)</span>. Entonces</p>
+<div class="math notranslate nohighlight">
+\[
+AB\text{ es simétrica}\iff(AB)^T=AB\iff BA=AB.
+\]</div>
+<p class="sd-card-text"><strong>79.</strong> <span class="math notranslate nohighlight">\(B^TAB\)</span> es <span class="math notranslate nohighlight">\(p\times p\)</span> y <span class="math notranslate nohighlight">\((B^TAB)^T=B^TA^T(B^T)^T=B^TAB\)</span>, porque <span class="math notranslate nohighlight">\(A^T=A\)</span>.</p>
+<p class="sd-card-text"><strong>80.</strong> <strong>La diagonal.</strong> De <span class="math notranslate nohighlight">\(K^T=-K\)</span> se sigue <span class="math notranslate nohighlight">\(k_{ii}=-k_{ii}\)</span>, luego <span class="math notranslate nohighlight">\(2k_{ii}=0\)</span> y <span class="math notranslate nohighlight">\(k_{ii}=0\)</span>.</p>
+<p class="sd-card-text"><strong>El producto.</strong> <span class="math notranslate nohighlight">\(\mathbf{x}^TK\mathbf{x}\)</span> es una matriz <span class="math notranslate nohighlight">\(1\times1\)</span>, es decir, un número <span class="math notranslate nohighlight">\(s\)</span>. Un número es igual a su traspuesta:</p>
+<div class="math notranslate nohighlight">
+\[
+s=s^T=(\mathbf{x}^TK\mathbf{x})^T=\mathbf{x}^TK^T\mathbf{x}=-\mathbf{x}^TK\mathbf{x}=-s.
+\]</div>
+<p class="sd-card-text">De <span class="math notranslate nohighlight">\(s=-s\)</span> resulta <span class="math notranslate nohighlight">\(s=0\)</span>.</p>
+<p class="sd-card-text"><strong>81.</strong> Por contradicción: suponga que existen. Tomamos la traza de los dos lados. A la izquierda, por el <a class="reference internal" href="02_05_traspuesta.html#prop-traza"><span class="std std-ref">Teorema 2.10</span></a>, <span class="math notranslate nohighlight">\(\operatorname{tr}(AB-BA)=\operatorname{tr}(AB)-\operatorname{tr}(BA)=0\)</span>. A la derecha, <span class="math notranslate nohighlight">\(\operatorname{tr}(I_n)=n\)</span>. Quedaría <span class="math notranslate nohighlight">\(0=n\)</span>, que es imposible.</p>
+<p class="sd-card-text"><strong>82.</strong> La hipótesis vale para toda <span class="math notranslate nohighlight">\(X\)</span>; en particular, para <span class="math notranslate nohighlight">\(X=A^T\)</span>. Entonces <span class="math notranslate nohighlight">\(\operatorname{tr}(AA^T)=0\)</span>. Por el <a class="reference internal" href="02_05_traspuesta.html#prop-traza"><span class="std std-ref">Teorema 2.10</span></a>, con <span class="math notranslate nohighlight">\(C=A^T\)</span>, <span class="math notranslate nohighlight">\(\operatorname{tr}(AA^T)\)</span> es la suma de los cuadrados de todas las componentes de <span class="math notranslate nohighlight">\(A\)</span>. Una suma de cuadrados solo es 0 si todos lo son. Luego <span class="math notranslate nohighlight">\(A=O\)</span>.</p>
+<p class="sd-card-text"><strong>83.</strong> Si <span class="math notranslate nohighlight">\(A=O\)</span> o <span class="math notranslate nohighlight">\(B=O\)</span>, la desigualdad es clara. Si no, sean <span class="math notranslate nohighlight">\(r=\operatorname{rango}(A)\)</span> y <span class="math notranslate nohighlight">\(s=\operatorname{rango}(B)\)</span>. Por el <a class="reference internal" href="02_06_elementales.html#cr"><span class="std std-ref">Teorema 2.13</span></a>, <span class="math notranslate nohighlight">\(A=C_1R_1\)</span>, donde <span class="math notranslate nohighlight">\(C_1\)</span> tiene <span class="math notranslate nohighlight">\(r\)</span> columnas, y <span class="math notranslate nohighlight">\(B=C_2R_2\)</span>, donde <span class="math notranslate nohighlight">\(C_2\)</span> tiene <span class="math notranslate nohighlight">\(s\)</span> columnas. Multiplicando por bloques,</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+A+B=C_1R_1+C_2R_2=\begin{bmatrix}C_1&amp;C_2\end{bmatrix}\begin{bmatrix}R_1\\R_2\end{bmatrix}.
+\end{split}\]</div>
+<p class="sd-card-text">El primer factor tiene <span class="math notranslate nohighlight">\(r+s\)</span> columnas. Por la propiedad 1 del <a class="reference internal" href="02_06_elementales.html#rango-prop"><span class="std std-ref">Teorema 2.14</span></a>, el rango del producto es a lo sumo <span class="math notranslate nohighlight">\(r+s\)</span>.</p>
+</div>
+</details></section>
+<section id="inversa">
+<h3>Inversa<a class="headerlink" href="#inversa" title="Link to this heading">#</a></h3>
+<p><strong>84.</strong> Pruebe que si <span class="math notranslate nohighlight">\(A\)</span> es invertible y <span class="math notranslate nohighlight">\(AB=AC\)</span>, entonces <span class="math notranslate nohighlight">\(B=C\)</span>. Dé un ejemplo que muestre que la hipótesis hace falta.</p>
+<p><strong>85.</strong> Sean <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> cuadradas y no nulas con <span class="math notranslate nohighlight">\(AB=O\)</span>. Pruebe que ninguna de las dos es invertible.</p>
+<p><strong>86.</strong> Sean <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> cuadradas del mismo orden. Pruebe que si <span class="math notranslate nohighlight">\(AB\)</span> es invertible, entonces <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> lo son.</p>
+<p><strong>87.</strong> Suponga que <span class="math notranslate nohighlight">\(A^2-4A+I=O\)</span>. Pruebe que <span class="math notranslate nohighlight">\(A\)</span> es invertible y exprese <span class="math notranslate nohighlight">\(A^{-1}\)</span> en términos de <span class="math notranslate nohighlight">\(A\)</span>.</p>
+<p><strong>88.</strong> Pruebe que si <span class="math notranslate nohighlight">\(A^2=A\)</span> y <span class="math notranslate nohighlight">\(A\)</span> es invertible, entonces <span class="math notranslate nohighlight">\(A=I\)</span>.</p>
+<p><strong>89.</strong> ★ Sea <span class="math notranslate nohighlight">\(K\)</span> antisimétrica. Pruebe que <span class="math notranslate nohighlight">\(I+K\)</span> es invertible. <em>Sugerencia:</em> suponga <span class="math notranslate nohighlight">\((I+K)\mathbf{x}=\mathbf{0}\)</span>, multiplique por <span class="math notranslate nohighlight">\(\mathbf{x}^T\)</span> y use el ejercicio 80.</p>
+<p><strong>90.</strong> <strong>¿Verdadero o falso?</strong> Demuestre las verdaderas y dé un contraejemplo de las falsas. <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> son cuadradas del mismo orden.</p>
+<p>a) Si <span class="math notranslate nohighlight">\(A^2=O\)</span>, entonces <span class="math notranslate nohighlight">\(A=O\)</span>. b) Si <span class="math notranslate nohighlight">\(A^2=I\)</span>, entonces <span class="math notranslate nohighlight">\(A=I\)</span> o <span class="math notranslate nohighlight">\(A=-I\)</span>. c) Si <span class="math notranslate nohighlight">\(A\)</span> es simétrica y <span class="math notranslate nohighlight">\(A^2=O\)</span>, entonces <span class="math notranslate nohighlight">\(A=O\)</span>. d) Si <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> son invertibles, <span class="math notranslate nohighlight">\(A+B\)</span> también. e) Si <span class="math notranslate nohighlight">\(A\)</span> es invertible y conmuta con <span class="math notranslate nohighlight">\(B\)</span>, entonces <span class="math notranslate nohighlight">\(A^{-1}\)</span> conmuta con <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p><strong>91.</strong> <strong>Encuentre el error.</strong> «Si <span class="math notranslate nohighlight">\(A^2=A\)</span>, entonces <span class="math notranslate nohighlight">\(A^2-A=O\)</span>. Se factoriza: <span class="math notranslate nohighlight">\(A(A-I)=O\)</span>. Por tanto, <span class="math notranslate nohighlight">\(A=O\)</span> o <span class="math notranslate nohighlight">\(A=I\)</span>.» Diga qué paso falla y muestre una matriz que lo confirme.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Demostraciones</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>84.</strong> Se multiplica <span class="math notranslate nohighlight">\(AB=AC\)</span> por <span class="math notranslate nohighlight">\(A^{-1}\)</span> a la izquierda: <span class="math notranslate nohighlight">\(A^{-1}(AB)=A^{-1}(AC)\)</span>. Al agrupar, <span class="math notranslate nohighlight">\((A^{-1}A)B=(A^{-1}A)C\)</span>, es decir, <span class="math notranslate nohighlight">\(B=C\)</span>.</p>
+<p class="sd-card-text">Sin la hipótesis es falso: con <span class="math notranslate nohighlight">\(A=\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(B=\begin{bmatrix}1&amp;0\\0&amp;1\end{bmatrix}\)</span> y <span class="math notranslate nohighlight">\(C=\begin{bmatrix}1&amp;0\\0&amp;5\end{bmatrix}\)</span> se tiene <span class="math notranslate nohighlight">\(AB=AC=A\)</span> y <span class="math notranslate nohighlight">\(B\neq C\)</span>.</p>
+<p class="sd-card-text"><strong>85.</strong> Por contradicción. Si <span class="math notranslate nohighlight">\(A\)</span> fuera invertible, al multiplicar <span class="math notranslate nohighlight">\(AB=O\)</span> por <span class="math notranslate nohighlight">\(A^{-1}\)</span> a la izquierda resultaría <span class="math notranslate nohighlight">\(B=O\)</span>, contra la hipótesis. Si <span class="math notranslate nohighlight">\(B\)</span> fuera invertible, al multiplicar por <span class="math notranslate nohighlight">\(B^{-1}\)</span> a la derecha resultaría <span class="math notranslate nohighlight">\(A=O\)</span>, también contra la hipótesis.</p>
+<p class="sd-card-text"><strong>86.</strong> Sea <span class="math notranslate nohighlight">\(C=(AB)^{-1}\)</span>.</p>
+<ul class="simple">
+<li><p>De <span class="math notranslate nohighlight">\((AB)C=I\)</span> se sigue <span class="math notranslate nohighlight">\(A(BC)=I\)</span>. Por el <a class="reference internal" href="02_07_inversa.html#un-lado"><span class="std std-ref">Teorema 2.20</span></a>, <span class="math notranslate nohighlight">\(A\)</span> es invertible.</p></li>
+<li><p>De <span class="math notranslate nohighlight">\(C(AB)=I\)</span> se sigue <span class="math notranslate nohighlight">\((CA)B=I\)</span>. Por el mismo teorema, aplicado a <span class="math notranslate nohighlight">\(CA\)</span> y <span class="math notranslate nohighlight">\(B\)</span>, <span class="math notranslate nohighlight">\(CA\)</span> es invertible con inversa <span class="math notranslate nohighlight">\(B\)</span>, y entonces <span class="math notranslate nohighlight">\(B\)</span> es invertible con inversa <span class="math notranslate nohighlight">\(CA\)</span>.</p></li>
+</ul>
+<p class="sd-card-text"><strong>87.</strong> Despejamos <span class="math notranslate nohighlight">\(I\)</span> y factorizamos: <span class="math notranslate nohighlight">\(I=4A-A^2=A(4I-A)\)</span>. También <span class="math notranslate nohighlight">\(I=(4I-A)A\)</span>. Las dos igualdades dicen que <span class="math notranslate nohighlight">\(A\)</span> es invertible y <span class="math notranslate nohighlight">\(A^{-1}=4I-A\)</span>.</p>
+<p class="sd-card-text"><strong>88.</strong> Multiplicamos <span class="math notranslate nohighlight">\(A^2=A\)</span> por <span class="math notranslate nohighlight">\(A^{-1}\)</span>: <span class="math notranslate nohighlight">\(A^{-1}A^2=A^{-1}A\)</span>. A la izquierda queda <span class="math notranslate nohighlight">\(A\)</span> y a la derecha, <span class="math notranslate nohighlight">\(I\)</span>.</p>
+<p class="sd-card-text"><strong>89.</strong> Por el <a class="reference internal" href="02_07_inversa.html#tmi"><span class="std std-ref">Teorema 2.19</span></a>, basta probar que <span class="math notranslate nohighlight">\((I+K)\mathbf{x}=\mathbf{0}\)</span> solo tiene la solución nula. Si <span class="math notranslate nohighlight">\((I+K)\mathbf{x}=\mathbf{0}\)</span>, al multiplicar por <span class="math notranslate nohighlight">\(\mathbf{x}^T\)</span>,</p>
+<div class="math notranslate nohighlight">
+\[
+0=\mathbf{x}^T(I+K)\mathbf{x}=\mathbf{x}^T\mathbf{x}+\mathbf{x}^TK\mathbf{x}=\|\mathbf{x}\|^2+0.
+\]</div>
+<p class="sd-card-text">El segundo sumando es 0 por el ejercicio 80. Entonces <span class="math notranslate nohighlight">\(\|\mathbf{x}\|=0\)</span> y <span class="math notranslate nohighlight">\(\mathbf{x}=\mathbf{0}\)</span>.</p>
+<p class="sd-card-text"><strong>90.</strong> a) <strong>Falsa.</strong> <span class="math notranslate nohighlight">\(A=\begin{bmatrix}0&amp;1\\0&amp;0\end{bmatrix}\)</span> cumple <span class="math notranslate nohighlight">\(A^2=O\)</span>.</p>
+<p class="sd-card-text">b) <strong>Falsa.</strong> <span class="math notranslate nohighlight">\(A=\begin{bmatrix}1&amp;0\\0&amp;-1\end{bmatrix}\)</span> cumple <span class="math notranslate nohighlight">\(A^2=I\)</span>.</p>
+<p class="sd-card-text">c) <strong>Verdadera.</strong> Como <span class="math notranslate nohighlight">\(A^T=A\)</span>, <span class="math notranslate nohighlight">\(O=A^2=A^TA\)</span>. La traza de <span class="math notranslate nohighlight">\(A^TA\)</span> es la suma de los cuadrados de las componentes de <span class="math notranslate nohighlight">\(A\)</span> (<a class="reference internal" href="02_05_traspuesta.html#prop-traza"><span class="std std-ref">Teorema 2.10</span></a>). Vale 0, así que todas las componentes son 0.</p>
+<p class="sd-card-text">d) <strong>Falsa.</strong> <span class="math notranslate nohighlight">\(I\)</span> y <span class="math notranslate nohighlight">\(-I\)</span> son invertibles y su suma es <span class="math notranslate nohighlight">\(O\)</span>.</p>
+<p class="sd-card-text">e) <strong>Verdadera.</strong> Partimos de <span class="math notranslate nohighlight">\(AB=BA\)</span> y multiplicamos por <span class="math notranslate nohighlight">\(A^{-1}\)</span> a la izquierda y a la derecha: <span class="math notranslate nohighlight">\(A^{-1}(AB)A^{-1}=A^{-1}(BA)A^{-1}\)</span>. La izquierda es <span class="math notranslate nohighlight">\(BA^{-1}\)</span> y la derecha, <span class="math notranslate nohighlight">\(A^{-1}B\)</span>.</p>
+<p class="sd-card-text"><strong>91.</strong> Falla el último paso. Con números, si un producto es cero, uno de los factores es cero. Con matrices no: el producto de dos matrices no nulas puede ser <span class="math notranslate nohighlight">\(O\)</span>. Por ejemplo, <span class="math notranslate nohighlight">\(A=\begin{bmatrix}1&amp;0\\0&amp;0\end{bmatrix}\)</span> cumple <span class="math notranslate nohighlight">\(A^2=A\)</span> y no es <span class="math notranslate nohighlight">\(O\)</span> ni <span class="math notranslate nohighlight">\(I\)</span>. Si además <span class="math notranslate nohighlight">\(A\)</span> es invertible, el razonamiento sí se puede arreglar: es el ejercicio 88.</p>
+</div>
+</details></section>
+</section>
+<section id="autoevaluacion">
+<h2>Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Link to this heading">#</a></h2>
+<p>Ocho preguntas al estilo de un parcial. Dese 20 minutos, sin calculadora.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(A\)</span> es <span class="math notranslate nohighlight">\(4\times3\)</span> y <span class="math notranslate nohighlight">\(C\)</span> es <span class="math notranslate nohighlight">\(4\times5\)</span>. Si <span class="math notranslate nohighlight">\(AB=C\)</span>, el tamaño de <span class="math notranslate nohighlight">\(B\)</span> es: a) <span class="math notranslate nohighlight">\(3\times4\)</span>; b) <span class="math notranslate nohighlight">\(3\times5\)</span>; c) <span class="math notranslate nohighlight">\(5\times3\)</span>; d) no existe.</p></li>
+<li><p>¿Cuál afirmación es <strong>falsa</strong> para matrices cuadradas? a) <span class="math notranslate nohighlight">\((AB)^T=B^TA^T\)</span>; b) <span class="math notranslate nohighlight">\(A(B+C)=AB+AC\)</span>; c) <span class="math notranslate nohighlight">\((A+B)^2=A^2+2AB+B^2\)</span>; d) <span class="math notranslate nohighlight">\(\operatorname{tr}(AB)=\operatorname{tr}(BA)\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(A\)</span> es invertible y <span class="math notranslate nohighlight">\(A(X+B)=C\)</span>, entonces <span class="math notranslate nohighlight">\(X\)</span> es: a) <span class="math notranslate nohighlight">\(CA^{-1}-B\)</span>; b) <span class="math notranslate nohighlight">\(A^{-1}C-B\)</span>; c) <span class="math notranslate nohighlight">\(A^{-1}(C-B)\)</span>; d) <span class="math notranslate nohighlight">\(A^{-1}C+B\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> son simétricas de orden <span class="math notranslate nohighlight">\(n\)</span>. ¿Cuál es siempre simétrica? a) <span class="math notranslate nohighlight">\(AB\)</span>; b) <span class="math notranslate nohighlight">\(AB-BA\)</span>; c) <span class="math notranslate nohighlight">\(AB+BA\)</span>; d) ninguna.</p></li>
+<li><p>El rango de <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;2&amp;3\\2&amp;4&amp;6\\1&amp;0&amp;1\end{bmatrix}\)</span> es: a) 0; b) 1; c) 2; d) 3.</p></li>
+<li><p><span class="math notranslate nohighlight">\(E\)</span> es la matriz elemental de <span class="math notranslate nohighlight">\(F_2\to F_2-3F_1\)</span>. La operación que corresponde a <span class="math notranslate nohighlight">\(E^{-1}\)</span> es: a) <span class="math notranslate nohighlight">\(F_2\to F_2+3F_1\)</span>; b) <span class="math notranslate nohighlight">\(F_1\to F_1-3F_2\)</span>; c) <span class="math notranslate nohighlight">\(F_2\to-3F_2\)</span>; d) <span class="math notranslate nohighlight">\(F_2\to F_2-\frac13F_1\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(A^2=A\)</span> y <span class="math notranslate nohighlight">\(A\)</span> es invertible, entonces: a) <span class="math notranslate nohighlight">\(A=O\)</span>; b) <span class="math notranslate nohighlight">\(A=I\)</span>; c) <span class="math notranslate nohighlight">\(A=-I\)</span>; d) no se puede saber.</p></li>
+<li><p><strong>Desarrollo.</strong> Sea <span class="math notranslate nohighlight">\(A=\begin{bmatrix}1&amp;2\\3&amp;7\end{bmatrix}\)</span>. Halle <span class="math notranslate nohighlight">\(A^{-1}\)</span> por Gauss-Jordan, la factorización <span class="math notranslate nohighlight">\(LU\)</span> de <span class="math notranslate nohighlight">\(A\)</span> y la matriz <span class="math notranslate nohighlight">\(X\)</span> tal que <span class="math notranslate nohighlight">\(AX=\begin{bmatrix}1&amp;0\\2&amp;1\end{bmatrix}\)</span>.</p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas de la autoevaluación</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ol class="arabic simple">
+<li><p><strong>b.</strong> El número de filas de <span class="math notranslate nohighlight">\(B\)</span> es 3 y el de columnas, 5.</p></li>
+<li><p><strong>c.</strong> Falla si <span class="math notranslate nohighlight">\(AB\neq BA\)</span>.</p></li>
+<li><p><strong>b.</strong> Se multiplica por la izquierda y se resta <span class="math notranslate nohighlight">\(B\)</span>.</p></li>
+<li><p><strong>c.</strong> <span class="math notranslate nohighlight">\((AB+BA)^T=BA+AB\)</span>.</p></li>
+<li><p><strong>c.</strong> <span class="math notranslate nohighlight">\(F_2=2F_1\)</span> sobra; las filas 1 y 3 no son proporcionales.</p></li>
+<li><p><strong>a.</strong> Se suma lo que se había restado.</p></li>
+<li><p><strong>b.</strong> Al multiplicar <span class="math notranslate nohighlight">\(A^2=A\)</span> por <span class="math notranslate nohighlight">\(A^{-1}\)</span> queda <span class="math notranslate nohighlight">\(A=I\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(A^{-1}=\begin{bmatrix}7&amp;-2\\-3&amp;1\end{bmatrix}\)</span>; <span class="math notranslate nohighlight">\(L=\begin{bmatrix}1&amp;0\\3&amp;1\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(U=\begin{bmatrix}1&amp;2\\0&amp;1\end{bmatrix}\)</span>; <span class="math notranslate nohighlight">\(X=A^{-1}\begin{bmatrix}1&amp;0\\2&amp;1\end{bmatrix}=\begin{bmatrix}3&amp;-2\\-1&amp;1\end{bmatrix}\)</span>.</p></li>
+</ol>
+<p class="sd-card-text"><strong>Lectura del resultado.</strong> Con 7 u 8 aciertos, puede seguir adelante. Entre 4 y 6, repase las secciones de las preguntas que falló. Con menos de 4, vuelva a los ejemplos resueltos antes de hacer más ejercicios.</p>
+</div>
+</details></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./matrices"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="02_09_aplicaciones.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">2.9 Aplicaciones de las matrices</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../determinantes/03_00_introduccion.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Módulo 3: Determinantes</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vectores">Vectores</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#conceptos-suma-y-producto-por-escalar">Conceptos, suma y producto por escalar</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#matrices-en-numpy">Matrices en NumPy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#producto-de-matrices">Producto de matrices</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#traspuesta-traza-y-matrices-especiales">Traspuesta, traza y matrices especiales</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#operaciones-elementales-e-inversa">Operaciones elementales e inversa</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#factorizacion-lu">Factorización LU</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#aplicaciones">Aplicaciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demostraciones">Demostraciones</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vectores-suma-y-producto">Vectores, suma y producto</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#traspuesta-traza-y-rango">Traspuesta, traza y rango</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inversa">Inversa</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autoevaluacion">Autoevaluación</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Carlos de Oro Aguado
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Msc Carlos de Oro Aguado.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

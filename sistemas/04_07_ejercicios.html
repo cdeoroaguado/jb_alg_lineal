@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>4.7 Ejercicios &#8212; Algebra lineal con Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6c7211e7" />
+    <link rel="stylesheet" type="text/css" href="../_static/matrices.css?v=87e1fb04" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Haz clic para mostrar';</script>
+    <script>let toggleHintHide = 'Haz clic para ocultar';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"R": "\\mathbb{R}", "texttt": ["\\mathtt{#1}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'sistemas/04_07_ejercicios';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/matrices.js?v=46a43ce9"></script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" />
+    <link rel="next" title="Referencias" href="../referencias.html" />
+    <link rel="prev" title="4.6 Tres modelos" href="04_06_modelos.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navegación del sitio">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="En esta página">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.jpg" class="logo__image only-light" alt="Algebra lineal con Python - Home"/>
+    <img src="../_static/logo.jpg" class="logo__image only-dark pst-js-only" alt="Algebra lineal con Python - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Álgebra lineal con Python
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../python/01_00_introduccion.html">Módulo 1: Python para álgebra lineal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_01_python.html">1.1 Python, lo indispensable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_02_colab.html">1.2 Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_03_estructuras.html">1.3 Listas, tuplas, conjuntos y diccionarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_04_ejercicios.html">1.4 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../matrices/02_00_introduccion.html">Módulo 2: Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_01_vectores.html">2.1 Vectores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_02_conceptos.html">2.2 Conceptos básicos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_03_suma.html">2.3 Suma y producto por escalar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_04_producto.html">2.4 Producto de matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_05_traspuesta.html">2.5 Traspuesta, traza y matrices simétricas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_06_elementales.html">2.6 Operaciones elementales y matrices elementales</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_07_inversa.html">2.7 Inversa de una matriz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_08_lu.html">2.8 Factorización LU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_09_aplicaciones.html">2.9 Aplicaciones de las matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_10_ejercicios.html">2.10 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../determinantes/03_00_introduccion.html">Módulo 3: Determinantes</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_01_definicion.html">3.1 Definición y cálculo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_02_propiedades.html">3.2 Propiedades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_03_permutaciones.html">3.3 Permutaciones: por qué funciona</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_04_adjunta_cramer.html">3.4 Adjunta, inversa y regla de Cramer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_05_aplicaciones.html">3.5 Aplicaciones de los determinantes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../determinantes/03_06_ejercicios.html">3.6 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="04_00_introduccion.html">Módulo 4: Sistemas de ecuaciones lineales y sus aplicaciones</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="04_01_conceptos.html">4.1 Ecuaciones lineales y sistemas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_02_gauss.html">4.2 Métodos de Gauss y de Gauss-Jordan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_03_soluciones.html">4.3 ¿Cuántas soluciones hay?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_04_matrices.html">4.4 Resolver con matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_05_aplicaciones.html">4.5 Aplicaciones</a></li>
+<li class="toctree-l2"><a class="reference internal" href="04_06_modelos.html">4.6 Tres modelos</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4.7 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../referencias.html">Referencias</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/cdeoroaguado/jb_alg_lineal" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Repositorio de origen"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/cdeoroaguado/jb_alg_lineal/issues/new?title=Issue%20on%20page%20%2Fsistemas/04_07_ejercicios.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Abrir un problema"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/sistemas/04_07_ejercicios.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Tema" data-bs-title="Tema"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Claro"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Oscuro"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="Sistema"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4.7 Ejercicios</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ecuaciones-y-conceptos">Ecuaciones y conceptos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gauss-y-gauss-jordan">Gauss y Gauss-Jordan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numero-de-soluciones">Número de soluciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problemas">Problemas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demostraciones">Demostraciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autoevaluacion">Autoevaluación</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="ejercicios">
+<h1>4.7 Ejercicios<a class="headerlink" href="#ejercicios" title="Link to this heading">#</a></h1>
+<p>El símbolo 🐍 pide usar Python y el símbolo ★ señala los más exigentes. Al final de cada grupo hay respuestas: <strong>resuelva primero, mire después</strong>.</p>
+<section id="ecuaciones-y-conceptos">
+<h2>Ecuaciones y conceptos<a class="headerlink" href="#ecuaciones-y-conceptos" title="Link to this heading">#</a></h2>
+<p><strong>1.</strong> ¿Son equivalentes las ecuaciones de cada par? a) <span class="math notranslate nohighlight">\(x+y=3\)</span> y <span class="math notranslate nohighlight">\(2x+2y=6\)</span>; b) <span class="math notranslate nohighlight">\(x+y=2\)</span> y <span class="math notranslate nohighlight">\((x+y)(x-y)=2(x-y)\)</span>; c) <span class="math notranslate nohighlight">\(x+y+z=0\)</span> y <span class="math notranslate nohighlight">\((x+y+z)^2=0\)</span>; d) <span class="math notranslate nohighlight">\(3x+2y+z=2\)</span> y <span class="math notranslate nohighlight">\(3cx+2cy+cz=2c\)</span>.</p>
+<p><strong>2.</strong> Halle tres expresiones de la solución general de <span class="math notranslate nohighlight">\(x_1+2x_2+3x_3=4\)</span> y los valores de los parámetros que producen <span class="math notranslate nohighlight">\((-3,2,1)\)</span> en cada una.</p>
+<p><strong>3.</strong> Halle todas las soluciones de <span class="math notranslate nohighlight">\(3x_1-2x_2+4x_3-x_4=0\)</span> con <span class="math notranslate nohighlight">\(x_3=4\)</span>.</p>
+<p><strong>4.</strong> Verdadero o falso. Justifique. a) <span class="math notranslate nohighlight">\((7,0)\)</span> es solución de <span class="math notranslate nohighlight">\(x-y=7\)</span>, <span class="math notranslate nohighlight">\(2x-2y=14\)</span>. b) <span class="math notranslate nohighlight">\((6,-2,2)\)</span> es solución de <span class="math notranslate nohighlight">\(2x_1+3x_2-x_3=4\)</span>, <span class="math notranslate nohighlight">\(4x_2+5x_3=2\)</span>, <span class="math notranslate nohighlight">\(2x_3=4\)</span>. c) Un sistema con tres ecuaciones y dos incógnitas nunca tiene solución. d) Si dos sistemas tienen la misma matriz de coeficientes, son equivalentes.</p>
+<p><strong>5.</strong> Construya un sistema de dos ecuaciones con tres incógnitas, con todos los coeficientes distintos de cero, que tenga a <span class="math notranslate nohighlight">\((1,2,-1)\)</span> como solución. ¿Puede ser la única?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>1.</strong> a) Sí. b) No: <span class="math notranslate nohighlight">\((1,1)\)</span> y <span class="math notranslate nohighlight">\((5,5)\)</span> cumplen la segunda, pero <span class="math notranslate nohighlight">\((5,5)\)</span> no cumple la primera. c) Sí. d) Solo si <span class="math notranslate nohighlight">\(c\neq0\)</span>.</p>
+<p class="sd-card-text"><strong>2.</strong> <span class="math notranslate nohighlight">\(x_1=4-2x_2-3x_3\)</span> con <span class="math notranslate nohighlight">\(x_2=2\)</span>, <span class="math notranslate nohighlight">\(x_3=1\)</span>; <span class="math notranslate nohighlight">\(x_2=\frac12(4-x_1-3x_3)\)</span> con <span class="math notranslate nohighlight">\(x_1=-3\)</span>, <span class="math notranslate nohighlight">\(x_3=1\)</span>; <span class="math notranslate nohighlight">\(x_3=\frac13(4-x_1-2x_2)\)</span> con <span class="math notranslate nohighlight">\(x_1=-3\)</span>, <span class="math notranslate nohighlight">\(x_2=2\)</span>.</p>
+<p class="sd-card-text"><strong>3.</strong> <span class="math notranslate nohighlight">\((r,\,s,\,4,\,3r-2s+16)\)</span>, con <span class="math notranslate nohighlight">\(r,s\in\mathbb{R}\)</span>.</p>
+<p class="sd-card-text"><strong>4.</strong> a) V. b) V: <span class="math notranslate nohighlight">\(12-6-2=4\)</span>, <span class="math notranslate nohighlight">\(-8+10=2\)</span> y <span class="math notranslate nohighlight">\(4=4\)</span>. c) F: <span class="math notranslate nohighlight">\(x=1\)</span>, <span class="math notranslate nohighlight">\(y=1\)</span>, <span class="math notranslate nohighlight">\(x+y=2\)</span> tiene solución. d) F: también importa <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>.</p>
+<p class="sd-card-text"><strong>5.</strong> Por ejemplo, <span class="math notranslate nohighlight">\(x+y+z=2\)</span> y <span class="math notranslate nohighlight">\(x-y+2z=-3\)</span>. Nunca es la única: hay más incógnitas que ecuaciones y el sistema es consistente.</p>
+</div>
+</details></section>
+<section id="gauss-y-gauss-jordan">
+<h2>Gauss y Gauss-Jordan<a class="headerlink" href="#gauss-y-gauss-jordan" title="Link to this heading">#</a></h2>
+<p><strong>6.</strong> Resuelva por sustitución regresiva.</p>
+<p>a) <span class="math notranslate nohighlight">\(\begin{cases}x_1-4x_2+5x_3-7x_4=7\\x_2+2x_3+3x_4=2\\3x_3-3x_4=4\\5x_4=2\end{cases}\)</span> b) <span class="math notranslate nohighlight">\(\begin{cases}2x_3-x_4=2\\x_1-x_2+2x_3+2x_4=0\\-3x_4=6\\2x_2-x_3+5x_4=2\end{cases}\)</span></p>
+<p><strong>7.</strong> Resuelva por el método de Gauss.</p>
+<p>a) <span class="math notranslate nohighlight">\(\begin{cases}2x_1+x_2+x_3=-1\\x_1+3x_2+x_3=1\\2x_1+x_2+5x_3=3\end{cases}\)</span> b) <span class="math notranslate nohighlight">\(\begin{cases}2x_1+x_2=2\\x_1+2x_2-x_3=0\\-2x_1+2x_3=3\\3x_1+2x_2+x_3=4\end{cases}\)</span></p>
+<p><strong>8.</strong> Escriba cada sistema en la forma <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> y resuélvalo.</p>
+<p>a) <span class="math notranslate nohighlight">\(\begin{cases}x+2y=5\\3x-y=4\end{cases}\)</span> b) <span class="math notranslate nohighlight">\(\begin{cases}2x+y-z=1\\-x+3y+2z=12\\3x-2y+4z=7\end{cases}\)</span> c) <span class="math notranslate nohighlight">\(\begin{cases}x+y+z=0\\2x-y+3z=0\\-x+4y-z=0\end{cases}\)</span></p>
+<p><strong>9.</strong> 🐍 Resuelva y compruebe: <span class="math notranslate nohighlight">\(\begin{cases}x+y+z+w=10\\2x-y+3z-w=5\\-x+4y-z+2w=8\\3x+2y+z-4w=2\end{cases}\)</span></p>
+<p><strong>10.</strong> Halle todas las soluciones de <span class="math notranslate nohighlight">\(\begin{cases}x+y-z+2w=3\\2x+2y+z+w=9\end{cases}\)</span> y escríbalas en forma vectorial.</p>
+<p><strong>11.</strong> Resuelva <span class="math notranslate nohighlight">\(\begin{cases}3x_1+x_2+7x_3+3x_4+2x_5=1\\x_1+4x_2-5x_3-10x_4-3x_5=2\\2x_1+2x_2+2x_3-2x_4=5\end{cases}\)</span> y el sistema homogéneo asociado.</p>
+<p><strong>12.</strong> 🐍 Resuelva con la función <code class="docutils literal notranslate"><span class="pre">resolver</span></code> de la sección 4.2: <span class="math notranslate nohighlight">\(\begin{cases}3x_1+2x_2+x_3+4x_4=1\\-x_1+x_2+3x_3-2x_4=-1\\2x_1+3x_2+x_3=2\\3x_2+2x_4=-2\end{cases}\)</span></p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>6.</strong> a) <span class="math notranslate nohighlight">\(\left(-\frac{143}{15},-\frac83,\frac{26}{15},\frac25\right)\)</span>; b) <span class="math notranslate nohighlight">\((10,6,0,-2)\)</span>. En b) conviene ordenar primero las ecuaciones.</p>
+<p class="sd-card-text"><strong>7.</strong> a) <span class="math notranslate nohighlight">\(\left(-\frac65,\frac25,1\right)\)</span>; b) sin solución.</p>
+<p class="sd-card-text"><strong>8.</strong> a) <span class="math notranslate nohighlight">\(\left(\frac{13}7,\frac{11}7\right)\)</span>; b) <span class="math notranslate nohighlight">\(\left(\frac{27}{49},\frac{121}{49},\frac{18}7\right)\)</span>; c) solo <span class="math notranslate nohighlight">\((0,0,0)\)</span>, porque el determinante es <span class="math notranslate nohighlight">\(-5\)</span>.</p>
+<p class="sd-card-text"><strong>9.</strong> <span class="math notranslate nohighlight">\(\left(\frac{51}{11},\frac{15}{11},\frac3{11},\frac{41}{11}\right)\)</span></p>
+<p class="sd-card-text"><strong>10.</strong> <span class="math notranslate nohighlight">\((x,y,z,w)=(4,0,1,0)+s(-1,1,0,0)+t(-1,0,1,1)\)</span>.</p>
+<p class="sd-card-text"><strong>11.</strong> El primero no tiene solución. El homogéneo tiene <span class="math notranslate nohighlight">\(\mathbf{x}=r(-3,2,1,0,0)+s(-2,3,0,1,0)+t(-1,1,0,0,1)\)</span>.</p>
+<p class="sd-card-text"><strong>12.</strong> <span class="math notranslate nohighlight">\(\left(\frac{13}9,-\frac29,-\frac29,-\frac23\right)\)</span></p>
+</div>
+</details></section>
+<section id="numero-de-soluciones">
+<h2>Número de soluciones<a class="headerlink" href="#numero-de-soluciones" title="Link to this heading">#</a></h2>
+<p><strong>13.</strong> Discuta según <span class="math notranslate nohighlight">\(a\)</span> el número de soluciones de <span class="math notranslate nohighlight">\(\begin{cases}x+ay=1\\ax+y=1\end{cases}\)</span></p>
+<p><strong>14.</strong> ¿Para qué valores de <span class="math notranslate nohighlight">\(k\)</span> el sistema no tiene solución, tiene una o tiene infinitas? <span class="math notranslate nohighlight">\(\begin{cases}x+y+kz=1\\x+ky+z=1\\kx+y+z=-2\end{cases}\)</span></p>
+<p><strong>15.</strong> ¿Para qué valores de <span class="math notranslate nohighlight">\(a\)</span>, <span class="math notranslate nohighlight">\(b\)</span> y <span class="math notranslate nohighlight">\(c\)</span> es inconsistente <span class="math notranslate nohighlight">\(\begin{cases}2x_1+3x_2-x_3=a\\x_1-x_2+3x_3=b\\3x_1+7x_2-5x_3=c\end{cases}\)</span>?</p>
+<p><strong>16.</strong> ¿Para qué valor de <span class="math notranslate nohighlight">\(k\)</span> tiene soluciones no triviales <span class="math notranslate nohighlight">\(\begin{cases}2x_1-3x_2+5x_3=0\\-x_1+7x_2-x_3=0\\4x_1-11x_2+kx_3=0\end{cases}\)</span>?</p>
+<p><strong>17.</strong> Discuta según <span class="math notranslate nohighlight">\(\alpha\)</span> y <span class="math notranslate nohighlight">\(\beta\)</span>: <span class="math notranslate nohighlight">\(\begin{cases}x_1+2x_2+\alpha x_3=1\\x_1+x_2=1\\2x_1+x_2+\beta x_3=2\end{cases}\)</span> ¿Puede ser inconsistente?</p>
+<p><strong>18.</strong> <span class="math notranslate nohighlight">\(A\)</span> es <span class="math notranslate nohighlight">\(3\times3\)</span> y sus columnas cumplen <span class="math notranslate nohighlight">\(A^{(1)}+A^{(2)}=2A^{(3)}\)</span>. Encuentre una solución no nula de <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> y calcule <span class="math notranslate nohighlight">\(\det A\)</span>.</p>
+<p><strong>19.</strong> ★ Sea <span class="math notranslate nohighlight">\(A\)</span> de tamaño <span class="math notranslate nohighlight">\(m\times n\)</span>. Pruebe que <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> es consistente para todo <span class="math notranslate nohighlight">\(\mathbf{b}\in\mathbb{R}^m\)</span> si y solo si <span class="math notranslate nohighlight">\(\operatorname{rango}(A)=m\)</span>.</p>
+<p><strong>20.</strong> ★ Pruebe que <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> y <span class="math notranslate nohighlight">\(A^TA\mathbf{x}=\mathbf{0}\)</span> tienen las mismas soluciones y deduzca que <span class="math notranslate nohighlight">\(\operatorname{rango}(A^TA)=\operatorname{rango}(A)\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>13.</strong> <span class="math notranslate nohighlight">\(\det=1-a^2\)</span>. Si <span class="math notranslate nohighlight">\(a\neq\pm1\)</span>, única: <span class="math notranslate nohighlight">\(x=y=\frac1{1+a}\)</span>. Si <span class="math notranslate nohighlight">\(a=1\)</span>, infinitas. Si <span class="math notranslate nohighlight">\(a=-1\)</span>, ninguna.</p>
+<p class="sd-card-text"><strong>14.</strong> Al sumar las tres, <span class="math notranslate nohighlight">\((k+2)(x+y+z)=0\)</span>. Si <span class="math notranslate nohighlight">\(k=1\)</span>, ninguna (dice a la vez <span class="math notranslate nohighlight">\(x+y+z=1\)</span> y <span class="math notranslate nohighlight">\(x+y+z=-2\)</span>). Si <span class="math notranslate nohighlight">\(k=-2\)</span>, infinitas. En los demás casos, una.</p>
+<p class="sd-card-text"><strong>15.</strong> Cuando <span class="math notranslate nohighlight">\(c\neq2a-b\)</span>.</p>
+<p class="sd-card-text"><strong>16.</strong> <span class="math notranslate nohighlight">\(k=\frac{95}{11}\)</span></p>
+<p class="sd-card-text"><strong>17.</strong> Se reduce a <span class="math notranslate nohighlight">\((\alpha+\beta)x_3=0\)</span>. Si <span class="math notranslate nohighlight">\(\alpha+\beta\neq0\)</span>, solución única <span class="math notranslate nohighlight">\((1,0,0)\)</span>; si <span class="math notranslate nohighlight">\(\alpha+\beta=0\)</span>, infinitas. Nunca es inconsistente, porque <span class="math notranslate nohighlight">\((1,0,0)\)</span> siempre es solución.</p>
+<p class="sd-card-text"><strong>18.</strong> <span class="math notranslate nohighlight">\(\mathbf{x}=(1,1,-2)^T\)</span>. Como hay una solución no nula, <span class="math notranslate nohighlight">\(\det A=0\)</span>.</p>
+<p class="sd-card-text"><strong>19.</strong> (⇐) Si <span class="math notranslate nohighlight">\(\operatorname{rango}(A)=m\)</span>, en la forma escalonada de <span class="math notranslate nohighlight">\(A\)</span> hay un pivote en cada una de las <span class="math notranslate nohighlight">\(m\)</span> filas. Entonces, al reducir <span class="math notranslate nohighlight">\([A\mid\mathbf{b}]\)</span>, no puede aparecer una fila <span class="math notranslate nohighlight">\([0\cdots0\mid c]\)</span> con <span class="math notranslate nohighlight">\(c\neq0\)</span>, sea cual sea <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>. El sistema siempre es consistente.</p>
+<p class="sd-card-text">(⇒) Probamos que si <span class="math notranslate nohighlight">\(\operatorname{rango}(A)&lt;m\)</span>, para algún <span class="math notranslate nohighlight">\(\mathbf{b}\)</span> no hay solución. Sea <span class="math notranslate nohighlight">\(R=PA\)</span> la forma escalonada reducida, con <span class="math notranslate nohighlight">\(P\)</span> invertible. Tiene menos de <span class="math notranslate nohighlight">\(m\)</span> pivotes, así que su última fila es nula. Tomamos <span class="math notranslate nohighlight">\(\mathbf{b}=P^{-1}\mathbf{e}_m\)</span>. Al hacer las operaciones, <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> se convierte en <span class="math notranslate nohighlight">\(R\mathbf{x}=P\mathbf{b}=\mathbf{e}_m\)</span>, cuya última ecuación es <span class="math notranslate nohighlight">\(0=1\)</span>. No tiene solución.</p>
+<p class="sd-card-text"><strong>20.</strong> <strong>Las mismas soluciones.</strong> Si <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span>, al multiplicar por <span class="math notranslate nohighlight">\(A^T\)</span> resulta <span class="math notranslate nohighlight">\(A^TA\mathbf{x}=\mathbf{0}\)</span>. Recíprocamente, si <span class="math notranslate nohighlight">\(A^TA\mathbf{x}=\mathbf{0}\)</span>, multiplicamos por <span class="math notranslate nohighlight">\(\mathbf{x}^T\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+0=\mathbf{x}^TA^TA\mathbf{x}=(A\mathbf{x})^T(A\mathbf{x})=\|A\mathbf{x}\|^2,
+\]</div>
+<p class="sd-card-text">y un vector de longitud cero es nulo: <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span>.</p>
+<p class="sd-card-text"><strong>El mismo rango.</strong> Los dos sistemas tienen <span class="math notranslate nohighlight">\(n\)</span> incógnitas. Una incógnita sin pivote está en una columna que es combinación de las anteriores, y eso depende solo de las soluciones del sistema homogéneo. Como las soluciones son las mismas, hay la misma cantidad de incógnitas libres: <span class="math notranslate nohighlight">\(n-\operatorname{rango}(A)=n-\operatorname{rango}(A^TA)\)</span>. Luego los rangos son iguales.</p>
+</div>
+</details></section>
+<section id="problemas">
+<h2>Problemas<a class="headerlink" href="#problemas" title="Link to this heading">#</a></h2>
+<p><strong>21.</strong> Un inversionista tiene acciones de las compañías <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span> y <span class="math notranslate nohighlight">\(C\)</span>. Anteayer sus acciones perdieron 350 dólares en total: la de <span class="math notranslate nohighlight">\(A\)</span> bajó 1 dólar, la de <span class="math notranslate nohighlight">\(B\)</span> bajó 0.5 y la de <span class="math notranslate nohighlight">\(C\)</span> subió 0.5. Ayer ganaron 600: la de <span class="math notranslate nohighlight">\(A\)</span> subió 1.5, la de <span class="math notranslate nohighlight">\(B\)</span> bajó 0.5 y la de <span class="math notranslate nohighlight">\(C\)</span> subió 1. Si tiene 200 acciones de <span class="math notranslate nohighlight">\(C\)</span>, ¿cuántas tiene de <span class="math notranslate nohighlight">\(A\)</span> y de <span class="math notranslate nohighlight">\(B\)</span>?</p>
+<p><strong>22.</strong> Un bar compró refrescos, cerveza y vino por 500 euros sin impuestos. El vino costó 60 euros menos que lo demás junto. Con impuestos del 6 % para refrescos, 12 % para cerveza y 30 % para vino, la factura fue de 592.4 euros. ¿Cuánto costó cada bebida, sin impuestos?</p>
+<p><strong>23.</strong> De 100 estudiantes, 50 practican fútbol, 50 voleibol y 45 baloncesto; 15 practican los tres y todos practican al menos uno. ¿Cuántos practican exactamente dos?</p>
+<p><strong>24.</strong> La edad de un padre es el doble de la suma de las edades de sus dos hijos. Hace tantos años como la diferencia actual entre las edades de los hijos, la edad del padre era el triple de la suma de las edades que ellos tenían. Cuando pasen tantos años como la suma actual de las edades de los hijos, las tres edades sumarán 150. ¿Qué edad tenía el padre al nacer cada hijo?</p>
+<p><strong>25.</strong> ★ Un comerciante prepara bolsas de 500 g de tres mezclas de café. La de la casa lleva 300 g de Colombia, 50 de Kenia y 150 de Francia; la especial, 200, 200 y 100; la gourmet, 100, 350 y 50. Tiene 30 kg de Colombia, 15 de Kenia y 15 de Francia y quiere usarlo todo. Cada bolsa deja una ganancia de 0.5, 1.5 y 2 dólares, respectivamente. ¿Cuántas bolsas de cada mezcla maximizan la ganancia?</p>
+<p><strong>26.</strong> Balancee la fotosíntesis: <span class="math notranslate nohighlight">\(\mathrm{CO_2}+\mathrm{H_2O}\to\mathrm{C_6H_{12}O_6}+\mathrm{O_2}\)</span>.</p>
+<p><strong>27.</strong> En el circuito de la sección 4.5, cambie la resistencia de 12 Ω por una de 4 Ω y halle las corrientes.</p>
+<p><strong>28.</strong> Halle <span class="math notranslate nohighlight">\(f(x)=ax^2+bx+c\)</span> cuya gráfica pase por <span class="math notranslate nohighlight">\((1,2)\)</span>, <span class="math notranslate nohighlight">\((-1,6)\)</span> y <span class="math notranslate nohighlight">\((2,1)\)</span>.</p>
+<p><strong>29.</strong> Halle un polinomio <span class="math notranslate nohighlight">\(p(x)=c_0+c_1x+c_2x^2\)</span> que pase por <span class="math notranslate nohighlight">\((1,2)\)</span>, <span class="math notranslate nohighlight">\((2,3)\)</span> y <span class="math notranslate nohighlight">\((3,6)\)</span> y explique, con el <a class="reference internal" href="../determinantes/03_05_aplicaciones.html#vandermonde"><span class="std std-ref">Teorema 3.9</span></a>, por qué es único.</p>
+<p><strong>30.</strong> Cada mes el 10 % de los usuarios de la aplicación A pasa a la B y el 20 % de los de B pasa a A. Escriba la matriz de transición y halle el reparto de equilibrio.</p>
+<p><strong>31.</strong> Una economía de dos sectores tiene matriz de consumo <span class="math notranslate nohighlight">\(C=\begin{bmatrix}0.5&amp;0.4\\0.2&amp;0.2\end{bmatrix}\)</span> y demanda externa <span class="math notranslate nohighlight">\((80,40)\)</span>. Halle la producción necesaria.</p>
+<p><strong>32.</strong> Halle la recta de mínimos cuadrados para <span class="math notranslate nohighlight">\((0,1)\)</span>, <span class="math notranslate nohighlight">\((1,3)\)</span>, <span class="math notranslate nohighlight">\((2,4)\)</span> y <span class="math notranslate nohighlight">\((3,4)\)</span>.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>21.</strong> <span class="math notranslate nohighlight">\(\begin{cases}-x-\frac12y=-450\\\frac32x-\frac12y=400\end{cases}\)</span>: 340 de <span class="math notranslate nohighlight">\(A\)</span> y 220 de <span class="math notranslate nohighlight">\(B\)</span>.</p>
+<p class="sd-card-text"><strong>22.</strong> Refrescos 120, cerveza 160, vino 220.</p>
+<p class="sd-card-text"><strong>23.</strong> 15. Si <span class="math notranslate nohighlight">\(u\)</span>, <span class="math notranslate nohighlight">\(d\)</span> practican exactamente uno y dos, <span class="math notranslate nohighlight">\(u+d+15=100\)</span> y <span class="math notranslate nohighlight">\(u+2d+45=145\)</span>.</p>
+<p class="sd-card-text"><strong>24.</strong> Las edades actuales son 50, 15 y 10. El padre tenía 35 y 40 años.</p>
+<p class="sd-card-text"><strong>25.</strong> Las soluciones son <span class="math notranslate nohighlight">\((60+t,\,60-2t,\,t)\)</span> con <span class="math notranslate nohighlight">\(0\leq t\leq30\)</span>, y la ganancia es <span class="math notranslate nohighlight">\(120-\frac12t\)</span>. El máximo, 120 dólares, se logra con <span class="math notranslate nohighlight">\(t=0\)</span>: 60 bolsas de la casa, 60 especiales y ninguna gourmet.</p>
+<p class="sd-card-text"><strong>26.</strong> <span class="math notranslate nohighlight">\(6\,\mathrm{CO_2}+6\,\mathrm{H_2O}\to\mathrm{C_6H_{12}O_6}+6\,\mathrm{O_2}\)</span></p>
+<p class="sd-card-text"><strong>27.</strong> <span class="math notranslate nohighlight">\(I_2=I_3\)</span> e <span class="math notranslate nohighlight">\(I_1=2I_2\)</span>; de <span class="math notranslate nohighlight">\(4I_2+4I_2=20\)</span> sale <span class="math notranslate nohighlight">\(I_1=5\)</span>, <span class="math notranslate nohighlight">\(I_2=I_3=2.5\)</span> amperios.</p>
+<p class="sd-card-text"><strong>28.</strong> <span class="math notranslate nohighlight">\(f(x)=\frac13x^2-2x+\frac{11}3\)</span></p>
+<p class="sd-card-text"><strong>29.</strong> <span class="math notranslate nohighlight">\(p(x)=3-2x+x^2\)</span>. El determinante es <span class="math notranslate nohighlight">\((2-1)(3-1)(3-2)=2\neq0\)</span>.</p>
+<p class="sd-card-text"><strong>30.</strong> <span class="math notranslate nohighlight">\(P=\begin{bmatrix}0.9&amp;0.2\\0.1&amp;0.8\end{bmatrix}\)</span>; equilibrio <span class="math notranslate nohighlight">\(\left(\frac23,\frac13\right)\)</span>.</p>
+<p class="sd-card-text"><strong>31.</strong> <span class="math notranslate nohighlight">\(\det(I-C)=0.5\cdot0.8-0.4\cdot0.2=0.32\)</span> y <span class="math notranslate nohighlight">\(\mathbf{x}=(250,\,112.5)\)</span>.</p>
+<p class="sd-card-text"><strong>32.</strong> <span class="math notranslate nohighlight">\(\begin{bmatrix}4&amp;6\\6&amp;14\end{bmatrix}\begin{bmatrix}c_0\\c_1\end{bmatrix}=\begin{bmatrix}12\\23\end{bmatrix}\)</span>: <span class="math notranslate nohighlight">\(y=1.5+x\)</span>.</p>
+</div>
+</details></section>
+<section id="demostraciones">
+<h2>Demostraciones<a class="headerlink" href="#demostraciones" title="Link to this heading">#</a></h2>
+<p>En casi todas basta una idea: <span class="math notranslate nohighlight">\(A(\mathbf{x}+\mathbf{y})=A\mathbf{x}+A\mathbf{y}\)</span> y <span class="math notranslate nohighlight">\(A(t\mathbf{x})=t\,A\mathbf{x}\)</span>. Para las que preguntan cuántas soluciones hay, use el <a class="reference internal" href="04_03_soluciones.html#rouche"><span class="std std-ref">Teorema 4.3</span></a> y el <a class="reference internal" href="04_03_soluciones.html#estructura"><span class="std std-ref">Teorema 4.4</span></a>.</p>
+<p><strong>33.</strong> Pruebe que si <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> son soluciones de <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span>, también lo es <span class="math notranslate nohighlight">\(s\mathbf{u}+t\mathbf{v}\)</span> para todos los números <span class="math notranslate nohighlight">\(s\)</span> y <span class="math notranslate nohighlight">\(t\)</span>.</p>
+<p><strong>34.</strong> Sean <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> soluciones de <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span>. Pruebe que <span class="math notranslate nohighlight">\(\frac12(\mathbf{u}+\mathbf{v})\)</span> también es solución, y que <span class="math notranslate nohighlight">\(\mathbf{u}+\mathbf{v}\)</span> lo es si y solo si <span class="math notranslate nohighlight">\(\mathbf{b}=\mathbf{0}\)</span>.</p>
+<p><strong>35.</strong> Pruebe directamente, sin usar rangos ni determinantes, que el sistema <span class="math notranslate nohighlight">\(ax+by=0\)</span>, <span class="math notranslate nohighlight">\(cx+dy=0\)</span> tiene una solución no nula si y solo si <span class="math notranslate nohighlight">\(ad-bc=0\)</span>.</p>
+<p><strong>36.</strong> Pruebe que un sistema con menos ecuaciones que incógnitas nunca tiene solución única.</p>
+<p><strong>37.</strong> Pruebe que las siguientes afirmaciones son equivalentes para <span class="math notranslate nohighlight">\(A\in\mathbb{R}^{m\times n}\)</span>: a) <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> solo tiene la solución nula; b) si <span class="math notranslate nohighlight">\(A\mathbf{x}=A\mathbf{y}\)</span>, entonces <span class="math notranslate nohighlight">\(\mathbf{x}=\mathbf{y}\)</span>.</p>
+<p><strong>38.</strong> Sea <span class="math notranslate nohighlight">\(A\)</span> cuadrada. Pruebe que si <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> no tiene solución para algún <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, entonces <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> tiene infinitas.</p>
+<p><strong>39.</strong> Sea <span class="math notranslate nohighlight">\(A\)</span> invertible. Pruebe que <span class="math notranslate nohighlight">\(\operatorname{cond}(A)\geq1\)</span> y que <span class="math notranslate nohighlight">\(\operatorname{cond}(\alpha A)=\operatorname{cond}(A)\)</span> para todo <span class="math notranslate nohighlight">\(\alpha\neq0\)</span>. ¿Cuánto vale <span class="math notranslate nohighlight">\(\operatorname{cond}(Q)\)</span> si <span class="math notranslate nohighlight">\(Q\)</span> es ortogonal?</p>
+<p><strong>40.</strong> ★ Pruebe que las ecuaciones normales <span class="math notranslate nohighlight">\(A^TA\mathbf{x}=A^T\mathbf{b}\)</span> <strong>siempre</strong> tienen solución. <em>Sugerencia:</em> use el <a class="reference internal" href="04_03_soluciones.html#rouche"><span class="std std-ref">Teorema 4.3</span></a> y el resultado <span class="math notranslate nohighlight">\(\operatorname{rango}(A^TA)=\operatorname{rango}(A)\)</span> del ejercicio 20.</p>
+<p><strong>41.</strong> ★ Pruebe que <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> tiene solución si y solo si <span class="math notranslate nohighlight">\(\mathbf{y}^T\mathbf{b}=0\)</span> para todo <span class="math notranslate nohighlight">\(\mathbf{y}\)</span> que cumpla <span class="math notranslate nohighlight">\(A^T\mathbf{y}=\mathbf{0}\)</span>. <em>Sugerencia:</em> use el ejercicio 40 y tome <span class="math notranslate nohighlight">\(\mathbf{y}=\mathbf{b}-A\hat{\mathbf{x}}\)</span>.</p>
+<p><strong>42.</strong> <strong>¿Verdadero o falso?</strong> Demuestre o dé un contraejemplo. a) Si <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> solo tiene la solución nula, entonces <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> tiene solución para todo <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>. b) Si <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> tiene solución única para un <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>, entonces <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> solo tiene la solución nula. c) Un sistema con más ecuaciones que incógnitas no tiene solución.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Demostraciones</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>33.</strong> <span class="math notranslate nohighlight">\(A(s\mathbf{u}+t\mathbf{v})=s\,A\mathbf{u}+t\,A\mathbf{v}=s\mathbf{0}+t\mathbf{0}=\mathbf{0}\)</span>.</p>
+<p class="sd-card-text"><strong>34.</strong> <strong>La mitad de la suma.</strong> <span class="math notranslate nohighlight">\(A\big(\frac12(\mathbf{u}+\mathbf{v})\big)=\frac12(A\mathbf{u}+A\mathbf{v})=\frac12(\mathbf{b}+\mathbf{b})=\mathbf{b}\)</span>.</p>
+<p class="sd-card-text"><strong>La suma.</strong> <span class="math notranslate nohighlight">\(A(\mathbf{u}+\mathbf{v})=\mathbf{b}+\mathbf{b}=2\mathbf{b}\)</span>. Es solución si y solo si <span class="math notranslate nohighlight">\(2\mathbf{b}=\mathbf{b}\)</span>, es decir, si y solo si <span class="math notranslate nohighlight">\(\mathbf{b}=\mathbf{0}\)</span>.</p>
+<p class="sd-card-text"><strong>35.</strong> (⇒) Sea <span class="math notranslate nohighlight">\((x,y)\neq(0,0)\)</span> una solución. Multiplicamos la primera ecuación por <span class="math notranslate nohighlight">\(d\)</span>, la segunda por <span class="math notranslate nohighlight">\(b\)</span> y restamos: <span class="math notranslate nohighlight">\((ad-bc)x=0\)</span>. Multiplicamos la segunda por <span class="math notranslate nohighlight">\(a\)</span>, la primera por <span class="math notranslate nohighlight">\(c\)</span> y restamos: <span class="math notranslate nohighlight">\((ad-bc)y=0\)</span>. Como <span class="math notranslate nohighlight">\(x\)</span> o <span class="math notranslate nohighlight">\(y\)</span> no es cero, <span class="math notranslate nohighlight">\(ad-bc=0\)</span>.</p>
+<p class="sd-card-text">(⇐) Suponga <span class="math notranslate nohighlight">\(ad-bc=0\)</span>. Hay tres casos.</p>
+<ul class="simple">
+<li><p>Si <span class="math notranslate nohighlight">\((a,b)\neq(0,0)\)</span>, tome <span class="math notranslate nohighlight">\((x,y)=(b,-a)\)</span>, que no es nulo. En la primera ecuación, <span class="math notranslate nohighlight">\(ab-ba=0\)</span>. En la segunda, <span class="math notranslate nohighlight">\(cb-da=-(ad-bc)=0\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\((a,b)=(0,0)\)</span> y <span class="math notranslate nohighlight">\((c,d)\neq(0,0)\)</span>, tome <span class="math notranslate nohighlight">\((d,-c)\)</span>. La primera ecuación es <span class="math notranslate nohighlight">\(0=0\)</span> y la segunda, <span class="math notranslate nohighlight">\(cd-dc=0\)</span>.</p></li>
+<li><p>Si los cuatro coeficientes son cero, cualquier vector es solución; por ejemplo, <span class="math notranslate nohighlight">\((1,0)\)</span>.</p></li>
+</ul>
+<p class="sd-card-text"><strong>36.</strong> Sea <span class="math notranslate nohighlight">\(A\)</span> de tamaño <span class="math notranslate nohighlight">\(m\times n\)</span> con <span class="math notranslate nohighlight">\(m&lt;n\)</span>. Si <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> no tiene solución, no hay nada que probar. Si tiene una, <span class="math notranslate nohighlight">\(\mathbf{x}_p\)</span>, el <a class="reference internal" href="04_03_soluciones.html#homogeneo"><span class="std std-ref">Teorema 4.5</span></a> dice que <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> tiene infinitas soluciones <span class="math notranslate nohighlight">\(\mathbf{h}\)</span>. Por el <a class="reference internal" href="04_03_soluciones.html#estructura"><span class="std std-ref">Teorema 4.4</span></a>, cada <span class="math notranslate nohighlight">\(\mathbf{x}_p+\mathbf{h}\)</span> es solución de <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span>, y valores distintos de <span class="math notranslate nohighlight">\(\mathbf{h}\)</span> dan soluciones distintas. Hay infinitas.</p>
+<p class="sd-card-text"><strong>37.</strong> (a ⇒ b) Si <span class="math notranslate nohighlight">\(A\mathbf{x}=A\mathbf{y}\)</span>, entonces <span class="math notranslate nohighlight">\(A(\mathbf{x}-\mathbf{y})=\mathbf{0}\)</span>. Por a), <span class="math notranslate nohighlight">\(\mathbf{x}-\mathbf{y}=\mathbf{0}\)</span>, es decir, <span class="math notranslate nohighlight">\(\mathbf{x}=\mathbf{y}\)</span>.</p>
+<p class="sd-card-text">(b ⇒ a) Si <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span>, como también <span class="math notranslate nohighlight">\(A\mathbf{0}=\mathbf{0}\)</span>, se tiene <span class="math notranslate nohighlight">\(A\mathbf{x}=A\mathbf{0}\)</span>. Por b), <span class="math notranslate nohighlight">\(\mathbf{x}=\mathbf{0}\)</span>.</p>
+<p class="sd-card-text"><strong>38.</strong> Si <span class="math notranslate nohighlight">\(A\)</span> fuera invertible, <span class="math notranslate nohighlight">\(\mathbf{x}=A^{-1}\mathbf{b}\)</span> sería solución para todo <span class="math notranslate nohighlight">\(\mathbf{b}\)</span>. Como para alguno no la hay, <span class="math notranslate nohighlight">\(A\)</span> no es invertible. Por el <a class="reference internal" href="04_04_matrices.html#tmi2"><span class="std std-ref">Teorema 4.6</span></a>, <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> tiene una solución no nula. Son al menos dos soluciones, contando la nula, y por el <a class="reference internal" href="04_01_conceptos.html#tres-casos"><span class="std std-ref">Teorema 4.1</span></a> hay infinitas.</p>
+<p class="sd-card-text"><strong>39.</strong> <strong>Es al menos 1.</strong> Sea <span class="math notranslate nohighlight">\(\mathbf{x}\)</span> con <span class="math notranslate nohighlight">\(\|\mathbf{x}\|=1\)</span>. Entonces</p>
+<div class="math notranslate nohighlight">
+\[
+1=\|\mathbf{x}\|=\|A^{-1}(A\mathbf{x})\|\leq\|A^{-1}\|\,\|A\mathbf{x}\|\leq\|A^{-1}\|\,\|A\|\,\|\mathbf{x}\|=\operatorname{cond}(A).
+\]</div>
+<p class="sd-card-text"><strong>No depende de la escala.</strong> Como <span class="math notranslate nohighlight">\(\|\alpha A\mathbf{x}\|=|\alpha|\,\|A\mathbf{x}\|\)</span>, el máximo también se multiplica por <span class="math notranslate nohighlight">\(|\alpha|\)</span>: <span class="math notranslate nohighlight">\(\|\alpha A\|=|\alpha|\,\|A\|\)</span>. Además, <span class="math notranslate nohighlight">\((\alpha A)^{-1}=\frac1\alpha A^{-1}\)</span>. Luego <span class="math notranslate nohighlight">\(\operatorname{cond}(\alpha A)=|\alpha|\,\|A\|\cdot\frac{1}{|\alpha|}\|A^{-1}\|=\operatorname{cond}(A)\)</span>.</p>
+<p class="sd-card-text"><strong>Si <span class="math notranslate nohighlight">\(Q\)</span> es ortogonal.</strong> Por el <a class="reference internal" href="../matrices/02_05_traspuesta.html#ort-iso"><span class="std std-ref">Teorema 2.9</span></a>, <span class="math notranslate nohighlight">\(\|Q\mathbf{x}\|=\|\mathbf{x}\|\)</span>, así que <span class="math notranslate nohighlight">\(\|Q\|=1\)</span>. La matriz <span class="math notranslate nohighlight">\(Q^{-1}=Q^T\)</span> también es ortogonal, y <span class="math notranslate nohighlight">\(\|Q^{-1}\|=1\)</span>. Entonces <span class="math notranslate nohighlight">\(\operatorname{cond}(Q)=1\)</span>, el menor valor posible.</p>
+<p class="sd-card-text"><strong>40.</strong> Hay que probar que <span class="math notranslate nohighlight">\(\operatorname{rango}(A^TA)=\operatorname{rango}[A^TA\mid A^T\mathbf{b}]\)</span>. Agregar una columna no disminuye el rango, porque los pivotes de las columnas anteriores siguen estando. Eso da «<span class="math notranslate nohighlight">\(\leq\)</span>». Para la otra desigualdad, observe que la matriz ampliada es un producto:</p>
+<div class="math notranslate nohighlight">
+\[
+[A^TA\mid A^T\mathbf{b}]=A^T[A\mid\mathbf{b}].
+\]</div>
+<p class="sd-card-text">El rango de un producto no supera el del primer factor (<a class="reference internal" href="../matrices/02_06_elementales.html#rango-prop"><span class="std std-ref">Teorema 2.14</span></a>). Entonces</p>
+<div class="math notranslate nohighlight">
+\[
+\operatorname{rango}[A^TA\mid A^T\mathbf{b}]\leq\operatorname{rango}(A^T)=\operatorname{rango}(A)=\operatorname{rango}(A^TA).
+\]</div>
+<p class="sd-card-text">Los rangos son iguales y, por el <a class="reference internal" href="04_03_soluciones.html#rouche"><span class="std std-ref">Teorema 4.3</span></a>, el sistema tiene solución.</p>
+<p class="sd-card-text"><strong>41.</strong> (⇒) Suponga que <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> para algún <span class="math notranslate nohighlight">\(\mathbf{x}\)</span>, y que <span class="math notranslate nohighlight">\(A^T\mathbf{y}=\mathbf{0}\)</span>. Entonces <span class="math notranslate nohighlight">\(\mathbf{y}^T\mathbf{b}=\mathbf{y}^TA\mathbf{x}=(A^T\mathbf{y})^T\mathbf{x}=\mathbf{0}^T\mathbf{x}=0\)</span>.</p>
+<p class="sd-card-text">(⇐) Por el ejercicio 40, existe <span class="math notranslate nohighlight">\(\hat{\mathbf{x}}\)</span> con <span class="math notranslate nohighlight">\(A^TA\hat{\mathbf{x}}=A^T\mathbf{b}\)</span>. Sea <span class="math notranslate nohighlight">\(\mathbf{y}=\mathbf{b}-A\hat{\mathbf{x}}\)</span>. Entonces <span class="math notranslate nohighlight">\(A^T\mathbf{y}=A^T\mathbf{b}-A^TA\hat{\mathbf{x}}=\mathbf{0}\)</span>. Por hipótesis, <span class="math notranslate nohighlight">\(\mathbf{y}^T\mathbf{b}=0\)</span>. Calculamos la longitud de <span class="math notranslate nohighlight">\(\mathbf{y}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[
+\|\mathbf{y}\|^2=\mathbf{y}^T(\mathbf{b}-A\hat{\mathbf{x}})=\mathbf{y}^T\mathbf{b}-(A^T\mathbf{y})^T\hat{\mathbf{x}}=0-0=0.
+\]</div>
+<p class="sd-card-text">Luego <span class="math notranslate nohighlight">\(\mathbf{y}=\mathbf{0}\)</span>, es decir, <span class="math notranslate nohighlight">\(A\hat{\mathbf{x}}=\mathbf{b}\)</span>: el sistema tiene solución.</p>
+<p class="sd-card-text"><strong>42.</strong> a) <strong>Falsa</strong> si <span class="math notranslate nohighlight">\(A\)</span> no es cuadrada. Con <span class="math notranslate nohighlight">\(A=\begin{bmatrix}1\\1\end{bmatrix}\)</span>, <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> solo tiene la solución <span class="math notranslate nohighlight">\(x=0\)</span>, pero <span class="math notranslate nohighlight">\(x=1\)</span>, <span class="math notranslate nohighlight">\(x=2\)</span> no tiene solución. Para matrices cuadradas es verdadera, por el <a class="reference internal" href="04_04_matrices.html#tmi2"><span class="std std-ref">Teorema 4.6</span></a>.</p>
+<p class="sd-card-text">b) <strong>Verdadera.</strong> Sea <span class="math notranslate nohighlight">\(\mathbf{x}_p\)</span> la única solución de <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span>. Si <span class="math notranslate nohighlight">\(A\mathbf{h}=\mathbf{0}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{x}_p+\mathbf{h}\)</span> también es solución de <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span>. Como es única, <span class="math notranslate nohighlight">\(\mathbf{x}_p+\mathbf{h}=\mathbf{x}_p\)</span> y <span class="math notranslate nohighlight">\(\mathbf{h}=\mathbf{0}\)</span>.</p>
+<p class="sd-card-text">c) <strong>Falsa.</strong> El sistema <span class="math notranslate nohighlight">\(x=1\)</span>, <span class="math notranslate nohighlight">\(2x=2\)</span>, <span class="math notranslate nohighlight">\(3x=3\)</span> tiene tres ecuaciones, una incógnita y solución <span class="math notranslate nohighlight">\(x=1\)</span>.</p>
+</div>
+</details></section>
+<section id="autoevaluacion">
+<h2>Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Link to this heading">#</a></h2>
+<p>Ocho preguntas. Dese 25 minutos, sin calculadora.</p>
+<ol class="arabic simple">
+<li><p>¿Cuál <strong>no</strong> es lineal? a) <span class="math notranslate nohighlight">\(x+\sqrt3y=1\)</span>; b) <span class="math notranslate nohighlight">\(x=2y\)</span>; c) <span class="math notranslate nohighlight">\(xy+y=2\)</span>; d) <span class="math notranslate nohighlight">\(0x+y=5\)</span>.</p></li>
+<li><p>El sistema <span class="math notranslate nohighlight">\(\begin{cases}x+2y=3\\2x+4y=7\end{cases}\)</span> tiene: a) una solución; b) ninguna; c) infinitas; d) exactamente dos.</p></li>
+<li><p>Un sistema de 4 ecuaciones y 4 incógnitas tiene <span class="math notranslate nohighlight">\(\operatorname{rango}(A)=\operatorname{rango}[A\mid\mathbf{b}]=3\)</span>. Entonces: a) no tiene solución; b) tiene solución única; c) tiene infinitas con un parámetro; d) tiene infinitas con tres parámetros.</p></li>
+<li><p>Un sistema homogéneo con más incógnitas que ecuaciones: a) puede ser inconsistente; b) tiene solución única; c) tiene infinitas soluciones; d) depende de los coeficientes.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(\mathbf{u}\)</span> y <span class="math notranslate nohighlight">\(\mathbf{v}\)</span> resuelven <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{b}\)</span> con <span class="math notranslate nohighlight">\(\mathbf{b}\neq\mathbf{0}\)</span>, ¿cuál lo resuelve siempre? a) <span class="math notranslate nohighlight">\(\mathbf{u}+\mathbf{v}\)</span>; b) <span class="math notranslate nohighlight">\(\mathbf{u}-\mathbf{v}\)</span>; c) <span class="math notranslate nohighlight">\(2\mathbf{u}\)</span>; d) <span class="math notranslate nohighlight">\(\frac12(\mathbf{u}+\mathbf{v})\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\left[\begin{array}{rrr|r}1&amp;0&amp;3&amp;2\\0&amp;1&amp;-1&amp;5\end{array}\right]\)</span> tiene como soluciones: a) <span class="math notranslate nohighlight">\((2-3t,5+t,t)\)</span>; b) <span class="math notranslate nohighlight">\((2+3t,5-t,t)\)</span>; c) <span class="math notranslate nohighlight">\((2,5,0)\)</span> solamente; d) ninguna.</p></li>
+<li><p>En una esquina entran 200 y <span class="math notranslate nohighlight">\(x_1\)</span> vehículos y salen <span class="math notranslate nohighlight">\(x_2\)</span> y 350. Entonces: a) <span class="math notranslate nohighlight">\(x_1+x_2=150\)</span>; b) <span class="math notranslate nohighlight">\(x_1-x_2=150\)</span>; c) <span class="math notranslate nohighlight">\(x_2-x_1=150\)</span>; d) <span class="math notranslate nohighlight">\(x_1=x_2\)</span>.</p></li>
+<li><p><strong>Desarrollo.</strong> Tres entradas de adulto, dos de niño y una de adulto mayor cuestan 99 mil pesos; una de cada una, 47 mil; dos de adulto y tres de niño, 76 mil. Plantee el sistema, resuélvalo por Gauss y compruebe.</p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas de la autoevaluación</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ol class="arabic simple">
+<li><p><strong>c.</strong> Tiene el producto <span class="math notranslate nohighlight">\(xy\)</span>.</p></li>
+<li><p><strong>b.</strong> El doble de la primera daría <span class="math notranslate nohighlight">\(2x+4y=6\)</span>.</p></li>
+<li><p><strong>c.</strong> <span class="math notranslate nohighlight">\(4-3=1\)</span> parámetro.</p></li>
+<li><p><strong>c.</strong> Siempre es consistente y queda al menos un parámetro.</p></li>
+<li><p><strong>d.</strong> Las otras tres dan <span class="math notranslate nohighlight">\(2\mathbf{b}\)</span>, <span class="math notranslate nohighlight">\(\mathbf{0}\)</span> y <span class="math notranslate nohighlight">\(2\mathbf{b}\)</span>.</p></li>
+<li><p><strong>a.</strong> <span class="math notranslate nohighlight">\(x=2-3t\)</span> y <span class="math notranslate nohighlight">\(y=5+t\)</span>.</p></li>
+<li><p><strong>b.</strong> <span class="math notranslate nohighlight">\(200+x_1=x_2+350\)</span>.</p></li>
+<li><p>En miles de pesos, <span class="math notranslate nohighlight">\(\left[\begin{array}{rrr|r}1&amp;1&amp;1&amp;47\\3&amp;2&amp;1&amp;99\\2&amp;3&amp;0&amp;76\end{array}\right]\to\left[\begin{array}{rrr|r}1&amp;1&amp;1&amp;47\\0&amp;-1&amp;-2&amp;-42\\0&amp;1&amp;-2&amp;-18\end{array}\right]\to\left[\begin{array}{rrr|r}1&amp;1&amp;1&amp;47\\0&amp;-1&amp;-2&amp;-42\\0&amp;0&amp;-4&amp;-60\end{array}\right]\)</span>. Entonces el adulto mayor paga 15, el niño <span class="math notranslate nohighlight">\(42-30=12\)</span> y el adulto <span class="math notranslate nohighlight">\(47-12-15=20\)</span>. <strong>Comprobación:</strong> <span class="math notranslate nohighlight">\(60+24+15=99\)</span> y <span class="math notranslate nohighlight">\(40+36=76\)</span>.</p></li>
+</ol>
+<p class="sd-card-text"><strong>Lectura del resultado.</strong> Con 7 u 8 aciertos, puede seguir adelante. Entre 4 y 6, repase las secciones de las preguntas que falló. Con menos de 4, vuelva a los ejemplos resueltos antes de hacer más ejercicios.</p>
+</div>
+</details></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./sistemas"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="04_06_modelos.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">4.6 Tres modelos</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../referencias.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Referencias</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ecuaciones-y-conceptos">Ecuaciones y conceptos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gauss-y-gauss-jordan">Gauss y Gauss-Jordan</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#numero-de-soluciones">Número de soluciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problemas">Problemas</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demostraciones">Demostraciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autoevaluacion">Autoevaluación</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Carlos de Oro Aguado
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Msc Carlos de Oro Aguado.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

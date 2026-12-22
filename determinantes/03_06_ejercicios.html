@@ -1,0 +1,768 @@
+
+<!DOCTYPE html>
+
+
+<html lang="es" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>3.6 Ejercicios &#8212; Algebra lineal con Python</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=6c7211e7" />
+    <link rel="stylesheet" type="text/css" href="../_static/matrices.css?v=87e1fb04" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=78d55cf8"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Haz clic para mostrar';</script>
+    <script>let toggleHintHide = 'Haz clic para ocultar';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=d190bf04"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"tex": {"macros": {"R": "\\mathbb{R}", "texttt": ["\\mathtt{#1}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'determinantes/03_06_ejercicios';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/matrices.js?v=46a43ce9"></script>
+    <link rel="index" title="Índice" href="../genindex.html" />
+    <link rel="search" title="Búsqueda" href="../search.html" />
+    <link rel="next" title="Módulo 4: Sistemas de ecuaciones lineales y sus aplicaciones" href="../sistemas/04_00_introduccion.html" />
+    <link rel="prev" title="3.5 Aplicaciones de los determinantes" href="03_05_aplicaciones.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="es"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Saltar al contenido principal</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Volver arriba</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Advertencia de versión"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Navegación del sitio">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="En esta página">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.jpg" class="logo__image only-light" alt="Algebra lineal con Python - Home"/>
+    <img src="../_static/logo.jpg" class="logo__image only-dark pst-js-only" alt="Algebra lineal con Python - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Búsqueda</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Álgebra lineal con Python
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../python/01_00_introduccion.html">Módulo 1: Python para álgebra lineal</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_01_python.html">1.1 Python, lo indispensable</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_02_colab.html">1.2 Google Colab</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_03_estructuras.html">1.3 Listas, tuplas, conjuntos y diccionarios</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../python/01_04_ejercicios.html">1.4 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../matrices/02_00_introduccion.html">Módulo 2: Matrices</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_01_vectores.html">2.1 Vectores</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_02_conceptos.html">2.2 Conceptos básicos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_03_suma.html">2.3 Suma y producto por escalar</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_04_producto.html">2.4 Producto de matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_05_traspuesta.html">2.5 Traspuesta, traza y matrices simétricas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_06_elementales.html">2.6 Operaciones elementales y matrices elementales</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_07_inversa.html">2.7 Inversa de una matriz</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_08_lu.html">2.8 Factorización LU</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_09_aplicaciones.html">2.9 Aplicaciones de las matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../matrices/02_10_ejercicios.html">2.10 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="03_00_introduccion.html">Módulo 3: Determinantes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="03_01_definicion.html">3.1 Definición y cálculo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_02_propiedades.html">3.2 Propiedades</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_03_permutaciones.html">3.3 Permutaciones: por qué funciona</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_04_adjunta_cramer.html">3.4 Adjunta, inversa y regla de Cramer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03_05_aplicaciones.html">3.5 Aplicaciones de los determinantes</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3.6 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sistemas/04_00_introduccion.html">Módulo 4: Sistemas de ecuaciones lineales y sus aplicaciones</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_01_conceptos.html">4.1 Ecuaciones lineales y sistemas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_02_gauss.html">4.2 Métodos de Gauss y de Gauss-Jordan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_03_soluciones.html">4.3 ¿Cuántas soluciones hay?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_04_matrices.html">4.4 Resolver con matrices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_05_aplicaciones.html">4.5 Aplicaciones</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_06_modelos.html">4.6 Tres modelos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sistemas/04_07_ejercicios.html">4.7 Ejercicios</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../referencias.html">Referencias</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/cdeoroaguado/jb_alg_lineal" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Repositorio de origen"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/cdeoroaguado/jb_alg_lineal/issues/new?title=Issue%20on%20page%20%2Fdeterminantes/03_06_ejercicios.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Abrir un problema"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Descarga esta pagina">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/determinantes/03_06_ejercicios.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Descargar archivo fuente"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Imprimir en PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Modo de pantalla completa"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Tema" data-bs-title="Tema"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Claro"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Oscuro"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="Sistema"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Búsqueda" aria-label="Búsqueda" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3.6 Ejercicios</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contenido </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculo-y-propiedades">Cálculo y propiedades</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adjunta-cramer-y-aplicaciones">Adjunta, Cramer y aplicaciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demostraciones">Demostraciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autoevaluacion">Autoevaluación</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="ejercicios">
+<h1>3.6 Ejercicios<a class="headerlink" href="#ejercicios" title="Link to this heading">#</a></h1>
+<p>El símbolo 🐍 pide usar Python y el símbolo ★ señala los más exigentes. <strong>Resuelva primero, mire las respuestas después.</strong></p>
+<section id="calculo-y-propiedades">
+<h2>Cálculo y propiedades<a class="headerlink" href="#calculo-y-propiedades" title="Link to this heading">#</a></h2>
+<p><strong>1.</strong> Calcule los determinantes.</p>
+<p>a) <span class="math notranslate nohighlight">\(\begin{vmatrix}7&amp;9&amp;-5\\9&amp;3&amp;1\\-8&amp;-8&amp;10\end{vmatrix}\)</span> b) <span class="math notranslate nohighlight">\(\begin{vmatrix}1&amp;0&amp;3\\0&amp;1&amp;4\\2&amp;1&amp;0\end{vmatrix}\)</span> c) <span class="math notranslate nohighlight">\(\begin{vmatrix}-1&amp;1&amp;0\\2&amp;1&amp;4\\1&amp;5&amp;6\end{vmatrix}\)</span> d) <span class="math notranslate nohighlight">\(\begin{vmatrix}10&amp;10&amp;-8\\-7&amp;0&amp;-2\\10&amp;6&amp;9\end{vmatrix}\)</span></p>
+<p>e) <span class="math notranslate nohighlight">\(\begin{vmatrix}-2&amp;-10&amp;7&amp;0\\0&amp;-5&amp;4&amp;-1\\0&amp;-10&amp;0&amp;0\\0&amp;0&amp;0&amp;6\end{vmatrix}\)</span> f) <span class="math notranslate nohighlight">\(\begin{vmatrix}2&amp;0&amp;3&amp;1\\0&amp;1&amp;4&amp;2\\0&amp;0&amp;1&amp;5\\1&amp;2&amp;3&amp;0\end{vmatrix}\)</span> g) <span class="math notranslate nohighlight">\(\begin{vmatrix}1&amp;2&amp;-1&amp;3\\2&amp;-1&amp;0&amp;4\\3&amp;2&amp;3&amp;-1\\2&amp;0&amp;1&amp;5\end{vmatrix}\)</span></p>
+<p><strong>2.</strong> Suponga que <span class="math notranslate nohighlight">\(\begin{vmatrix}a_{11}&amp;a_{12}&amp;a_{13}\\a_{21}&amp;a_{22}&amp;a_{23}\\a_{31}&amp;a_{32}&amp;a_{33}\end{vmatrix}=8\)</span>. Halle, sin desarrollar:</p>
+<p>a) <span class="math notranslate nohighlight">\(\begin{vmatrix}a_{31}&amp;a_{32}&amp;a_{33}\\a_{11}&amp;a_{12}&amp;a_{13}\\a_{21}&amp;a_{22}&amp;a_{23}\end{vmatrix}\)</span> b) <span class="math notranslate nohighlight">\(\begin{vmatrix}-3a_{11}&amp;-3a_{12}&amp;-3a_{13}\\2a_{21}&amp;2a_{22}&amp;2a_{23}\\5a_{31}&amp;5a_{32}&amp;5a_{33}\end{vmatrix}\)</span> c) <span class="math notranslate nohighlight">\(\begin{vmatrix}a_{11}&amp;a_{12}&amp;a_{13}\\a_{21}-2a_{11}&amp;a_{22}-2a_{12}&amp;a_{23}-2a_{13}\\a_{31}&amp;a_{32}&amp;a_{33}\end{vmatrix}\)</span></p>
+<p><strong>3.</strong> ¿Para qué valores de <span class="math notranslate nohighlight">\(\alpha\)</span> no es invertible <span class="math notranslate nohighlight">\(\begin{bmatrix}\alpha+1&amp;-3\\5&amp;1-\alpha\end{bmatrix}\)</span>?</p>
+<p><strong>4.</strong> ¿Para qué valores de <span class="math notranslate nohighlight">\(\alpha\)</span> no es invertible <span class="math notranslate nohighlight">\(\begin{bmatrix}-\alpha&amp;\alpha-1&amp;\alpha+1\\1&amp;2&amp;3\\2-\alpha&amp;\alpha+3&amp;\alpha+7\end{bmatrix}\)</span>? Explique el resultado mirando las filas.</p>
+<p><strong>5.</strong> Demuestre que <span class="math notranslate nohighlight">\(\begin{vmatrix}1&amp;a&amp;a^2\\1&amp;b&amp;b^2\\1&amp;c&amp;c^2\end{vmatrix}=(b-a)(c-a)(c-b)\)</span> (determinante de Vandermonde).</p>
+<p><strong>6.</strong> Pruebe que toda matriz antisimétrica de orden impar es singular.</p>
+<p><strong>7.</strong> Halle el área del triángulo de vértices <span class="math notranslate nohighlight">\((1,1)\)</span>, <span class="math notranslate nohighlight">\((4,2)\)</span> y <span class="math notranslate nohighlight">\((2,5)\)</span>, y el valor de <span class="math notranslate nohighlight">\(k\)</span> para que <span class="math notranslate nohighlight">\((1,1)\)</span>, <span class="math notranslate nohighlight">\((3,5)\)</span> y <span class="math notranslate nohighlight">\((k,9)\)</span> estén alineados.</p>
+<p><strong>8.</strong> ★ Si <span class="math notranslate nohighlight">\(M=\begin{bmatrix}A&amp;B\\O&amp;D\end{bmatrix}\)</span>, con <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(D\)</span> cuadradas, pruebe que <span class="math notranslate nohighlight">\(\det M=\det A\det D\)</span>.</p>
+<p><strong>9.</strong> 🐍 Escriba una función recursiva que calcule determinantes por cofactores y mida su tiempo para <span class="math notranslate nohighlight">\(n=5,6,7,8,9\)</span>. ¿Por cuánto se multiplica al pasar de <span class="math notranslate nohighlight">\(n\)</span> a <span class="math notranslate nohighlight">\(n+1\)</span>?</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>1.</strong> a) <span class="math notranslate nohighlight">\(-376\)</span>; b) <span class="math notranslate nohighlight">\(-10\)</span>; c) <span class="math notranslate nohighlight">\(6\)</span>; d) <span class="math notranslate nohighlight">\(886\)</span>; e) <span class="math notranslate nohighlight">\(-480\)</span>; f) <span class="math notranslate nohighlight">\(56\)</span>; g) <span class="math notranslate nohighlight">\(-72\)</span>.</p>
+<p class="sd-card-text"><strong>2.</strong> a) 8 (dos intercambios); b) <span class="math notranslate nohighlight">\((-3)(2)(5)(8)=-240\)</span>; c) 8.</p>
+<p class="sd-card-text"><strong>3.</strong> <span class="math notranslate nohighlight">\(\det=(\alpha+1)(1-\alpha)+15=16-\alpha^2\)</span>. No es invertible para <span class="math notranslate nohighlight">\(\alpha=4\)</span> ni para <span class="math notranslate nohighlight">\(\alpha=-4\)</span>.</p>
+<p class="sd-card-text"><strong>4.</strong> Para todos: <span class="math notranslate nohighlight">\(F_3=F_1+2F_2\)</span>, de modo que el determinante es siempre cero.</p>
+<p class="sd-card-text"><strong>5.</strong> Hacemos <span class="math notranslate nohighlight">\(F_2\to F_2-F_1\)</span> y <span class="math notranslate nohighlight">\(F_3\to F_3-F_1\)</span>, que no cambian el determinante, y desarrollamos por la primera columna:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{vmatrix}1&amp;a&amp;a^2\\0&amp;b-a&amp;b^2-a^2\\0&amp;c-a&amp;c^2-a^2\end{vmatrix}=\begin{vmatrix}b-a&amp;(b-a)(b+a)\\c-a&amp;(c-a)(c+a)\end{vmatrix}.
+\end{split}\]</div>
+<p class="sd-card-text">De la primera fila sale el factor <span class="math notranslate nohighlight">\(b-a\)</span> y de la segunda, <span class="math notranslate nohighlight">\(c-a\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+(b-a)(c-a)\begin{vmatrix}1&amp;b+a\\1&amp;c+a\end{vmatrix}=(b-a)(c-a)\big[(c+a)-(b+a)\big]=(b-a)(c-a)(c-b).
+\end{split}\]</div>
+<p class="sd-card-text"><strong>6.</strong> Sea <span class="math notranslate nohighlight">\(A\)</span> antisimétrica de orden <span class="math notranslate nohighlight">\(n\)</span> impar. Entonces</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+\det A&amp;=\det(A^T)&amp;&amp;\text{propiedad 3}\\
+&amp;=\det(-A)&amp;&amp;A^T=-A\\
+&amp;=(-1)^n\det A&amp;&amp;\text{propiedad 4, con }\alpha=-1\\
+&amp;=-\det A&amp;&amp;n\text{ es impar}
+\end{aligned}
+\end{split}\]</div>
+<p class="sd-card-text">De <span class="math notranslate nohighlight">\(\det A=-\det A\)</span> resulta <span class="math notranslate nohighlight">\(\det A=0\)</span>, y <span class="math notranslate nohighlight">\(A\)</span> es singular. Si <span class="math notranslate nohighlight">\(n\)</span> es par el argumento no dice nada: <span class="math notranslate nohighlight">\(\begin{bmatrix}0&amp;1\\-1&amp;0\end{bmatrix}\)</span> es antisimétrica y tiene determinante 1.</p>
+<p class="sd-card-text"><strong>7.</strong> <span class="math notranslate nohighlight">\(\frac12\begin{vmatrix}3&amp;1\\1&amp;4\end{vmatrix}=\frac{11}2\)</span>. Para que estén alineados, <span class="math notranslate nohighlight">\(k=5\)</span>.</p>
+<p class="sd-card-text"><strong>8.</strong> Sean <span class="math notranslate nohighlight">\(A\)</span> de orden <span class="math notranslate nohighlight">\(p\)</span> y <span class="math notranslate nohighlight">\(D\)</span> de orden <span class="math notranslate nohighlight">\(q\)</span>.</p>
+<p class="sd-card-text"><strong>Si <span class="math notranslate nohighlight">\(A\)</span> es singular,</strong> hay <span class="math notranslate nohighlight">\(\mathbf{x}\neq\mathbf{0}\)</span> con <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> (<a class="reference internal" href="../matrices/02_07_inversa.html#tmi"><span class="std std-ref">Teorema 2.19</span></a>). Entonces</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}A&amp;B\\O&amp;D\end{bmatrix}\begin{bmatrix}\mathbf{x}\\\mathbf{0}\end{bmatrix}=\begin{bmatrix}A\mathbf{x}\\\mathbf{0}\end{bmatrix}=\mathbf{0}.
+\end{split}\]</div>
+<p class="sd-card-text"><span class="math notranslate nohighlight">\(M\)</span> también es singular, y <span class="math notranslate nohighlight">\(\det M=0=\det A\det D\)</span>.</p>
+<p class="sd-card-text"><strong>Si <span class="math notranslate nohighlight">\(A\)</span> es invertible,</strong> se comprueba por bloques que</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+M=\begin{bmatrix}A&amp;O\\O&amp;I\end{bmatrix}\begin{bmatrix}I&amp;A^{-1}B\\O&amp;D\end{bmatrix}.
+\end{split}\]</div>
+<ul class="simple">
+<li><p>El primer factor tiene determinante <span class="math notranslate nohighlight">\(\det A\)</span>: se desarrolla por la última fila, que solo tiene un 1 en la diagonal, y se repite <span class="math notranslate nohighlight">\(q\)</span> veces hasta que queda <span class="math notranslate nohighlight">\(A\)</span>.</p></li>
+<li><p>El segundo tiene determinante <span class="math notranslate nohighlight">\(\det D\)</span>: se desarrolla por la primera columna, que solo tiene un 1 en la diagonal, y se repite <span class="math notranslate nohighlight">\(p\)</span> veces hasta que queda <span class="math notranslate nohighlight">\(D\)</span>.</p></li>
+</ul>
+<p class="sd-card-text">Como el determinante de un producto es el producto de los determinantes, <span class="math notranslate nohighlight">\(\det M=\det A\det D\)</span>.</p>
+<p class="sd-card-text"><strong>9.</strong> Por un factor cercano a <span class="math notranslate nohighlight">\(n+1\)</span>.</p>
+</div>
+</details></section>
+<section id="adjunta-cramer-y-aplicaciones">
+<h2>Adjunta, Cramer y aplicaciones<a class="headerlink" href="#adjunta-cramer-y-aplicaciones" title="Link to this heading">#</a></h2>
+<p><strong>10.</strong> Use la regla de Cramer.</p>
+<p>a) <span class="math notranslate nohighlight">\(\begin{cases}7x_1-8x_2=3\\9x_1+9x_2=-8\end{cases}\)</span> b) <span class="math notranslate nohighlight">\(\begin{cases}2x_1+x_2+x_3=6\\3x_1-2x_2-3x_3=5\\8x_1+2x_2+5x_3=11\end{cases}\)</span> c) <span class="math notranslate nohighlight">\(\begin{cases}2x_1+2x_2+x_3=7\\x_1+2x_2+x_3=0\\-x_1+x_2+3x_3=1\end{cases}\)</span></p>
+<p><strong>11.</strong> Halle por la adjunta la inversa de <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;0&amp;2\\2&amp;1&amp;0\\0&amp;3&amp;1\end{bmatrix}\)</span>.</p>
+<p><strong>12.</strong> Pruebe que si <span class="math notranslate nohighlight">\(A\)</span> es invertible de orden <span class="math notranslate nohighlight">\(n\)</span>, entonces <span class="math notranslate nohighlight">\(\det(\operatorname{adj}A)=(\det A)^{n-1}\)</span>.</p>
+<p><strong>13.</strong> Halle el área del pentágono de vértices <span class="math notranslate nohighlight">\((0,0)\)</span>, <span class="math notranslate nohighlight">\((6,0)\)</span>, <span class="math notranslate nohighlight">\((6,4)\)</span>, <span class="math notranslate nohighlight">\((3,6)\)</span> y <span class="math notranslate nohighlight">\((0,4)\)</span> con la fórmula del topógrafo, y compruébela dividiéndolo en un rectángulo y un triángulo.</p>
+<p><strong>14.</strong> ¿Para qué valores de <span class="math notranslate nohighlight">\(k\)</span> tiene volumen cero el paralelepípedo de aristas <span class="math notranslate nohighlight">\((1,0,k)\)</span>, <span class="math notranslate nohighlight">\((0,1,1)\)</span> y <span class="math notranslate nohighlight">\((k,1,2)\)</span>?</p>
+<p><strong>15.</strong> Halle los valores de <span class="math notranslate nohighlight">\(\lambda\)</span> para los que <span class="math notranslate nohighlight">\(\begin{bmatrix}2-\lambda&amp;1\\1&amp;2-\lambda\end{bmatrix}\)</span> no es invertible.</p>
+<p><strong>16.</strong> 🐍 Escriba una función <code class="docutils literal notranslate"><span class="pre">alineados(P,</span> <span class="pre">Q,</span> <span class="pre">R)</span></code> que decida si tres puntos con coordenadas enteras están alineados, sin usar decimales.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>10.</strong> a) <span class="math notranslate nohighlight">\(\left(-\frac{37}{135},-\frac{83}{135}\right)\)</span>; b) <span class="math notranslate nohighlight">\((2,5,-3)\)</span>; c) <span class="math notranslate nohighlight">\(\left(7,-\frac{29}5,\frac{23}5\right)\)</span>.</p>
+<p class="sd-card-text"><strong>11.</strong> <span class="math notranslate nohighlight">\(\det A=13\)</span> y <span class="math notranslate nohighlight">\(A^{-1}=\frac1{13}\begin{bmatrix}1&amp;6&amp;-2\\-2&amp;1&amp;4\\6&amp;-3&amp;1\end{bmatrix}\)</span>.</p>
+<p class="sd-card-text"><strong>12.</strong> Por el <a class="reference internal" href="03_04_adjunta_cramer.html#adj-inv"><span class="std std-ref">Teorema 3.5</span></a>, <span class="math notranslate nohighlight">\(A\operatorname{adj}(A)=(\det A)I_n\)</span>. Tomamos determinantes. A la izquierda queda <span class="math notranslate nohighlight">\(\det A\cdot\det(\operatorname{adj}A)\)</span>. A la derecha hay una matriz diagonal con <span class="math notranslate nohighlight">\(\det A\)</span> repetido <span class="math notranslate nohighlight">\(n\)</span> veces, y su determinante es <span class="math notranslate nohighlight">\((\det A)^n\)</span>. Como <span class="math notranslate nohighlight">\(A\)</span> es invertible, <span class="math notranslate nohighlight">\(\det A\neq0\)</span> y podemos dividir: <span class="math notranslate nohighlight">\(\det(\operatorname{adj}A)=(\det A)^{n-1}\)</span>.</p>
+<p class="sd-card-text"><strong>13.</strong> <span class="math notranslate nohighlight">\(\frac12(0+24+24+12+0)=30\)</span>. El rectángulo mide <span class="math notranslate nohighlight">\(6\cdot4=24\)</span> y el triángulo, <span class="math notranslate nohighlight">\(\frac12\cdot6\cdot2=6\)</span>.</p>
+<p class="sd-card-text"><strong>14.</strong> El determinante es <span class="math notranslate nohighlight">\(1-k^2\)</span>: para <span class="math notranslate nohighlight">\(k=1\)</span> y <span class="math notranslate nohighlight">\(k=-1\)</span>.</p>
+<p class="sd-card-text"><strong>15.</strong> <span class="math notranslate nohighlight">\((2-\lambda)^2-1=0\)</span> da <span class="math notranslate nohighlight">\(\lambda=1\)</span> y <span class="math notranslate nohighlight">\(\lambda=3\)</span>.</p>
+<p class="sd-card-text"><strong>16.</strong> Una posibilidad:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">alineados</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">Q</span><span class="p">,</span> <span class="n">R</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">Q</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">P</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">P</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">==</span> <span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="n">P</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">*</span> <span class="p">(</span><span class="n">Q</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="n">P</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</details></section>
+<section id="demostraciones">
+<h2>Demostraciones<a class="headerlink" href="#demostraciones" title="Link to this heading">#</a></h2>
+<p>Las herramientas principales son el efecto de las operaciones de fila (<a class="reference internal" href="03_02_propiedades.html#det-filas"><span class="std std-ref">Teorema 3.2</span></a>) y las propiedades del <a class="reference internal" href="03_02_propiedades.html#det-prop"><span class="std std-ref">Teorema 3.3</span></a>. Casi siempre conviene usarlas antes que desarrollar.</p>
+<p><strong>17.</strong> Pruebe que si <span class="math notranslate nohighlight">\(Q\)</span> es ortogonal, entonces <span class="math notranslate nohighlight">\(\det Q=1\)</span> o <span class="math notranslate nohighlight">\(\det Q=-1\)</span>. ¿Es cierto el recíproco?</p>
+<p><strong>18.</strong> Pruebe que si <span class="math notranslate nohighlight">\(A^2=A\)</span>, entonces <span class="math notranslate nohighlight">\(\det A\)</span> es 0 o 1, y que si <span class="math notranslate nohighlight">\(A^k=O\)</span> para algún <span class="math notranslate nohighlight">\(k\geq1\)</span>, entonces <span class="math notranslate nohighlight">\(\det A=0\)</span>.</p>
+<p><strong>19.</strong> Pruebe que <span class="math notranslate nohighlight">\(\det(P^{-1}AP)=\det A\)</span> para toda <span class="math notranslate nohighlight">\(P\)</span> invertible.</p>
+<p><strong>20.</strong> Sean <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(B\)</span> cuadradas del mismo orden. Pruebe que <span class="math notranslate nohighlight">\(\det(AB)=\det(BA)\)</span> aunque <span class="math notranslate nohighlight">\(AB\neq BA\)</span>. ¿Es cierto que <span class="math notranslate nohighlight">\(\det(A+B)=\det A+\det B\)</span>?</p>
+<p><strong>21.</strong> Pruebe, sin desarrollar, que si las componentes de cada fila de <span class="math notranslate nohighlight">\(A\)</span> suman 0, entonces <span class="math notranslate nohighlight">\(\det A=0\)</span>. <em>Sugerencia:</em> busque un vector <span class="math notranslate nohighlight">\(\mathbf{x}\neq\mathbf{0}\)</span> con <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span>.</p>
+<p><strong>22.</strong> Pruebe que la recta que pasa por dos puntos distintos <span class="math notranslate nohighlight">\((x_1,y_1)\)</span> y <span class="math notranslate nohighlight">\((x_2,y_2)\)</span> tiene ecuación <span class="math notranslate nohighlight">\(\begin{vmatrix}x&amp;y&amp;1\\x_1&amp;y_1&amp;1\\x_2&amp;y_2&amp;1\end{vmatrix}=0\)</span>.</p>
+<p><strong>23.</strong> Sea <span class="math notranslate nohighlight">\(A\)</span> una matriz con todas sus componentes enteras. Pruebe que <span class="math notranslate nohighlight">\(A\)</span> es invertible y <span class="math notranslate nohighlight">\(A^{-1}\)</span> tiene todas sus componentes enteras si y solo si <span class="math notranslate nohighlight">\(\det A=\pm1\)</span>.</p>
+<p><strong>24.</strong> ★ Sea <span class="math notranslate nohighlight">\(A\)</span> la matriz de orden <span class="math notranslate nohighlight">\(n\)</span> con <span class="math notranslate nohighlight">\(a\)</span> en la diagonal y <span class="math notranslate nohighlight">\(b\)</span> en todos los demás lugares. Pruebe que <span class="math notranslate nohighlight">\(\det A=(a-b)^{n-1}\big(a+(n-1)b\big)\)</span>.</p>
+<p><strong>25.</strong> ★ Pruebe que si <span class="math notranslate nohighlight">\(A\)</span> es singular de orden <span class="math notranslate nohighlight">\(n\geq2\)</span>, entonces <span class="math notranslate nohighlight">\(\operatorname{adj}(A)\)</span> también es singular.</p>
+<p><strong>26.</strong> ★ Sean <span class="math notranslate nohighlight">\(\mathbf{u},\mathbf{v}\in\mathbb{R}^n\)</span>. Pruebe que <span class="math notranslate nohighlight">\(\det(I_n+\mathbf{u}\mathbf{v}^T)=1+\mathbf{v}^T\mathbf{u}\)</span>. <em>Sugerencia:</em> calcule <span class="math notranslate nohighlight">\(\begin{bmatrix}I&amp;\mathbf{0}\\\mathbf{v}^T&amp;1\end{bmatrix}\begin{bmatrix}I+\mathbf{u}\mathbf{v}^T&amp;\mathbf{u}\\\mathbf{0}^T&amp;1\end{bmatrix}\begin{bmatrix}I&amp;\mathbf{0}\\-\mathbf{v}^T&amp;1\end{bmatrix}\)</span> y use el ejercicio 8.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Demostraciones</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>17.</strong> De <span class="math notranslate nohighlight">\(Q^TQ=I\)</span> se obtiene <span class="math notranslate nohighlight">\(\det(Q^T)\det Q=1\)</span>. Como <span class="math notranslate nohighlight">\(\det(Q^T)=\det Q\)</span>, queda <span class="math notranslate nohighlight">\((\det Q)^2=1\)</span>, y los únicos números reales cuyo cuadrado es 1 son <span class="math notranslate nohighlight">\(1\)</span> y <span class="math notranslate nohighlight">\(-1\)</span>.</p>
+<p class="sd-card-text">El recíproco es falso: <span class="math notranslate nohighlight">\(\begin{bmatrix}1&amp;1\\0&amp;1\end{bmatrix}\)</span> tiene determinante 1 y no es ortogonal, porque su segunda columna mide <span class="math notranslate nohighlight">\(\sqrt2\)</span>.</p>
+<p class="sd-card-text"><strong>18.</strong> Sea <span class="math notranslate nohighlight">\(d=\det A\)</span>. De <span class="math notranslate nohighlight">\(A^2=A\)</span> resulta <span class="math notranslate nohighlight">\(d^2=d\)</span>, es decir, <span class="math notranslate nohighlight">\(d(d-1)=0\)</span>. Aquí <span class="math notranslate nohighlight">\(d\)</span> es un número, así que <span class="math notranslate nohighlight">\(d=0\)</span> o <span class="math notranslate nohighlight">\(d=1\)</span>. De <span class="math notranslate nohighlight">\(A^k=O\)</span> resulta <span class="math notranslate nohighlight">\(d^k=\det O=0\)</span>, y entonces <span class="math notranslate nohighlight">\(d=0\)</span>.</p>
+<p class="sd-card-text"><strong>19.</strong> <span class="math notranslate nohighlight">\(\det(P^{-1}AP)=\det(P^{-1})\det A\det P=\frac{1}{\det P}\det A\det P=\det A\)</span>. Los determinantes son números y se pueden reordenar.</p>
+<p class="sd-card-text"><strong>20.</strong> <span class="math notranslate nohighlight">\(\det(AB)=\det A\det B=\det B\det A=\det(BA)\)</span>: las matrices pueden no conmutar, pero sus determinantes, que son números, sí.</p>
+<p class="sd-card-text">La segunda afirmación es falsa. Con <span class="math notranslate nohighlight">\(A=B=I_2\)</span>, <span class="math notranslate nohighlight">\(\det(A+B)=\det(2I_2)=4\)</span> y <span class="math notranslate nohighlight">\(\det A+\det B=2\)</span>.</p>
+<p class="sd-card-text"><strong>21.</strong> Sea <span class="math notranslate nohighlight">\(\mathbf{x}=(1,1,\dots,1)^T\)</span>. La componente <span class="math notranslate nohighlight">\(i\)</span> de <span class="math notranslate nohighlight">\(A\mathbf{x}\)</span> es <span class="math notranslate nohighlight">\(a_{i1}+\cdots+a_{in}=0\)</span>. Entonces <span class="math notranslate nohighlight">\(A\mathbf{x}=\mathbf{0}\)</span> con <span class="math notranslate nohighlight">\(\mathbf{x}\neq\mathbf{0}\)</span>. Por el <a class="reference internal" href="../matrices/02_07_inversa.html#tmi"><span class="std std-ref">Teorema 2.19</span></a>, <span class="math notranslate nohighlight">\(A\)</span> no es invertible, y por el <a class="reference internal" href="03_02_propiedades.html#det-prop"><span class="std std-ref">Teorema 3.3</span></a>, <span class="math notranslate nohighlight">\(\det A=0\)</span>.</p>
+<p class="sd-card-text"><strong>22.</strong> Sean <span class="math notranslate nohighlight">\(P=(x,y)\)</span>, <span class="math notranslate nohighlight">\(P_1\)</span> y <span class="math notranslate nohighlight">\(P_2\)</span>. Hay que probar dos cosas.</p>
+<p class="sd-card-text"><em>La ecuación es la de una recta.</em> Al desarrollar por la primera fila se obtiene <span class="math notranslate nohighlight">\((y_1-y_2)x-(x_1-x_2)y+(x_1y_2-x_2y_1)=0\)</span>. Como los puntos son distintos, los coeficientes de <span class="math notranslate nohighlight">\(x\)</span> y de <span class="math notranslate nohighlight">\(y\)</span> no son ambos cero. Es la ecuación de una recta.</p>
+<p class="sd-card-text"><em>Pasa por los dos puntos.</em> Si <span class="math notranslate nohighlight">\((x,y)=(x_1,y_1)\)</span>, las dos primeras filas son iguales y el determinante es 0. Si <span class="math notranslate nohighlight">\((x,y)=(x_2,y_2)\)</span>, son iguales la primera y la tercera. Los dos puntos cumplen la ecuación, y por dos puntos distintos pasa una sola recta.</p>
+<p class="sd-card-text"><strong>23.</strong> (⇒) Si <span class="math notranslate nohighlight">\(A\)</span> y <span class="math notranslate nohighlight">\(A^{-1}\)</span> tienen componentes enteras, sus determinantes son enteros, porque son sumas de productos de enteros. Además, <span class="math notranslate nohighlight">\(\det A\cdot\det(A^{-1})=1\)</span>. Los únicos pares de enteros cuyo producto es 1 son <span class="math notranslate nohighlight">\(1\cdot1\)</span> y <span class="math notranslate nohighlight">\((-1)(-1)\)</span>. Luego <span class="math notranslate nohighlight">\(\det A=\pm1\)</span>.</p>
+<p class="sd-card-text">(⇐) Si <span class="math notranslate nohighlight">\(\det A=\pm1\)</span>, no es cero y <span class="math notranslate nohighlight">\(A\)</span> es invertible. Por el <a class="reference internal" href="03_04_adjunta_cramer.html#adj-inv"><span class="std std-ref">Teorema 3.5</span></a>, <span class="math notranslate nohighlight">\(A^{-1}=\frac{1}{\det A}\operatorname{adj}(A)=\pm\operatorname{adj}(A)\)</span>. Los cofactores son determinantes de matrices enteras: son enteros. Todas las componentes de <span class="math notranslate nohighlight">\(A^{-1}\)</span> lo son.</p>
+<p class="sd-card-text"><strong>24.</strong> <em>Paso 1.</em> Se suman a la primera columna todas las demás; el determinante no cambia. Cada componente de la primera columna queda igual a <span class="math notranslate nohighlight">\(s=a+(n-1)b\)</span>, porque cada fila tiene una <span class="math notranslate nohighlight">\(a\)</span> y <span class="math notranslate nohighlight">\(n-1\)</span> veces <span class="math notranslate nohighlight">\(b\)</span>.</p>
+<p class="sd-card-text"><em>Paso 2.</em> Se saca el factor <span class="math notranslate nohighlight">\(s\)</span> de la primera columna, que queda llena de unos.</p>
+<p class="sd-card-text"><em>Paso 3.</em> Se resta la primera fila a todas las demás. En la fila <span class="math notranslate nohighlight">\(i\)</span>, el 1 de la primera columna se anula, en la diagonal queda <span class="math notranslate nohighlight">\(a-b\)</span> y en los demás lugares, <span class="math notranslate nohighlight">\(b-b=0\)</span>. La matriz es triangular superior, con diagonal <span class="math notranslate nohighlight">\(1,a-b,\dots,a-b\)</span>, donde <span class="math notranslate nohighlight">\(a-b\)</span> aparece <span class="math notranslate nohighlight">\(n-1\)</span> veces.</p>
+<p class="sd-card-text">El determinante es <span class="math notranslate nohighlight">\(s\cdot1\cdot(a-b)^{n-1}=(a-b)^{n-1}\big(a+(n-1)b\big)\)</span>.</p>
+<p class="sd-card-text"><strong>25.</strong> Por contradicción: suponga que <span class="math notranslate nohighlight">\(\operatorname{adj}(A)\)</span> es invertible. Como <span class="math notranslate nohighlight">\(\det A=0\)</span>, el <a class="reference internal" href="03_04_adjunta_cramer.html#adj-inv"><span class="std std-ref">Teorema 3.5</span></a> dice <span class="math notranslate nohighlight">\(A\operatorname{adj}(A)=O\)</span>. Al multiplicar a la derecha por la inversa de <span class="math notranslate nohighlight">\(\operatorname{adj}(A)\)</span> resulta <span class="math notranslate nohighlight">\(A=O\)</span>. Pero si <span class="math notranslate nohighlight">\(A=O\)</span> y <span class="math notranslate nohighlight">\(n\geq2\)</span>, todos los cofactores son determinantes de matrices nulas y valen 0. Entonces <span class="math notranslate nohighlight">\(\operatorname{adj}(A)=O\)</span>, que no es invertible. Contradicción.</p>
+<p class="sd-card-text"><strong>26.</strong> Multiplicamos primero las dos últimas matrices:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}I+\mathbf{u}\mathbf{v}^T&amp;\mathbf{u}\\\mathbf{0}^T&amp;1\end{bmatrix}\begin{bmatrix}I&amp;\mathbf{0}\\-\mathbf{v}^T&amp;1\end{bmatrix}=\begin{bmatrix}I+\mathbf{u}\mathbf{v}^T-\mathbf{u}\mathbf{v}^T&amp;\mathbf{u}\\-\mathbf{v}^T&amp;1\end{bmatrix}=\begin{bmatrix}I&amp;\mathbf{u}\\-\mathbf{v}^T&amp;1\end{bmatrix}.
+\end{split}\]</div>
+<p class="sd-card-text">Ahora por la primera:</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{bmatrix}I&amp;\mathbf{0}\\\mathbf{v}^T&amp;1\end{bmatrix}\begin{bmatrix}I&amp;\mathbf{u}\\-\mathbf{v}^T&amp;1\end{bmatrix}=\begin{bmatrix}I&amp;\mathbf{u}\\\mathbf{v}^T-\mathbf{v}^T&amp;\mathbf{v}^T\mathbf{u}+1\end{bmatrix}=\begin{bmatrix}I&amp;\mathbf{u}\\\mathbf{0}^T&amp;1+\mathbf{v}^T\mathbf{u}\end{bmatrix}.
+\end{split}\]</div>
+<p class="sd-card-text">Tomamos determinantes. El primer factor y el tercero son triangulares con unos en la diagonal: su determinante es 1. Por el ejercicio 8, el del segundo es <span class="math notranslate nohighlight">\(\det(I+\mathbf{u}\mathbf{v}^T)\cdot1\)</span>, y el del resultado es <span class="math notranslate nohighlight">\(\det I\cdot(1+\mathbf{v}^T\mathbf{u})\)</span>. Al igualar se obtiene la fórmula.</p>
+</div>
+</details></section>
+<section id="autoevaluacion">
+<h2>Autoevaluación<a class="headerlink" href="#autoevaluacion" title="Link to this heading">#</a></h2>
+<p>Ocho preguntas. Dese 20 minutos, sin calculadora.</p>
+<ol class="arabic simple">
+<li><p><span class="math notranslate nohighlight">\(\begin{vmatrix}2&amp;-3\\4&amp;1\end{vmatrix}\)</span> es: a) <span class="math notranslate nohighlight">\(-10\)</span>; b) <span class="math notranslate nohighlight">\(14\)</span>; c) <span class="math notranslate nohighlight">\(10\)</span>; d) <span class="math notranslate nohighlight">\(-14\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(A\)</span> es <span class="math notranslate nohighlight">\(3\times3\)</span> y <span class="math notranslate nohighlight">\(\det A=5\)</span>, entonces <span class="math notranslate nohighlight">\(\det(2A)\)</span> es: a) 10; b) 30; c) 40; d) 125.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(F_1\leftrightarrow F_2\)</span> y después <span class="math notranslate nohighlight">\(F_3\to2F_3\)</span> convierten <span class="math notranslate nohighlight">\(A\)</span> en <span class="math notranslate nohighlight">\(B\)</span>, y <span class="math notranslate nohighlight">\(\det B=6\)</span>, entonces <span class="math notranslate nohighlight">\(\det A\)</span> es: a) <span class="math notranslate nohighlight">\(3\)</span>; b) <span class="math notranslate nohighlight">\(-3\)</span>; c) <span class="math notranslate nohighlight">\(12\)</span>; d) <span class="math notranslate nohighlight">\(-12\)</span>.</p></li>
+<li><p>En <span class="math notranslate nohighlight">\(A=LU\)</span> con <span class="math notranslate nohighlight">\(U=\begin{bmatrix}2&amp;1&amp;5\\0&amp;-3&amp;4\\0&amp;0&amp;1\end{bmatrix}\)</span> y unos en la diagonal de <span class="math notranslate nohighlight">\(L\)</span>, <span class="math notranslate nohighlight">\(\det A\)</span> es: a) <span class="math notranslate nohighlight">\(0\)</span>; b) <span class="math notranslate nohighlight">\(6\)</span>; c) <span class="math notranslate nohighlight">\(-6\)</span>; d) falta conocer <span class="math notranslate nohighlight">\(L\)</span>.</p></li>
+<li><p>¿Cuál afirmación es <strong>falsa</strong>? a) <span class="math notranslate nohighlight">\(\det(AB)=\det A\det B\)</span>; b) <span class="math notranslate nohighlight">\(\det(A+B)=\det A+\det B\)</span>; c) <span class="math notranslate nohighlight">\(\det A^T=\det A\)</span>; d) <span class="math notranslate nohighlight">\(\det(A^{-1})=1/\det A\)</span>.</p></li>
+<li><p>El sistema con matriz <span class="math notranslate nohighlight">\(\begin{bmatrix}3&amp;k\\1&amp;4\end{bmatrix}\)</span> <strong>no</strong> tiene solución única si: a) <span class="math notranslate nohighlight">\(k=12\)</span>; b) <span class="math notranslate nohighlight">\(k=-12\)</span>; c) <span class="math notranslate nohighlight">\(k=\frac34\)</span>; d) <span class="math notranslate nohighlight">\(k=0\)</span>.</p></li>
+<li><p>Si <span class="math notranslate nohighlight">\(Q\)</span> es ortogonal, <span class="math notranslate nohighlight">\(\det Q\)</span> es: a) siempre 1; b) 1 o <span class="math notranslate nohighlight">\(-1\)</span>; c) cualquier número; d) 0.</p></li>
+<li><p><strong>Desarrollo.</strong> Calcule por reducción <span class="math notranslate nohighlight">\(\begin{vmatrix}1&amp;2&amp;3\\2&amp;5&amp;4\\1&amp;0&amp;2\end{vmatrix}\)</span> y, con la regla de Cramer, la incógnita <span class="math notranslate nohighlight">\(x\)</span> de <span class="math notranslate nohighlight">\(\begin{cases}x+2y+3z=1\\2x+5y+4z=0\\x+2z=0\end{cases}\)</span></p></li>
+</ol>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 solucion">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Respuestas de la autoevaluación</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<ol class="arabic simple">
+<li><p><strong>b.</strong> <span class="math notranslate nohighlight">\(2\cdot1-(-3)\cdot4=14\)</span>.</p></li>
+<li><p><strong>c.</strong> <span class="math notranslate nohighlight">\(2^3\cdot5=40\)</span>.</p></li>
+<li><p><strong>b.</strong> <span class="math notranslate nohighlight">\(\det B=2\cdot(-\det A)=6\)</span>.</p></li>
+<li><p><strong>c.</strong> <span class="math notranslate nohighlight">\(\det L=1\)</span> y <span class="math notranslate nohighlight">\(\det U=2(-3)(1)=-6\)</span>.</p></li>
+<li><p><strong>b.</strong> Falla con <span class="math notranslate nohighlight">\(A=B=I_2\)</span>.</p></li>
+<li><p><strong>a.</strong> <span class="math notranslate nohighlight">\(12-k=0\)</span>.</p></li>
+<li><p><strong>b.</strong> <span class="math notranslate nohighlight">\((\det Q)^2=\det(Q^TQ)=1\)</span>.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\begin{vmatrix}1&amp;2&amp;3\\0&amp;1&amp;-2\\0&amp;-2&amp;-1\end{vmatrix}=\begin{vmatrix}1&amp;2&amp;3\\0&amp;1&amp;-2\\0&amp;0&amp;-5\end{vmatrix}=-5\)</span>. Además <span class="math notranslate nohighlight">\(x=\dfrac{1}{-5}\begin{vmatrix}1&amp;2&amp;3\\0&amp;5&amp;4\\0&amp;0&amp;2\end{vmatrix}=\dfrac{10}{-5}=-2\)</span>.</p></li>
+</ol>
+</div>
+</details></section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./determinantes"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="03_05_aplicaciones.html"
+       title="página anterior">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">anterior</p>
+        <p class="prev-next-title">3.5 Aplicaciones de los determinantes</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../sistemas/04_00_introduccion.html"
+       title="siguiente página">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">siguiente</p>
+        <p class="prev-next-title">Módulo 4: Sistemas de ecuaciones lineales y sus aplicaciones</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contenido
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#calculo-y-propiedades">Cálculo y propiedades</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#adjunta-cramer-y-aplicaciones">Adjunta, Cramer y aplicaciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demostraciones">Demostraciones</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#autoevaluacion">Autoevaluación</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+Por Carlos de Oro Aguado
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2026, Msc Carlos de Oro Aguado.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
